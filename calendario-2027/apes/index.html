@@ -3,32 +3,34 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Treinamentos APES 2027 | eProtege</title>
+<title>Engenheiras em Campo | APES 2027</title>
 <meta name="description" content="Proposta de agenda 2027 de treinamentos para mulheres engenheiras de segurança do trabalho da APES: datas, temas e direção de arte." />
-<link rel="icon" type="image/png" href="../simbolo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
   :root {
-    --navy: #001B4A;
-    --azul: #2864B0;
-    --turquesa: #12B0B6;
-    --turquesa-claro: #64C6CC;
-    --amarelo: #F4BB0E;
-    --cinza-logo: #3E5A70;
+    /* Paleta própria da série (independente da eProtege) */
+    --navy: #13312F;      /* verde quase preto: topo e títulos */
+    --azul: #0E5E57;      /* verde petróleo: rótulos e links */
+    --turquesa: #0E5E57;
+    --turquesa-claro: #F2C9A8;
+    --amarelo: #E8622A;   /* laranja segurança: destaque */
+    --cinza-logo: #2B3440;
 
-    --bg: #F3F7FA;
-    --surface: #FFFFFF;
-    --surface-2: #F7FAFC;
-    --border: #CBD9E5;
-    --text: #13294B;
-    --muted: #3F566C;
+    --bg: #F6F1E7;
+    --surface: #FFFDF8;
+    --surface-2: #FAF6EE;
+    --border: #E2D8C6;
+    --text: #1F2328;
+    --muted: #5A5348;
     --radius: 14px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "Montserrat", -apple-system, "Segoe UI", Roboto, sans-serif;
+  body { font-family: "Archivo", -apple-system, "Segoe UI", Roboto, sans-serif;
     background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100vh; }
+  h1, h2, .ttitle, .tdate b, .fact b, .names b, .post-date, .post-title, .brand {
+    font-family: "DM Serif Display", Georgia, serif; font-weight: 400 !important; letter-spacing: 0 !important; }
   .wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px 80px; }
 
   /* Topo */
@@ -36,7 +38,8 @@
   .top-inner { max-width: 1280px; margin: 0 auto; padding: 26px 32px 44px; }
   .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px;
     flex-wrap: wrap; margin-bottom: 40px; }
-  .topbar img { height: 44px; display: block; }
+  .brand { font-size: 26px; color: #fff; line-height: 1; }
+  .brand em { font-style: normal; color: var(--amarelo); }
   .topbar a { color: var(--turquesa-claro); font-weight: 700; font-size: 14px; text-decoration: none; }
   .topbar a:hover { text-decoration: underline; }
   .kicker { color: var(--amarelo); font-weight: 800; font-size: 16px; }
@@ -84,8 +87,8 @@
   .ev { display: block; width: 100%; border: none; text-align: left; font-family: inherit;
     font-size: 12.5px; font-weight: 700; line-height: 1.3; padding: 7px 8px; border-radius: 7px;
     cursor: pointer; word-break: break-word; }
-  .ev.train { background: var(--amarelo); color: var(--navy); }
-  .ev.train:hover { background: #FFCB2E; }
+  .ev.train { background: var(--amarelo); color: #fff; }
+  .ev.train:hover { background: #F07A45; }
   .ev.hol { background: var(--navy); color: #fff; cursor: default; }
   .ev.ref { background: transparent; color: var(--azul); border-left: 3px solid var(--azul);
     border-radius: 0; padding: 3px 0 3px 7px; cursor: default; font-weight: 600; }
@@ -119,16 +122,16 @@
   .btn.ok { background: var(--turquesa); color: #fff; border-color: var(--turquesa); }
 
   /* Prévia do post (template) */
-  .preview { background: #E9EFF5; padding: 22px; display: flex; flex-direction: column; gap: 10px;
+  .preview { background: #EFE7D8; padding: 22px; display: flex; flex-direction: column; gap: 10px;
     border-left: 1px solid var(--border); }
   .preview small { font-size: 13px; font-weight: 700; color: var(--muted); }
-  .post { width: 100%; aspect-ratio: 4 / 5; background: #fff; display: grid;
+  .post { width: 100%; aspect-ratio: 4 / 5; background: #F6F1E7; display: grid;
     grid-template-rows: auto 1fr auto; overflow: hidden; container-type: inline-size; }
   .post-top { padding: 7cqw 7cqw 0; }
-  .post-top img { height: 7cqw; display: block; }
-  .post-date { margin-top: 7cqw; font-size: 15cqw; font-weight: 900; line-height: .9; letter-spacing: -.5cqw; }
+  .post-brand { font-family: "DM Serif Display", Georgia, serif; font-size: 5cqw; color: #1F2328; line-height: 1; }
+  .post-date { margin-top: 6cqw; font-size: 19cqw; line-height: .85; }
   .post-month { font-size: 6cqw; font-weight: 800; margin-top: 1cqw; }
-  .post-title { font-size: 6.4cqw; font-weight: 800; color: var(--navy); line-height: 1.12; margin-top: 4cqw; }
+  .post-title { font-size: 6.6cqw; color: #1F2328; line-height: 1.12; margin-top: 4cqw; }
   .post-photo { margin: 5cqw 7cqw 0; display: flex; align-items: flex-end; padding: 3.5cqw;
     font-size: 3.3cqw; font-weight: 600; color: #fff; line-height: 1.3; }
   .post-foot { display: flex; justify-content: space-between; align-items: center; gap: 2cqw;
@@ -158,7 +161,7 @@
   .tablewrap { overflow-x: auto; }
   .sources { font-size: 13.5px; color: var(--muted); }
   .sources a { color: var(--azul); }
-  .note { background: #FFF6D6; border: 1px solid #F1D98A; border-radius: 10px; padding: 14px 16px;
+  .note { background: #FBE6D8; border: 1px solid #F0BFA0; border-radius: 10px; padding: 14px 16px;
     font-size: 14.5px; margin-top: 16px; }
 
   footer { margin-top: 60px; padding-top: 22px; border-top: 1px solid var(--border); color: var(--muted);
@@ -190,8 +193,8 @@
 <div class="top">
   <div class="top-inner">
     <div class="topbar">
-      <img src="../logo-horizontal-branco.svg" alt="eProtege Saúde e Segurança do Trabalho" />
-      <a href="../">Ver o calendário de conteúdo 2027 →</a>
+      <div class="brand">Engenheiras <em>em Campo</em></div>
+      <a href="../">Calendário de conteúdo 2027 →</a>
     </div>
     <div class="kicker">Proposta para a APES · 2027</div>
     <h1>Agenda de treinamentos para mulheres engenheiras de segurança</h1>
@@ -262,11 +265,11 @@
         <div class="card">
           <h3>Estrutura</h3>
           <ul>
-            <li>Fundo branco, faixa de cor chapada embaixo.</li>
+            <li>Fundo creme, faixa de cor chapada embaixo.</li>
             <li>Data grande no alto: é o que a pessoa procura primeiro.</li>
             <li>Tema em até duas linhas, sem ponto final.</li>
             <li>Foto real de mulher em campo, com EPI ajustado ao corpo.</li>
-            <li>Rodapé: horário, formato e logos da APES e da eProtege.</li>
+            <li>Rodapé: formato e logo da APES.</li>
           </ul>
         </div>
         <div class="card">
@@ -286,15 +289,15 @@
         <div class="card">
           <h3>Cor por trimestre</h3>
           <div class="swatches">
-            <div class="sw"><i style="background:#001B4A"></i><span>Jan a mar<br>Azul marinho</span></div>
-            <div class="sw"><i style="background:#2864B0"></i><span>Abr a jun<br>Azul</span></div>
-            <div class="sw"><i style="background:#12B0B6"></i><span>Jul a set<br>Turquesa</span></div>
-            <div class="sw"><i style="background:#3E5A70"></i><span>Out a dez<br>Cinza azulado</span></div>
+            <div class="sw"><i style="background:#D9531E"></i><span>Jan a mar<br>Laranja</span></div>
+            <div class="sw"><i style="background:#0E5E57"></i><span>Abr a jun<br>Verde petróleo</span></div>
+            <div class="sw"><i style="background:#5B2A4E"></i><span>Jul a set<br>Berinjela</span></div>
+            <div class="sw"><i style="background:#2B3440"></i><span>Out a dez<br>Grafite</span></div>
           </div>
-          <p style="margin-top:10px">Amarelo #F4BB0E sempre na data, como o capacete da marca. Fonte Montserrat.</p>
+          <p style="margin-top:10px">Fundo creme #F6F1E7 e texto grafite #1F2328 em todos. Títulos em DM Serif Display, texto em Archivo (as duas são gratuitas no Google Fonts e no Canva).</p>
         </div>
       </div>
-      <div class="note">Os logos e a forma de assinatura (APES realiza e eProtege apoia, ou as duas juntas) precisam ser combinados com a APES antes da primeira arte.</div>
+      <div class="note">A série tem identidade própria, separada da eProtege. Falta combinar com a APES onde entra o logo dela e se a eProtege aparece como apoiadora.</div>
     </div>
   </div>
 
@@ -353,8 +356,7 @@
   </div>
 
   <footer>
-    <span>Proposta preparada pela eProtege · Saúde e Segurança do Trabalho há mais de 25 anos</span>
-    <b>Escale novos patamares com Saúde e Segurança.</b>
+    <span>Proposta para a APES · 2027</span>
   </footer>
 </div>
 
@@ -362,7 +364,7 @@
   const YEAR = 2027;
   const MESES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
   const DIAS = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
-  const QCOR = ["#001B4A","#2864B0","#12B0B6","#3E5A70"]; // cor do post por trimestre
+  const QCOR = ["#D9531E","#0E5E57","#5B2A4E","#2B3440"]; // cor do post por trimestre
   const pad = n => String(n).padStart(2, "0");
   const keyOf = (m, d) => `${YEAR}-${pad(m + 1)}-${pad(d)}`;
   const dateOf = iso => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
@@ -600,13 +602,13 @@
     const d = dateOf(t.date), cor = QCOR[Math.floor(d.getMonth() / 3)];
     return `<div class="post">
       <div class="post-top">
-        <img src="logo-horizontal.svg" alt="eProtege">
+        <div class="post-brand">Engenheiras em Campo</div>
         <div class="post-date" style="color:${cor}">${pad(d.getDate())}/${pad(d.getMonth() + 1)}</div>
-        <div class="post-month" style="color:#C99700">${DIAS[d.getDay()]}, 19h</div>
+        <div class="post-month" style="color:#1F2328">${DIAS[d.getDay()]}, 19h</div>
         <div class="post-title">${esc(t.title)}</div>
       </div>
       <div class="post-photo" style="background:${cor}22;color:${cor}">Foto: ${esc(t.art)}</div>
-      <div class="post-foot" style="background:${cor}"><span>${esc(t.fmt)}</span><span>APES + eProtege</span></div>
+      <div class="post-foot" style="background:${cor}"><span>${esc(t.fmt)}</span><span>APES</span></div>
     </div>`;
   }
 
