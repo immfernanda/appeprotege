@@ -341,6 +341,10 @@ a.btn svg{flex:none}
 .seguro{display:flex;gap:8px;align-items:flex-start;justify-content:center;text-align:left;font-size:12.5px;color:var(--muted);margin:10px 0 0}
 .seguro svg{flex:none;color:var(--teal);margin-top:1px}
 .pc-nota{margin:12px 0 0;font-size:12px;line-height:1.4;color:var(--sub);text-align:center}
+.zap-fixo{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:8px;background:#25D366;color:#fff;font-weight:700;font-size:14.5px;padding:12px 18px 12px 14px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.25);text-decoration:none}
+.zap-fixo svg{width:24px;height:24px}
+.zap-fixo:hover{background:#1EBE5A}
+@media (max-width:600px){.zap-fixo span{display:none}.zap-fixo{padding:14px}}
 .pl-note{text-align:center;color:var(--muted);font-size:13.5px;margin-top:22px}
 
 /* Como funciona */
@@ -557,9 +561,13 @@ const CONFIG = {
   // whatsapp com DDI e DDD, só números (ex.: '5541999999999'). Sem nenhum número: os botões abrem o formulário
   // de contato e a tela final mostra o telefone fixo.
   consultoras: [
-    { nome: 'Ju', whatsapp: '' },
-    { nome: 'Carol', whatsapp: '' }
+    { nome: 'Carol', whatsapp: '' },
+    { nome: 'Juliane', whatsapp: '' }
   ],
+  // Enquanto as consultoras não têm número, os botões de WhatsApp vão para este (comercial da eProtege)
+  whatsappGeral: '5541998700302',
+  // CRM (base44): cada pedido entra na campanha desta LP
+  crm: { url: 'https://protege-core-hub.base44.app/functions/captarLeadLanding', token: 'cmp_cbabf95272cd46ec890f6aa8281054d3' },
   // Planos em níveis (a empresa escolhe um). precos = valor da PARCELA por tipo de atividade e faixa de funcionários:
   // a = 2 a 5, b = 6 a 10, c = 11 a 15, d = 16 a 20 (mais de 20 = proposta com a equipe). null = "Valor na proposta".
   // destaque = cartão em evidência. ast = asterisco da nota de rodapé. sobMedida = não gera proposta, a equipe liga.
@@ -762,17 +770,20 @@ const avisoRegiao=()=>naRegiao()?'':`<div class="found warn">Sem problema! Uma c
 
 /* ---------- WhatsApp ---------- */
 // sorteia a consultora uma vez por visita (fica a mesma em todos os botões e vai para a planilha)
-const comZap=()=>CONFIG.consultoras.filter(c=>c.whatsapp);
+const comNumero=()=>CONFIG.consultoras.filter(c=>c.whatsapp);
+const comZap=()=>comNumero().length?comNumero():CONFIG.whatsappGeral?[{nome:'',whatsapp:CONFIG.whatsappGeral}]:[];
 function consultora(){
   const lista=comZap();if(!lista.length)return null;
   if(!S.cons||!lista.includes(S.cons))S.cons=lista[Math.floor(Math.random()*lista.length)];
   return S.cons;
 }
+// a planilha devolve a vez (uma visita vai para a Carol, a seguinte para a Juliane); sem planilha, sorteio
+if(CONFIG.planilha&&comNumero().length>1)fetch(CONFIG.planilha+'?acao=consultora').then(r=>r.json()).then(j=>{const l=comNumero();if(typeof j.vez==='number'){S.cons=l[j.vez%l.length];atualizaZap()}}).catch(()=>{});
 // mensagem pronta: quem é, de qual empresa, quantos funcionários e o que pediu
 function msgZap(){
   const c=consultora(),nome=S.dados.nome.trim(),emp=empresaNome(),faixa=FAIXAS.find(f=>f.id===S.faixa)?.t.toLowerCase();
   const cnpj=!S.semCnpj&&S.cnpj?` (CNPJ ${S.cnpj})`:'';
-  let m=`Olá, ${c.nome}!`;
+  let m=c.nome?`Olá, ${c.nome}!`:'Olá!';
   if(nome)m+=` Sou ${nome}${emp?`, da ${emp}${cnpj}`:''}.`;
   else if(emp)m+=` Sou da ${emp}${cnpj}.`;
   if(faixa)m+=` Temos ${faixa}.`;
@@ -788,8 +799,18 @@ const iconeZap=`<svg width="20" height="20" viewBox="0 0 24 24" fill="currentCol
 // botão verde do WhatsApp (com número configurado); sem número, abre o formulário de contato
 const botaoZap=txt=>`<a class="btn zap" data-zap href="${linkZap()}" target="_blank" rel="noopener">${iconeZap}${esc(txt)}</a>`;
 const botaoConsultor=cls=>comZap().length
-  ?botaoZap('Falar com uma consultora no WhatsApp')
+  ?botaoZap('Falar com uma consultora')
   :`<button type="button" class="${cls}" data-act="modo" data-v="consultor">Prefiro falar com um consultor</button>`;
+
+// botão fixo no canto e botões "consultor" da página: abrem a conversa com a mensagem pronta
+function atualizaZap(){
+  const ok=comZap().length;
+  let f=$('zapFixo');
+  if(ok&&!f){f=document.createElement('a');f.id='zapFixo';f.className='zap-fixo';f.target='_blank';f.rel='noopener';f.setAttribute('aria-label','Falar no WhatsApp');
+    f.innerHTML=iconeZap+'<span>Fale com uma consultora</span>';f.addEventListener('click',()=>{f.href=linkZap();track('autovenda_whatsapp',{onde:'fixo'})});document.body.appendChild(f)}
+  if(f)f.href=linkZap();
+  document.querySelectorAll('[data-go="consultor"]').forEach(a=>{if(ok&&!a.classList.contains('zap')){a.classList.remove('out');a.classList.add('zap');a.innerHTML=iconeZap+'Falar com uma consultora no WhatsApp'}});
+}
 
 /* ---------- Telas ---------- */
 const opt=(o,sel,key)=>`<button type="button" class="opt ${sel===o.id?'on':''}" data-k="${key}" data-v="${o.id}"><span class="ic">${o.ic.startsWith('svg:')?svg(o.ic.slice(4)):`<b style="font-size:13px">${o.ic}</b>`}</span><span><b>${o.t}</b><small>${o.s}</small></span></button>`;
@@ -898,7 +919,7 @@ function render(){
   if(S.step===P.OK){
     const contratar=S.modo==='contratar',equipe=S.modo==='equipe';
     const c=consultora();
-    const zap=c?botaoZap(`Falar com a ${c.nome} no WhatsApp`):`<a class="btn" href="tel:+554132781663">Ligar para (41) 3278-1663</a>`;
+    const zap=c?botaoZap(c.nome?`Falar com a ${c.nome} no WhatsApp`:'Falar no WhatsApp'):`<a class="btn" href="tel:+554132781663">Ligar para (41) 3278-1663</a>`;
     if(S.modo==='fora'){
       h=`<div class="ok"><div class="big">${svg('ok',36,3)}</div><div class="q">Recebemos o seu pedido!</div>
         <p>Uma consultora da eProtege vai entrar em contato com você.</p>${zap}</div>`;
@@ -906,7 +927,7 @@ function render(){
       h=`<div class="ok"><div class="big">${svg('ok',36,3)}</div><div class="q">Obrigada por preencher!</div>
         <p>Para empresas do porte da sua, um consultor precisa te atender para montar o plano certo. Nas próximas horas ele entra em contato. Se preferir adiantar, fale com a gente agora.</p>${zap}</div>`;
     }else h=`<div class="ok"><div class="big">${svg('ok',36,3)}</div><div class="q">${contratar?'Contrato enviado por e-mail!':'Pronto, recebemos!'}</div>
-      <p>${contratar?`O contrato vai para <b>${esc(S.dados.email)}</b>. Se não encontrar, confira a caixa de spam. ${c?`A ${esc(c.nome)}, sua consultora, vai cuidar do seu atendimento. Fale com ela agora:`:'Ficou com alguma dúvida? Fale com a gente agora.'}`:'Um consultor da eProtege vai entrar em contato em até 1 dia útil.'}</p>
+      <p>${contratar?`O contrato vai para <b>${esc(S.dados.email)}</b>. Se não encontrar, confira a caixa de spam. ${c&&c.nome?`A ${esc(c.nome)}, sua consultora, vai cuidar do seu atendimento. Fale com ela agora:`:'Ficou com alguma dúvida? Fale com a gente agora.'}`:'Um consultor da eProtege vai entrar em contato em até 1 dia útil.'}</p>
       ${contratar?zap:''}
       <div class="next">
         <div><span>1</span>${contratar?'Você recebe o contrato por e-mail':'Conversa rápida com o consultor'}</div>
@@ -1013,6 +1034,15 @@ $('cfg').addEventListener('submit',async e=>{
   track('autovenda_lead',{modo:S.modo,planos:S.sel.join('+'),faixa:S.faixa});
 });
 
+// manda o lead para o CRM (campanha da LP), no mesmo formato do formulário oficial de captação
+function enviarCRM(campos,interesse){
+  if(!CONFIG.crm?.url)return Promise.resolve();
+  const dados={token:CONFIG.crm.token,pagina:location.href,nome:campos['Nome'],telefone:campos['Telefone'],email:campos['E-mail'],empresa:campos['Empresa'],
+    funcionarios:{a:5,b:10,c:15,d:20,e:50,f:51}[S.faixa]||'',consentimento:true,cnpj:campos['CNPJ'],mensagem:interesse,interesse,
+    utm_source:UTM.utm_source||'',utm_medium:UTM.utm_medium||'',utm_campaign:UTM.utm_campaign||'',utm_content:UTM.utm_content||'',utm_term:UTM.utm_term||''};
+  return fetch(CONFIG.crm.url,{method:'POST',body:JSON.stringify(dados),keepalive:true}).then(r=>r.json()).then(j=>{if(!j.ok)console.warn('CRM recusou o lead',j)}).catch(e=>console.warn('CRM fora do ar',e));
+}
+
 function enviar(){
   const e=S.emp||{},faixa=FAIXAS.find(f=>f.id===S.faixa)?.t||'',planos=S.faixa?nomesSel():'';
   const tipo=S.modo==='contratar'?'Quer contrato':S.modo==='equipe'?'Plano sob medida (equipe liga)':S.modo==='fora'?'Fora de Curitiba e região (consultor liga)':'Falar com consultor';
@@ -1034,8 +1064,9 @@ function enviar(){
     parcela:condAtual()?.parc??null,ativacao:condAtual()?.ativ??null,parcelas:CONFIG.parcelas,funcionarios:faixa,empresa:campos['Empresa'],cnpj:campos['CNPJ'],sobMedida:['e','f'].includes(S.faixa),
     planos:S.sel,treinamentos:trein,vidas:{a:5,b:10,c:15,d:20}[S.faixa]||null,setor:e.cnaeDesc||atividade,momento}:null;
   const payload={campos,proposta,website:$('website').value,crm:{nome:campos['Nome'],email:campos['E-mail'],telefone:campos['Telefone'],empresa:campos['Empresa'],interesse,pagina:location.href,origem:UTM.utm_source||'',midia:UTM.utm_medium||'',campanha:UTM.utm_campaign||'',criativo:campos['Criativo']}};
-  if(!CONFIG.planilha){console.warn('CONFIG.planilha vazio: pedido não enviado',payload);return new Promise(r=>setTimeout(r,500))}
-  return fetch(CONFIG.planilha,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),keepalive:true}).catch(()=>{});
+  const crm=enviarCRM(campos,interesse);
+  if(!CONFIG.planilha){console.warn('CONFIG.planilha vazio: pedido não enviado à planilha',payload);return crm}
+  return fetch(CONFIG.planilha,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),keepalive:true}).catch(()=>{}).then(()=>crm);
 }
 
 /* ---------- Cartões de planos ---------- */
@@ -1082,6 +1113,7 @@ const CMP=[
 $('cmp').innerHTML=`<thead><tr><th class="e">Com a eProtege</th><th class="o">Do jeito tradicional</th></tr></thead><tbody>${CMP.map(r=>`<tr><td class="e"><span>${svg('ok',18,3)}${esc(r[0])}</span></td><td class="o"><span>${svg('x',18,2.6)}${esc(r[1])}</span></td></tr>`).join('')}</tbody>`;
 
 $('yr').textContent=new Date().getFullYear();
+atualizaZap();
 render();
 </script>
 </body>
