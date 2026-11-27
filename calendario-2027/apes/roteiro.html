@@ -6,86 +6,81 @@
 <title>Roteiro do encontro | Engenheiras em Campo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --ameixa: #512B52;
-    --lavanda: #635274;
-    --teal: #138A7A;   /* verde água forte: encontros online */
-    --menta: #138A7A;
-    --lima: #C8E63C;   /* verde limão forte: só destaques */
-    --bg: #FFFFFF;
-    --papel: #FFFFFF;
-    --linha: #E7E1E9;
-    --texto: #512B52;
-    --texto-2: #512B52;
-    --fundo-caixa: #F7F4F8;
-  }
+  /* Direção A · Tinta única (mesma do calendário) */
+  :root { --ink: #1D3FBF; --paper: #FFFFFF; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "Plus Jakarta Sans", Arial, sans-serif; background: var(--bg); color: var(--texto); line-height: 1.6; }
-  button, a { font-family: inherit; }
+  body { font-family: "Archivo", Arial, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.6; }
+  button, a { font-family: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
-  .tools { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.95); backdrop-filter: blur(6px);
-    border-bottom: 1px solid var(--linha); }
-  .tools-in { max-width: 880px; margin: 0 auto; padding: 12px 24px; display: flex; gap: 10px; align-items: center;
+  html { scroll-padding-top: 80px; }
+  .tools { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--ink); }
+  .tools-in { max-width: 860px; margin: 0 auto; padding: 10px 24px; display: flex; gap: 10px; align-items: center;
     justify-content: space-between; flex-wrap: wrap; }
-  .tools a, .tools button { font-size: 14px; font-weight: 600; color: var(--ameixa); text-decoration: none;
-    background: var(--papel); border: 1px solid var(--linha); border-radius: 10px; padding: 8px 14px; cursor: pointer; }
-  .tools a:hover, .tools button:hover { border-color: var(--ameixa); }
-  .tools .main { background: var(--ameixa); color: #fff; border-color: var(--ameixa); }
-  .tools .main:hover { background: var(--lavanda); }
+  .tools a { font-size: 15px; text-underline-offset: 4px; }
+  .tools button { font-size: 15px; font-weight: 500; background: var(--paper); border: 1px solid var(--ink);
+    padding: 9px 16px; min-height: 44px; cursor: pointer; }
+  .tools button:hover { background: var(--ink); color: var(--paper); }
+  .tools .main { background: var(--ink); color: var(--paper); }
   .tools .group { display: flex; gap: 8px; flex-wrap: wrap; }
 
-  .paper { max-width: 880px; margin: 28px auto 60px; background: var(--papel); border-radius: 18px;
-    border: 1px solid var(--linha); padding: 56px 64px; }
-  .eyebrow { font-size: 14px; font-weight: 700; color: var(--texto); }
-  h1 { font-size: 34px; font-weight: 800; line-height: 1.15; letter-spacing: -.6px; color: var(--ameixa); margin-top: 6px; }
-  .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; font-size: 14.5px; color: var(--texto-2); }
-  .meta b { color: var(--texto); }
-  .obj { margin-top: 24px; background: var(--lima); border-radius: 14px; padding: 16px 20px; font-size: 16px; }
-  .obj b { color: var(--ameixa); }
+  .paper { max-width: 860px; margin: 0 auto; padding: 48px 24px 72px; }
+  .eyebrow { font-size: 16px; font-weight: 500; }
+  h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; margin-top: 10px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 18px; font-size: 15.5px; padding-bottom: 20px;
+    border-bottom: 3px solid var(--ink); }
+  .meta b { font-weight: 700; }
+  .obj { margin-top: 20px; font-size: 18px; line-height: 1.5; }
+  .obj b { font-weight: 700; }
 
-  h2 { font-size: 20px; font-weight: 800; color: var(--ameixa); margin: 40px 0 12px; display: flex; gap: 12px; align-items: baseline; }
-  h2 span { font-size: 13px; color: var(--texto); font-weight: 800; }
-  p { font-size: 15.5px; }
-  .quote { border-left: 4px solid var(--teal); padding: 6px 0 6px 18px; font-size: 16.5px; font-style: italic; color: var(--texto); }
-  .block { border: 1px solid var(--linha); border-radius: 14px; padding: 16px 20px; margin-bottom: 12px; }
-  .block-h { display: flex; justify-content: space-between; gap: 12px; font-weight: 800; color: var(--ameixa); }
-  .block-h small { font-weight: 700; color: var(--texto); white-space: nowrap; }
-  ul { padding-left: 20px; margin-top: 8px; display: grid; gap: 4px; font-size: 15px; }
-  table { width: 100%; border-collapse: collapse; font-size: 15px; }
-  td { padding: 9px 10px 9px 0; border-top: 1px solid var(--linha); vertical-align: top; }
-  td:first-child { font-weight: 800; color: var(--ameixa); white-space: nowrap; width: 120px; }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .box { background: var(--fundo-caixa); border-radius: 14px; padding: 16px 18px; }
-  .box h3 { font-size: 14px; font-weight: 800; color: var(--texto); margin-bottom: 6px; }
-  .caption { white-space: pre-line; background: var(--fundo-caixa); border-radius: 14px; padding: 16px 18px; font-size: 15px; }
-  .tags { color: var(--texto); font-weight: 600; margin-top: 8px; font-size: 14px; }
-  .copy { font-size: 13px; font-weight: 700; color: var(--ameixa); background: none; border: 1px solid var(--linha);
-    border-radius: 8px; padding: 5px 10px; cursor: pointer; margin-left: auto; }
-  .copy:hover { border-color: var(--ameixa); }
-  ol.stories { padding-left: 20px; display: grid; gap: 6px; font-size: 15px; }
-  .check li { list-style: none; position: relative; padding-left: 28px; }
-  .check li::before { content: ""; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border: 2px solid var(--texto); border-radius: 4px; }
+  h2 { font-size: 24px; font-weight: 700; letter-spacing: -.01em; margin: 48px 0 14px; display: flex; gap: 14px;
+    align-items: baseline; padding-bottom: 8px; border-bottom: 1px solid var(--ink); }
+  h2 span { font-size: 24px; font-weight: 700; }
+  p { font-size: 16px; }
+  .quote { border-left: 5px solid var(--ink); padding: 4px 0 4px 20px; font-size: 18px; line-height: 1.55; }
+  .block { padding: 14px 0 16px; border-bottom: 1px solid var(--ink); }
+  .block:last-of-type { border-bottom: none; }
+  .block-h { display: flex; justify-content: space-between; gap: 12px; font-size: 18px; font-weight: 700; }
+  .block-h small { font-size: 15px; font-weight: 500; white-space: nowrap; }
+  ul { padding-left: 20px; margin-top: 8px; display: grid; gap: 6px; font-size: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--ink); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  td:first-child { font-weight: 700; white-space: nowrap; width: 130px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+  .box { padding: 14px 0 16px; border-bottom: 1px solid var(--ink); }
+  .box h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .caption { white-space: pre-line; border: 1px solid var(--ink); padding: 16px 18px; font-size: 16px; }
+  .tags { font-weight: 500; margin-top: 10px; font-size: 15px; }
+  .copy { font-size: 15px; font-weight: 500; background: var(--paper); border: 1px solid var(--ink);
+    min-height: 44px; padding: 8px 14px; margin: 0 0 14px; display: block; cursor: pointer; }
+  .copy:hover { background: var(--ink); color: var(--paper); }
+  ol.stories { padding-left: 22px; display: grid; gap: 8px; font-size: 16px; }
   .check { padding-left: 0; }
-  .next { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--linha); display: flex; justify-content: space-between;
-    gap: 16px; flex-wrap: wrap; font-size: 14px; }
-  .next a { color: var(--ameixa); font-weight: 700; text-decoration: none; }
-  .next a:hover { text-decoration: underline; }
-  .foot { font-size: 12.5px; color: var(--texto-2); margin-top: 24px; }
+  .check li { list-style: none; position: relative; padding-left: 30px; }
+  .check li::before { content: ""; position: absolute; left: 0; top: 4px; width: 17px; height: 17px; border: 2px solid var(--ink); }
+  .next { margin-top: 56px; padding-top: 18px; border-top: 3px solid var(--ink); display: flex; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap; font-size: 16px; }
+  .next a { font-weight: 700; text-decoration: none; }
+  .next a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .foot { font-size: 14px; margin-top: 28px; }
 
   @media (max-width: 700px) {
-    .tools-in { padding: 10px 16px; }
-    .paper { margin: 16px; padding: 28px 20px; border-radius: 14px; }
-    h1 { font-size: 26px; }
+    .tools-in { padding: 8px 16px; flex-wrap: nowrap; }
+    .tools button { padding: 9px 10px; font-size: 14px; }
+    .tools .group { flex-wrap: nowrap; }
+    .paper { padding: 32px 16px 56px; }
     .grid2 { grid-template-columns: 1fr; }
-    td:first-child { width: 90px; }
+    td:first-child { width: 80px; }
+    .quote { font-size: 17px; }
   }
   @media print {
-    body { background: #fff; }
     .tools, .copy, .next { display: none; }
-    .paper { border: none; margin: 0; padding: 0; max-width: none; }
-    .block, .box, .obj, .caption { break-inside: avoid; }
+    .paper { padding: 0; max-width: none; }
+    .block, .box, .caption, tr { break-inside: avoid; }
+    h2 { break-after: avoid; }
   }
 </style>
 </head>
@@ -105,7 +100,7 @@
 <script src="roteiros.js"></script>
 <script>
   const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
-  const DIAS = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+  const DIAS = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
   const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   const dateOf = iso => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
   const longDate = iso => { const d = dateOf(iso); return `${DIAS[d.getDay()]}, ${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`; };
@@ -149,7 +144,8 @@
     </div>
     <div class="obj"><b>Objetivo:</b> ${esc(e.obj)}</div>
 
-    <h2><span>01</span>Abertura <button class="copy" data-copy="abre">Copiar</button></h2>
+    <h2><span>01</span>Abertura</h2>
+    <button class="copy" data-copy="abre">Copiar a fala de abertura</button>
     <p class="quote">${esc(e.abre)}</p>
 
     <h2><span>02</span>Estrutura do encontro</h2>
@@ -172,13 +168,15 @@
     ${next ? `<p style="margin-top:12px">Anunciar o próximo: <b>${esc(next.short)}</b>, ${longDate(next.date)}, 19h.</p>` : ""}
 
     ${MKT ? `
-    <h2><span>06</span>Legenda do post <button class="copy" data-copy="legenda">Copiar</button></h2>
+    <h2><span>06</span>Legenda do post</h2>
+    <button class="copy" data-copy="legenda">Copiar a legenda</button>
     <div class="caption">${esc(e.legenda)}<div class="tags">${esc(e.tags)}</div></div>
 
     <h2><span>07</span>Stories</h2>
     <ol class="stories">${e.stories.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
 
-    <h2><span>08</span>Convite para WhatsApp <button class="copy" data-copy="whats">Copiar</button></h2>
+    <h2><span>08</span>Convite para WhatsApp</h2>
+    <button class="copy" data-copy="whats">Copiar o convite</button>
     <div class="caption">${esc(e.whats)}</div>
 
     <h2><span>09</span>Cronograma de divulgação</h2>

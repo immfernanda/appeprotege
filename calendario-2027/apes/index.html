@@ -3,207 +3,168 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Calendário APES 2027 | Engenheiras em Campo</title>
-<meta name="description" content="Calendário 2027 dos treinamentos para mulheres engenheiras de segurança do trabalho da APES." />
+<title>Calendário 2027 | Encontros para mulheres engenheiras · APES</title>
+<meta name="description" content="Calendário 2027 dos encontros para mulheres engenheiras de segurança do trabalho da APES, com a Engenheira Brenda Rocha." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    /* Paleta escolhida pela Fernanda */
-    --ameixa: #512B52;
-    --lavanda: #635274;
-    --teal: #138A7A;   /* verde água forte: encontros online */
-    --menta: #138A7A;
-    --lima: #C8E63C;   /* verde limão forte: só destaques */
-
-    --bg: #FFFFFF;
-    --painel: #FFFFFF;
-    --painel-2: #FFFFFF;
-    --linha: #E7E1E9;
-    --texto: #512B52;   /* cor única de texto */
-    --texto-2: #512B52;
-    --escuro: #FFFFFF;  /* texto sobre as cores cheias */
-  }
+  /* Direção A · Tinta única: tudo numa cor só, como calendário impresso em uma tinta */
+  :root { --ink: #1D3FBF; --paper: #FFFFFF; --on: 5px; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "Plus Jakarta Sans", Arial, sans-serif; background: var(--bg); color: var(--texto);
-    line-height: 1.5; min-height: 100vh; }
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px 64px; }
+  body { font-family: "Archivo", Arial, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.5; }
   a { color: inherit; }
-  button { font-family: inherit; }
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px 72px; }
 
-  /* Topo */
-  .bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; }
-  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; }
-  .logo i { width: 26px; height: 26px; border-radius: 8px; background: var(--ameixa); display: grid; place-items: center;
-    font-style: normal; color: var(--lima); font-size: 13px; font-weight: 800; }
-  .bar a.link { font-size: 14px; font-weight: 600; color: var(--ameixa); background: #fff; text-decoration: none;
-    border: 1px solid var(--linha); border-radius: 10px; padding: 9px 14px; }
-  .bar a.link:hover { border-color: var(--ameixa); }
+  .bar { display: flex; justify-content: flex-end; padding: 20px 0 0; font-size: 15px; }
+  .bar a { text-decoration: underline; text-underline-offset: 4px; }
 
-  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap;
-    padding: 28px 0 30px; }
-  .head h1 { font-size: clamp(36px, 6vw, 60px); font-weight: 800; line-height: 1; letter-spacing: -1.5px; color: var(--ameixa); }
-  .head h1 span { color: inherit; }
-  .head .when { display: inline-block; margin-top: 12px; background: var(--lima); color: var(--ameixa); font-weight: 700;
-    font-size: 14px; border-radius: 10px; padding: 6px 12px; }
-  .head p { color: var(--texto-2); font-size: 16px; margin-top: 10px; }
-  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; font-weight: 600; color: var(--texto-2); }
-  .legend span { display: flex; align-items: center; gap: 8px; }
-  .legend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+  .top { text-align: center; padding: 24px 0 8px; }
+  .top .who { font-size: 18px; font-weight: 500; }
+  .top h1 { font-size: clamp(52px, 10vw, 112px); font-weight: 700; letter-spacing: -.03em; line-height: 1; margin: 18px 0 18px; }
+  .top p { font-size: 18px; }
 
-  /* Stepper dos meses */
-  .stepper { background: var(--painel); border: 1px solid var(--linha); border-radius: 24px; padding: 22px 26px 18px;
-    overflow-x: auto; }
-  .steps { display: grid; grid-template-columns: repeat(12, minmax(64px, 1fr)); min-width: 760px; }
-  .step { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px;
-    background: none; border: none; color: var(--texto-2); cursor: pointer; padding: 0 2px; }
-  .step::before { content: ""; position: absolute; top: 19px; left: -50%; width: 100%; height: 2px;
-    background: var(--linha); z-index: 0; }
-  .step:first-child::before { display: none; }
-  .step.done::before, .step.on::before { background: var(--teal); }
-  .dot { position: relative; z-index: 1; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
-    font-weight: 800; font-size: 14px; background: #fff; border: 2px solid var(--linha); color: var(--texto-2);
-    transition: transform .15s; }
-  .step:hover .dot { transform: scale(1.08); }
-  .step.done .dot { background: var(--teal); border-color: var(--teal); color: #fff; }
-  .step.on .dot { background: var(--ameixa); border-color: var(--ameixa); color: var(--lima);
-    box-shadow: 0 0 0 5px var(--lima); }
-  .step b { font-size: 14px; font-weight: 700; color: var(--texto); }
-  .step.on b { color: var(--ameixa); }
-  .step small { font-size: 11.5px; color: var(--texto-2); margin-top: -6px; }
+  /* Meses */
+  .months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); margin-top: 52px; border-top: 1px solid var(--ink); }
+  .months button { padding: 12px 0 10px; font-size: 15px; font-weight: 500; border-bottom: 4px solid transparent; }
+  .months button:hover { border-bottom-color: var(--ink); }
+  .months button[aria-current="true"] { font-weight: 700; border-bottom-color: var(--ink); }
 
-  /* Mês */
-  .month { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 22px; margin-top: 22px; }
-  .panel { background: var(--painel); border: 1px solid var(--linha); border-radius: 28px; padding: 26px; }
-  .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
-  .cal-head h2 { font-size: 30px; font-weight: 800; letter-spacing: -.5px; }
-  .cal-head h2 span { color: inherit; font-weight: inherit; }
-  .nav { display: flex; gap: 8px; }
-  .nav button { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--linha); background: transparent;
-    color: var(--ameixa); font-size: 18px; cursor: pointer; }
-  .nav button:hover:not(:disabled) { background: var(--ameixa); color: var(--lima); border-color: var(--ameixa); }
-  .nav button:disabled { opacity: .3; cursor: default; }
-  .wd, .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
-  .wd div { text-align: center; font-size: 12px; font-weight: 700; color: var(--texto-2); padding-bottom: 6px; }
-  .day { min-height: 92px; border-radius: 14px; padding: 8px; background: #F7F4F8;
-    display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .day.empty { background: transparent; }
-  .day.we { background: transparent; border: 1px dashed var(--linha); }
-  .day .n { font-size: 13px; font-weight: 700; color: var(--texto-2); }
-  .day.hol .n { text-decoration: line-through; opacity: .6; }
-  .day .hol-name { font-size: 10.5px; color: var(--texto-2); opacity: .8; line-height: 1.2; }
-  .day .ref { font-size: 10.5px; color: var(--texto); font-weight: 600; line-height: 1.2; }
-  .day.train { cursor: pointer; }
-  .day.train.online { background: var(--teal); }
-  .day.train.pres { background: var(--ameixa); }
-  .day.train.pres .n, .day.train.pres .theme { color: #fff; }
-  .day.train .n { color: var(--escuro); }
-  .day.train .theme { font-size: 11.5px; font-weight: 700; color: var(--escuro); line-height: 1.25; }
-  .day.train:hover { filter: brightness(1.05); }
-  .day.today { outline: 2px solid var(--teal); outline-offset: -2px; }
+  .mh { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 40px;
+    border-bottom: 3px solid var(--ink); padding-bottom: 10px; }
+  .mh h2 { font-size: clamp(32px, 5vw, 44px); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+  .mh .right { display: flex; align-items: center; gap: 20px; font-size: 15px; }
+  .nav { display: flex; }
+  .nav button { width: 44px; height: 44px; font-size: 22px; border: 1px solid var(--ink); }
+  .nav button + button { border-left: none; }
+  .nav button:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+  .nav button:disabled { opacity: .25; cursor: default; }
 
-  /* Cards do mês */
-  .side { display: flex; flex-direction: column; gap: 14px; }
-  .side h3 { font-size: 15px; font-weight: 700; color: var(--texto-2); padding: 0 4px; }
-  .card { background: var(--painel-2); border: 1px solid var(--linha); border-radius: 22px; padding: 18px 20px;
-    display: grid; grid-template-columns: 58px 1fr; gap: 14px; align-items: start; scroll-margin-top: 20px;
-    text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
-  .card:hover { border-color: var(--ameixa); transform: translateY(-2px); }
-  .card.flash { box-shadow: 0 0 0 3px var(--lima); }
-  .card .open { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--ameixa);
-    background: var(--lima); border-radius: 8px; padding: 5px 10px; }
-  .card .date { border-radius: 14px; text-align: center; padding: 8px 0 6px; color: var(--escuro); }
-  .card .date b { display: block; font-size: 24px; font-weight: 800; line-height: 1; }
-  .card .date span { font-size: 11px; font-weight: 700; }
-  .card h4 { font-size: 16px; font-weight: 800; line-height: 1.25; }
-  .card p { font-size: 13px; color: var(--texto-2); margin-top: 4px; }
-  .card .meta { font-size: 12.5px; font-weight: 700; color: var(--texto); margin-top: 8px; }
-  .notes { font-size: 13px; color: var(--texto-2); padding: 4px 6px; display: grid; gap: 4px; }
-  .notes b { color: var(--texto); }
+  /* Grade */
+  .wd, .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .wd div { font-size: 14px; padding: 10px 10px; border-bottom: 1px solid var(--ink); }
+  .day { min-height: 112px; padding: 10px; display: flex; flex-direction: column; gap: 4px; min-width: 0;
+    border-bottom: 1px solid var(--ink); border-right: 1px solid var(--ink); text-decoration: none; }
+  .day:nth-child(7n) { border-right: none; }
+  .day .n { font-size: 15px; font-weight: 700; }
+  .day .t { font-size: 13px; font-weight: 500; line-height: 1.3; }
+  .day .x { font-size: 13px; line-height: 1.3; }
+  .day.hol .n { text-decoration: line-through; }
+  a.day.online { box-shadow: inset 0 var(--on) 0 var(--ink); padding-top: 13px; }
+  a.day.pres { background: var(--ink); color: var(--paper); }
+  a.day:hover .t { text-decoration: underline; text-underline-offset: 3px; }
+
+  .key { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; font-size: 14px; margin-top: 18px; }
+  .key span { display: inline-flex; align-items: center; gap: 8px; }
+  .key i { width: 16px; height: 16px; display: inline-block; border: 1px solid var(--ink); }
+  .key i.on { border-top-width: var(--on); }
+  .key i.pr { background: var(--ink); }
+  .key s { font-weight: 700; }
+
+  /* Lista do mês */
+  .list { margin-top: 44px; }
+  .list h3, .year h2 { font-size: 22px; font-weight: 700; padding-bottom: 10px; border-bottom: 3px solid var(--ink); }
+  .row { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 24px; align-items: center;
+    padding: 20px 0; border-bottom: 1px solid var(--ink); text-decoration: none; }
+  .row .d { font-size: 44px; font-weight: 700; line-height: 1; letter-spacing: -.02em; }
+  .row .d small { display: block; font-size: 14px; font-weight: 500; letter-spacing: 0; margin-top: 6px; }
+  .row h4 { font-size: 20px; font-weight: 700; line-height: 1.25; }
+  .row p { font-size: 15px; margin-top: 4px; }
+  .row .go { font-size: 15px; font-weight: 700; white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; }
+  .row:hover h4 { text-decoration: underline; text-underline-offset: 4px; }
+  .notes { font-size: 14px; padding: 16px 0 0; display: grid; gap: 4px; }
 
   /* Ano */
-  .year { margin-top: 44px; }
-  .year h2 { font-size: 26px; font-weight: 800; letter-spacing: -.4px; margin-bottom: 16px; }
-  .year-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-  .ym { background: var(--painel); border: 1px solid var(--linha); border-radius: 20px; padding: 16px 18px;
-    text-align: left; color: var(--texto); cursor: pointer; transition: background .15s; }
-  .ym:hover { border-color: var(--teal); }
-  .ym.on { border-color: var(--ameixa); }
-  .ym b { font-size: 16px; font-weight: 800; }
-  .ym ul { list-style: none; margin-top: 10px; display: grid; gap: 7px; }
-  .ym li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; font-size: 13px; color: var(--texto-2); line-height: 1.3; }
-  .ym li span { font-weight: 800; color: var(--escuro); border-radius: 6px; text-align: center; font-size: 12px;
-    padding: 2px 0; align-self: start; }
+  .year { margin-top: 64px; }
+  .ygrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 32px; }
+  .ym { padding: 18px 0 20px; border-bottom: 1px solid var(--ink); }
+  .ym button { font-size: 18px; font-weight: 700; text-decoration: underline; text-decoration-color: transparent;
+    text-underline-offset: 4px; }
+  .ym button:hover { text-decoration-color: var(--ink); }
+  .ym ul { list-style: none; margin-top: 10px; display: grid; gap: 8px; }
+  .ym li a { display: grid; grid-template-columns: 30px 1fr; gap: 8px; font-size: 14px; line-height: 1.35; text-decoration: none; }
+  .ym li a:hover span:last-child { text-decoration: underline; }
+  .ym li b { font-weight: 700; }
+  .ym li.pres b { background: var(--ink); color: var(--paper); text-align: center; align-self: start; }
+  .ym li.online b { box-shadow: inset 0 var(--on) 0 var(--ink); text-align: center; align-self: start; padding-top: 4px; }
 
-  footer { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--linha); display: flex;
-    justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--texto-2); }
-  footer a { color: var(--ameixa); font-weight: 600; }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--ink); display: flex;
+    justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; }
+  footer a { text-underline-offset: 4px; }
 
-  @media (max-width: 1000px) {
-    .month { grid-template-columns: 1fr; }
-    .year-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 960px) {
+    .months { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .ygrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 640px) {
-    .wrap { padding: 0 16px 48px; }
-    .bar a.link { font-size: 13px; padding: 8px 10px; }
-    .head { padding: 16px 0 22px; }
-    .stepper { padding: 18px 14px 14px; border-radius: 20px; }
-    .panel { padding: 16px 12px; border-radius: 22px; }
-    .cal-head h2 { font-size: 24px; }
-    .wd, .days { gap: 4px; }
-    .day { min-height: 48px; padding: 5px; border-radius: 10px; }
-    .day .theme, .day .hol-name, .day .ref { display: none; }
-    .day .n { font-size: 12px; }
-    .year-grid { grid-template-columns: 1fr; }
+    .wrap { padding: 0 16px 56px; }
+    .bar { justify-content: center; }
+    .top { padding-top: 16px; }
+    .top .who, .top p { font-size: 16px; }
+    .months { margin-top: 36px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .months button { min-height: 44px; }
+    .mh .right span { display: none; }
+    .wd div { padding: 8px 4px; text-align: center; font-size: 12px; }
+    .day { min-height: 56px; padding: 6px 4px; align-items: center; }
+    a.day.online { padding-top: 9px; }
+    .day .t, .day .x { display: none; }
+    .row { grid-template-columns: 64px minmax(0, 1fr); gap: 14px; }
+    .row .d { font-size: 34px; }
+    .row .go { grid-column: 2; }
+    .row h4 { font-size: 18px; }
+    .ygrid { grid-template-columns: 1fr; }
   }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="bar">
-    <div class="logo"><i>BR</i>Engenheira Brenda Rocha</div>
-    <a class="link" href="../apes-blog/">Versão detalhada →</a>
-  </div>
+  <div class="bar"><a href="../apes-blog/">Versão detalhada</a></div>
 
-  <div class="head">
-    <div>
-      <h1>Calendário <span>2027</span></h1>
-      <p>Encontros para mulheres engenheiras · APES</p>
-      <span class="when">Sugestão de dias: quartas, 19h, a cada 15 dias</span>
-    </div>
-    <div class="legend">
-      <span><i style="background:var(--teal)"></i>Online</span>
-      <span><i style="background:var(--ameixa)"></i>Presencial em Curitiba</span>
-      <span><i style="border:1px dashed var(--texto-2)"></i>Feriado</span>
-    </div>
-  </div>
+  <header class="top">
+    <div class="who">Engenheira Brenda Rocha</div>
+    <h1>Calendário 2027</h1>
+    <p>Encontros para mulheres engenheiras · APES</p>
+    <p>Sugestão de dias: quartas, 19h, a cada 15 dias</p>
+  </header>
 
-  <nav class="stepper" aria-label="Meses"><div class="steps" id="steps"></div></nav>
+  <nav class="months" id="months" aria-label="Meses"></nav>
 
-  <div class="month">
-    <section class="panel">
-      <div class="cal-head">
-        <h2 id="calTitle"></h2>
+  <section aria-labelledby="calTitle">
+    <div class="mh">
+      <h2 id="calTitle"></h2>
+      <div class="right">
+        <span id="count"></span>
         <div class="nav">
           <button id="prev" aria-label="Mês anterior">‹</button>
           <button id="next" aria-label="Próximo mês">›</button>
         </div>
       </div>
-      <div class="wd"><div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div></div>
-      <div class="days" id="days"></div>
-    </section>
-    <aside class="side" id="side"></aside>
-  </div>
+    </div>
+    <div class="wd" aria-hidden="true"><div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div></div>
+    <div class="days" id="days"></div>
+    <div class="key">
+      <span><i class="on"></i>Online</span>
+      <span><i class="pr"></i>Presencial em Curitiba</span>
+      <span><s>8</s>Feriado</span>
+    </div>
+  </section>
+
+  <section class="list">
+    <h3 id="listTitle"></h3>
+    <div id="rows"></div>
+  </section>
 
   <section class="year">
     <h2>O ano inteiro</h2>
-    <div class="year-grid" id="yearGrid"></div>
+    <div class="ygrid" id="ygrid"></div>
   </section>
 
   <footer>
     <span>Proposta para a APES · datas e temas são sugestões</span>
-    <a href="../apes-blog/">Ver fichas completas, posts e público</a>
+    <a href="../apes-blog/">Ver a versão detalhada dos encontros</a>
   </footer>
 </div>
 
@@ -211,11 +172,12 @@
 <script>
   const YEAR = 2027;
   const MESES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
-  const DIAS = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+  const DIAS = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
   const pad = n => String(n).padStart(2, "0");
   const keyOf = (m, d) => `${YEAR}-${pad(m + 1)}-${pad(d)}`;
   const dateOf = iso => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
   const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const $ = id => document.getElementById(id);
 
   const HOLIDAYS = {
     "2027-01-01": "Ano Novo", "2027-02-08": "Carnaval", "2027-02-09": "Carnaval", "2027-02-10": "Cinzas",
@@ -225,88 +187,77 @@
     "2027-11-20": "Consciência Negra", "2027-12-25": "Natal",
   };
   const REFS = {
-    "2027-01-13": "Nascimento de Enedina Alves Marques", "2027-02-11": "Mulheres e Meninas na Ciência",
-    "2027-03-08": "Dia Internacional da Mulher", "2027-04-28": "Dia Mundial da SST",
-    "2027-06-23": "Dia da Mulher na Engenharia", "2027-07-27": "Prevenção de Acidentes do Trabalho",
-    "2027-09-10": "Prevenção do Suicídio", "2027-11-27": "Dia do Técnico de Segurança", "2027-12-11": "Dia do Engenheiro",
+    "2027-02-11": "Mulheres e Meninas na Ciência", "2027-03-08": "Dia Internacional da Mulher",
+    "2027-04-28": "Dia Mundial da SST", "2027-06-23": "Dia da Mulher na Engenharia",
+    "2027-07-27": "Prevenção de Acidentes do Trabalho", "2027-09-10": "Prevenção do Suicídio",
+    "2027-11-27": "Dia do Técnico de Segurança", "2027-12-11": "Dia do Engenheiro",
   };
 
   const T = ENCONTROS; // dados e roteiros em roteiros.js
-
-  const _now = new Date();
-  const TODAY = keyOf(_now.getMonth(), _now.getDate());
-  let view = _now.getFullYear() === YEAR ? _now.getMonth() : 0;
+  const now = new Date();
+  let view = now.getFullYear() === YEAR ? now.getMonth() : 0;
   const inMonth = m => T.filter(t => dateOf(t.date).getMonth() === m);
-  const color = t => t.pres ? "var(--ameixa)" : "var(--teal)";
-  const ink = () => "#fff";
+  const fmt = t => t.pres ? "presencial em Curitiba" : "online";
+  const link = t => `roteiro.html?d=${t.date}`;
+  const plural = n => `${n} ${n === 1 ? "encontro" : "encontros"}`;
 
-  function renderSteps() {
-    document.getElementById("steps").innerHTML = MESES.map((m, i) =>
-      `<button class="step ${i < view ? "done" : ""} ${i === view ? "on" : ""}" data-m="${i}">
-        <span class="dot">${i < view ? "✓" : pad(i + 1)}</span><b>${m.slice(0, 3)}</b><small>${inMonth(i).length} encontros</small>
-      </button>`).join("");
-    document.querySelectorAll(".step").forEach(b => b.onclick = () => go(+b.dataset.m));
-    const on = document.querySelector(".step.on");
-    if (on) on.scrollIntoView({ block: "nearest", inline: "center" });
+  function renderMonths() {
+    $("months").innerHTML = MESES.map((m, i) =>
+      `<button data-m="${i}" aria-current="${i === view}">${m.slice(0, 3)}</button>`).join("");
+    $("months").querySelectorAll("button").forEach(b => b.onclick = () => go(+b.dataset.m));
   }
 
   function renderCalendar() {
-    document.getElementById("calTitle").innerHTML = `${MESES[view]} <span>${YEAR}</span>`;
-    document.getElementById("prev").disabled = view === 0;
-    document.getElementById("next").disabled = view === 11;
+    $("calTitle").textContent = MESES[view];
+    $("count").textContent = plural(inMonth(view).length);
+    $("prev").disabled = view === 0;
+    $("next").disabled = view === 11;
     const first = new Date(YEAR, view, 1).getDay(), total = new Date(YEAR, view + 1, 0).getDate();
     let html = "";
-    for (let i = 0; i < first; i++) html += `<div class="day empty"></div>`;
+    for (let i = 0; i < first; i++) html += `<div class="day" aria-hidden="true"></div>`;
     for (let d = 1; d <= total; d++) {
-      const k = keyOf(view, d), dow = (first + d - 1) % 7, t = T.find(x => x.date === k);
-      const cls = ["day", t ? `train ${t.pres ? "pres" : "online"}` : "", HOLIDAYS[k] ? "hol" : "",
-        !t && (dow === 0 || dow === 6) ? "we" : "", k === TODAY ? "today" : ""].join(" ");
-      html += `<div class="${cls}" ${t ? `data-go="${k}" title="${esc(t.title)}"` : ""}>
-        <span class="n">${d}</span>
-        ${t ? `<span class="theme">${esc(t.short)}</span>` : ""}
-        ${HOLIDAYS[k] ? `<span class="hol-name">${esc(HOLIDAYS[k])}</span>` : ""}
-        ${!t && REFS[k] ? `<span class="ref">${esc(REFS[k])}</span>` : ""}
-      </div>`;
+      const k = keyOf(view, d), t = T.find(x => x.date === k);
+      if (t) {
+        html += `<a class="day ${t.pres ? "pres" : "online"}" href="${link(t)}" aria-label="${d} de ${MESES[view].toLowerCase()}: ${esc(t.short)}, ${fmt(t)}. Abrir roteiro">
+          <span class="n">${d}</span><span class="t">${esc(t.short)}</span></a>`;
+      } else {
+        const note = HOLIDAYS[k] || REFS[k];
+        html += `<div class="day ${HOLIDAYS[k] ? "hol" : ""}" ${HOLIDAYS[k] ? `aria-label="${d}, ${esc(HOLIDAYS[k])}, feriado"` : ""}><span class="n">${d}</span>${note ? `<span class="x">${esc(note)}</span>` : ""}</div>`;
+      }
     }
-    document.getElementById("days").innerHTML = html;
-    document.querySelectorAll("[data-go]").forEach(el => el.onclick = () => {
-      const c = document.getElementById("c-" + el.dataset.go);
-      c.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      c.classList.add("flash"); setTimeout(() => c.classList.remove("flash"), 1400);
-    });
+    const rest = (7 - (first + total) % 7) % 7;
+    for (let i = 0; i < rest; i++) html += `<div class="day" aria-hidden="true"></div>`;
+    $("days").innerHTML = html;
   }
 
-  function renderSide() {
+  function renderList() {
+    $("listTitle").textContent = `Encontros de ${MESES[view].toLowerCase()}`;
     const notes = Object.keys({ ...HOLIDAYS, ...REFS }).filter(k => dateOf(k).getMonth() === view).sort()
-      .map(k => `<div><b>${pad(dateOf(k).getDate())}</b> ${esc(HOLIDAYS[k] ? HOLIDAYS[k] + " (feriado)" : REFS[k])}</div>`).join("");
-    document.getElementById("side").innerHTML = `<h3>Encontros de ${MESES[view].toLowerCase()}</h3>` +
-      inMonth(view).map(t => {
-        const d = dateOf(t.date);
-        return `<a class="card" id="c-${t.date}" href="roteiro.html?d=${t.date}">
-          <div class="date" style="background:${color(t)};color:${ink(t)}"><b>${pad(d.getDate())}</b><span>${MESES[view].slice(0, 3).toUpperCase()}</span></div>
-          <div><h4>${esc(t.short)}</h4><p>${esc(t.title)}</p>
-          <div class="meta">${DIAS[d.getDay()]}, 19h · ${t.pres ? "presencial em Curitiba" : "online"}</div>
-          <span class="open">Abrir roteiro →</span></div>
-        </a>`;
-      }).join("") + (notes ? `<div class="notes">${notes}</div>` : "");
+      .map(k => `<div>${pad(dateOf(k).getDate())}/${pad(view + 1)} · ${esc(HOLIDAYS[k] ? HOLIDAYS[k] + " (feriado)" : REFS[k])}</div>`).join("");
+    $("rows").innerHTML = inMonth(view).map(t => {
+      const d = dateOf(t.date);
+      return `<a class="row" href="${link(t)}">
+        <div class="d">${pad(d.getDate())}<small>${DIAS[d.getDay()]}, 19h</small></div>
+        <div><h4>${esc(t.short)}</h4><p>${esc(t.title)} · ${fmt(t)}</p></div>
+        <span class="go">Abrir roteiro</span>
+      </a>`;
+    }).join("") + (notes ? `<div class="notes">${notes}</div>` : "");
   }
 
   function renderYear() {
-    document.getElementById("yearGrid").innerHTML = MESES.map((m, i) =>
-      `<button class="ym ${i === view ? "on" : ""}" data-m="${i}"><b>${m}</b><ul>` +
-      inMonth(i).map(t => `<li><span style="background:${color(t)};color:${ink(t)}">${pad(dateOf(t.date).getDate())}</span>${esc(t.short)}</li>`).join("") +
-      `</ul></button>`).join("");
-    document.querySelectorAll(".ym").forEach(b => b.onclick = () => {
+    $("ygrid").innerHTML = MESES.map((m, i) => `<div class="ym"><button data-m="${i}">${m}</button><ul>` +
+      inMonth(i).map(t => `<li class="${t.pres ? "pres" : "online"}"><a href="${link(t)}"><b>${pad(dateOf(t.date).getDate())}</b><span>${esc(t.short)}</span></a></li>`).join("") +
+      `</ul></div>`).join("");
+    $("ygrid").querySelectorAll("button").forEach(b => b.onclick = () => {
       go(+b.dataset.m);
-      document.querySelector(".stepper").scrollIntoView({ behavior: "smooth", block: "start" });
+      $("months").scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }
 
-  function go(m) { view = m; render(); }
-  function render() { renderSteps(); renderCalendar(); renderSide(); renderYear(); }
-  document.getElementById("prev").onclick = () => view > 0 && go(view - 1);
-  document.getElementById("next").onclick = () => view < 11 && go(view + 1);
-  render();
+  function go(m) { view = m; renderMonths(); renderCalendar(); renderList(); }
+  $("prev").onclick = () => view > 0 && go(view - 1);
+  $("next").onclick = () => view < 11 && go(view + 1);
+  go(view); renderYear();
 </script>
 </body>
 </html>
