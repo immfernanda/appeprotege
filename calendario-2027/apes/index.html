@@ -3,508 +3,325 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Engenheiras em Campo | APES 2027</title>
-<meta name="description" content="Agenda 2027 de treinamentos para mulheres engenheiras de segurança do trabalho da APES." />
+<title>Calendário APES 2027 | Engenheiras em Campo</title>
+<meta name="description" content="Calendário 2027 dos treinamentos para mulheres engenheiras de segurança do trabalho da APES." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --preto: #111111;
-    --amarelo: #FFD21F;
-    --branco: #FFFFFF;
-    --cinza: #F2F2F0;
-    --linha: #D9D9D4;
-    --texto-2: #4A4A46;
+    /* Paleta escolhida pela Fernanda */
+    --ameixa: #512B52;
+    --lavanda: #635274;
+    --teal: #7BB0A8;
+    --menta: #A7DBAB;
+    --lima: #E4F5B1;
+
+    --bg: var(--ameixa);
+    --painel: #5A3A62;
+    --painel-2: var(--lavanda);
+    --linha: rgba(228, 245, 177, .16);
+    --texto: #FFFFFF;
+    --texto-2: #D9CCE0;
+    --escuro: #2E1630;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "Barlow", Arial, sans-serif; background: var(--branco); color: var(--preto);
-    font-size: 17px; line-height: 1.5; }
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  body { font-family: "Plus Jakarta Sans", Arial, sans-serif; background: var(--bg); color: var(--texto);
+    line-height: 1.5; min-height: 100vh; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px 64px; }
   a { color: inherit; }
+  button { font-family: inherit; }
 
   /* Topo */
-  .bar { display: flex; justify-content: space-between; align-items: center; gap: 16px;
-    padding: 18px 0; border-bottom: 2px solid var(--preto); font-weight: 600; font-size: 15px; }
-  .bar nav { display: flex; gap: 22px; flex-wrap: wrap; }
-  .bar nav a { text-decoration: none; }
-  .bar nav a:hover { text-decoration: underline; }
-  .hero { padding: 48px 0 36px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: end; }
-  .hero h1 { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: clamp(64px, 11vw, 148px);
-    line-height: .86; text-transform: uppercase; }
-  .hero h1 span { background: var(--amarelo); padding: .06em .08em 0; display: inline-block; margin-top: .06em; }
-  .hero p { font-size: 20px; color: var(--texto-2); max-width: 520px; }
-  .hero p b { color: var(--preto); }
-  .strip { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 6px; height: 280px; }
-  .strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; }
+  .logo i { width: 26px; height: 26px; border-radius: 8px; background: var(--lima); display: grid; place-items: center;
+    font-style: normal; color: var(--ameixa); font-size: 13px; font-weight: 800; }
+  .bar a.link { font-size: 14px; font-weight: 600; color: var(--lima); text-decoration: none;
+    border: 1px solid var(--linha); border-radius: 10px; padding: 9px 14px; }
+  .bar a.link:hover { background: var(--painel); }
 
-  /* Meses */
-  .months { display: grid; grid-template-columns: repeat(12, 1fr); border: 2px solid var(--preto);
-    margin-top: 56px; position: sticky; top: 0; z-index: 5; background: var(--branco); }
-  .months button { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 20px;
-    background: var(--branco); border: none; border-right: 1px solid var(--linha); padding: 12px 0;
-    cursor: pointer; color: var(--preto); }
-  .months button:last-child { border-right: none; }
-  .months button:hover { background: var(--cinza); }
-  .months button.on { background: var(--preto); color: var(--amarelo); }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap;
+    padding: 28px 0 30px; }
+  .head h1 { font-size: clamp(36px, 6vw, 60px); font-weight: 800; line-height: 1; letter-spacing: -1.5px; }
+  .head h1 span { color: var(--lima); }
+  .head p { color: var(--texto-2); font-size: 16px; margin-top: 10px; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; font-weight: 600; color: var(--texto-2); }
+  .legend span { display: flex; align-items: center; gap: 8px; }
+  .legend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
 
-  .month { display: grid; grid-template-columns: 300px 1fr; gap: 48px; padding: 40px 0 24px; }
-  .month-side h2 { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 76px;
-    line-height: .9; text-transform: uppercase; }
-  .mini { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 15px; }
-  .mini th { font-weight: 700; color: var(--texto-2); padding: 4px 0; font-size: 13px; }
-  .mini td { text-align: center; padding: 6px 0; font-weight: 600; }
-  .mini td.t { background: var(--amarelo); font-weight: 800; cursor: pointer; }
-  .mini td.h { color: #B3261E; text-decoration: line-through; }
-  .mini td.we { color: #9A9A94; }
-  .notes { margin-top: 18px; border-top: 1px solid var(--linha); padding-top: 12px; font-size: 14.5px;
-    display: grid; gap: 6px; color: var(--texto-2); }
-  .notes b { color: var(--preto); }
+  /* Stepper dos meses */
+  .stepper { background: var(--painel); border: 1px solid var(--linha); border-radius: 24px; padding: 22px 26px 18px;
+    overflow-x: auto; }
+  .steps { display: grid; grid-template-columns: repeat(12, minmax(64px, 1fr)); min-width: 760px; }
+  .step { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    background: none; border: none; color: var(--texto-2); cursor: pointer; padding: 0 2px; }
+  .step::before { content: ""; position: absolute; top: 19px; left: -50%; width: 100%; height: 2px;
+    background: var(--linha); z-index: 0; }
+  .step:first-child::before { display: none; }
+  .step.done::before, .step.on::before { background: var(--menta); }
+  .dot { position: relative; z-index: 1; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    font-weight: 800; font-size: 14px; background: var(--painel); border: 2px solid var(--linha); color: var(--texto-2);
+    transition: transform .15s; }
+  .step:hover .dot { transform: scale(1.08); }
+  .step.done .dot { background: var(--menta); border-color: var(--menta); color: var(--ameixa); }
+  .step.on .dot { background: var(--lima); border-color: var(--lima); color: var(--ameixa);
+    box-shadow: 0 0 0 5px rgba(228,245,177,.18); }
+  .step b { font-size: 14px; font-weight: 700; color: var(--texto); }
+  .step.on b { color: var(--lima); }
+  .step small { font-size: 11.5px; color: var(--texto-2); margin-top: -6px; }
 
-  /* Encontro */
-  .meet { display: grid; grid-template-columns: 1fr 330px; gap: 32px; padding: 0 0 40px;
-    border-bottom: 1px solid var(--linha); margin-bottom: 40px; scroll-margin-top: 70px; }
-  .meet:last-child { border-bottom: none; margin-bottom: 0; }
-  .meet.flash .meet-title { background: var(--amarelo); }
-  .meet-when { font-weight: 700; font-size: 16px; }
-  .meet-when span { color: var(--texto-2); font-weight: 500; }
-  .meet-title { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 40px;
-    line-height: 1; margin-top: 8px; }
-  .meet-desc { margin-top: 14px; font-size: 17px; max-width: 640px; }
-  .dl { margin-top: 18px; }
-  .dl div { display: grid; grid-template-columns: 170px 1fr; gap: 16px; padding: 10px 0;
-    border-top: 1px solid var(--linha); font-size: 15.5px; }
-  .dl dt { font-weight: 700; }
-  .dl dd { color: var(--texto-2); }
-  .btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-  .btn { font-family: inherit; font-size: 15px; font-weight: 700; padding: 11px 18px; cursor: pointer;
-    background: var(--preto); color: var(--branco); border: 2px solid var(--preto); }
-  .btn.ghost { background: var(--branco); color: var(--preto); }
-  .btn:hover { background: var(--amarelo); color: var(--preto); }
+  /* Mês */
+  .month { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 22px; margin-top: 22px; }
+  .panel { background: var(--painel); border: 1px solid var(--linha); border-radius: 28px; padding: 26px; }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .cal-head h2 { font-size: 30px; font-weight: 800; letter-spacing: -.5px; }
+  .cal-head h2 span { color: var(--texto-2); font-weight: 500; }
+  .nav { display: flex; gap: 8px; }
+  .nav button { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--linha); background: transparent;
+    color: var(--texto); font-size: 18px; cursor: pointer; }
+  .nav button:hover:not(:disabled) { background: var(--lima); color: var(--ameixa); border-color: var(--lima); }
+  .nav button:disabled { opacity: .3; cursor: default; }
+  .wd, .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .wd div { text-align: center; font-size: 12px; font-weight: 700; color: var(--texto-2); padding-bottom: 6px; }
+  .day { min-height: 92px; border-radius: 14px; padding: 8px; background: rgba(255,255,255,.04);
+    display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .day.empty { background: transparent; }
+  .day.we { background: transparent; border: 1px dashed rgba(228,245,177,.08); }
+  .day .n { font-size: 13px; font-weight: 700; color: var(--texto-2); }
+  .day.hol .n { text-decoration: line-through; opacity: .6; }
+  .day .hol-name { font-size: 10.5px; color: var(--texto-2); opacity: .8; line-height: 1.2; }
+  .day .ref { font-size: 10.5px; color: var(--menta); line-height: 1.2; }
+  .day.train { cursor: pointer; }
+  .day.train.online { background: var(--teal); }
+  .day.train.pres { background: var(--lima); }
+  .day.train .n { color: var(--escuro); }
+  .day.train .theme { font-size: 11.5px; font-weight: 700; color: var(--escuro); line-height: 1.25; }
+  .day.train:hover { filter: brightness(1.05); }
+  .day.today { outline: 2px solid var(--lima); outline-offset: -2px; }
 
-  /* Post */
-  .post { width: 100%; aspect-ratio: 4 / 5; background: var(--branco); border: 1px solid var(--linha);
-    display: grid; grid-template-rows: 58% 1fr; overflow: hidden; container-type: inline-size; }
-  .post-img { position: relative; background: var(--cinza) center / cover no-repeat; }
-  .post-date { position: absolute; left: 0; bottom: 0; background: var(--amarelo);
-    font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 15cqw; line-height: 1;
-    padding: 2.5cqw 4.5cqw 1.5cqw; }
-  .post-txt { padding: 4.5cqw 5cqw 4cqw; display: flex; flex-direction: column; }
-  .post-title { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 7.6cqw;
-    line-height: 1.02; text-transform: uppercase; }
-  .post-foot { margin-top: auto; display: flex; justify-content: space-between; gap: 3cqw;
-    font-size: 3.8cqw; font-weight: 700; border-top: .5cqw solid var(--preto); padding-top: 2.4cqw; }
-  .post-cap { font-size: 13px; color: var(--texto-2); margin-top: 8px; }
+  /* Cards do mês */
+  .side { display: flex; flex-direction: column; gap: 14px; }
+  .side h3 { font-size: 15px; font-weight: 700; color: var(--texto-2); padding: 0 4px; }
+  .card { background: var(--painel-2); border: 1px solid var(--linha); border-radius: 22px; padding: 18px 20px;
+    display: grid; grid-template-columns: 58px 1fr; gap: 14px; align-items: start; scroll-margin-top: 20px; }
+  .card.flash { box-shadow: 0 0 0 2px var(--lima); }
+  .card .date { border-radius: 14px; text-align: center; padding: 8px 0 6px; color: var(--escuro); }
+  .card .date b { display: block; font-size: 24px; font-weight: 800; line-height: 1; }
+  .card .date span { font-size: 11px; font-weight: 700; }
+  .card h4 { font-size: 16px; font-weight: 800; line-height: 1.25; }
+  .card p { font-size: 13px; color: var(--texto-2); margin-top: 4px; }
+  .card .meta { font-size: 12.5px; font-weight: 600; color: var(--lima); margin-top: 8px; }
+  .notes { font-size: 13px; color: var(--texto-2); padding: 4px 6px; display: grid; gap: 4px; }
+  .notes b { color: var(--texto); }
 
-  /* Seções do fim */
-  section.block { border-top: 2px solid var(--preto); padding: 40px 0 8px; margin-top: 40px; scroll-margin-top: 70px; }
-  section.block > h2 { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 52px;
-    line-height: 1; text-transform: uppercase; margin-bottom: 20px; }
-  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-  .cols h3 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 26px; margin-bottom: 8px; }
-  .cols p, .cols li { font-size: 16px; color: var(--texto-2); }
-  .cols ul { padding-left: 18px; display: grid; gap: 4px; }
-  .agenda { width: 100%; border-collapse: collapse; font-size: 16px; }
-  .agenda td { padding: 11px 10px 11px 0; border-top: 1px solid var(--linha); vertical-align: top; }
-  .agenda td:first-child { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 22px;
-    white-space: nowrap; width: 90px; }
-  .agenda td:last-child { color: var(--texto-2); white-space: nowrap; }
-  .agenda tr { cursor: pointer; }
-  .agenda tr:hover td { background: var(--cinza); }
-  .swatch { display: flex; margin: 6px 0 12px; }
-  .swatch i { width: 64px; height: 64px; border: 1px solid var(--linha); }
-  .names { display: grid; gap: 14px; }
-  .names b { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 30px;
-    text-transform: uppercase; display: block; line-height: 1; }
-  .small { font-size: 14px; color: var(--texto-2); }
-  footer { border-top: 2px solid var(--preto); margin-top: 48px; padding: 18px 0 40px;
-    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--texto-2); }
+  /* Ano */
+  .year { margin-top: 44px; }
+  .year h2 { font-size: 26px; font-weight: 800; letter-spacing: -.4px; margin-bottom: 16px; }
+  .year-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .ym { background: var(--painel); border: 1px solid var(--linha); border-radius: 20px; padding: 16px 18px;
+    text-align: left; color: var(--texto); cursor: pointer; transition: background .15s; }
+  .ym:hover { background: var(--painel-2); }
+  .ym.on { border-color: var(--lima); }
+  .ym b { font-size: 16px; font-weight: 800; }
+  .ym ul { list-style: none; margin-top: 10px; display: grid; gap: 7px; }
+  .ym li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; font-size: 13px; color: var(--texto-2); line-height: 1.3; }
+  .ym li span { font-weight: 800; color: var(--escuro); border-radius: 6px; text-align: center; font-size: 12px;
+    padding: 2px 0; align-self: start; }
 
-  @media (max-width: 980px) {
-    .hero { grid-template-columns: 1fr; gap: 20px; }
-    .month { grid-template-columns: 1fr; gap: 24px; }
-    .meet { grid-template-columns: 1fr; }
-    .meet .post-wrap { max-width: 380px; }
-    .cols { grid-template-columns: 1fr; }
+  footer { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--linha); display: flex;
+    justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--texto-2); }
+  footer a { color: var(--lima); }
+
+  @media (max-width: 1000px) {
+    .month { grid-template-columns: 1fr; }
+    .year-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 640px) {
-    body { font-size: 16px; }
-    .wrap { padding: 0 16px; }
-    .bar nav { display: none; }
-    .hero { padding-top: 28px; }
-    .hero p { font-size: 18px; }
-    .strip { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; height: 300px; }
-    .strip img:first-child { grid-row: span 2; }
-    .strip img:last-child { display: none; }
-    .months { grid-template-columns: repeat(6, 1fr); margin-top: 36px; }
-    .months button { font-size: 17px; border-bottom: 1px solid var(--linha); }
-    .months button:nth-child(6) { border-right: none; }
-    .month-side h2 { font-size: 60px; }
-    .meet-title { font-size: 32px; }
-    .dl div { grid-template-columns: 1fr; gap: 2px; }
-    section.block > h2 { font-size: 40px; }
-    .agenda td:last-child { display: none; }
+    .wrap { padding: 0 16px 48px; }
+    .bar a.link { font-size: 13px; padding: 8px 10px; }
+    .head { padding: 16px 0 22px; }
+    .stepper { padding: 18px 14px 14px; border-radius: 20px; }
+    .panel { padding: 16px 12px; border-radius: 22px; }
+    .cal-head h2 { font-size: 24px; }
+    .wd, .days { gap: 4px; }
+    .day { min-height: 48px; padding: 5px; border-radius: 10px; }
+    .day .theme, .day .hol-name, .day .ref { display: none; }
+    .day .n { font-size: 12px; }
+    .year-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="bar">
-    <span>APES · Treinamentos 2027</span>
-    <nav>
-      <a href="#meses">Mês a mês</a>
-      <a href="#agenda">Agenda completa</a>
-      <a href="#visual">Visual</a>
-      <a href="#publico">Público</a>
-    </nav>
+    <div class="logo"><i>EC</i>Engenheiras em Campo</div>
+    <a class="link" href="../apes-blog/">Detalhes de cada encontro →</a>
   </div>
 
-  <header class="hero">
-    <h1>Engenheiras<br><span>em campo</span></h1>
-    <p><b>24 encontros para mulheres engenheiras de segurança do trabalho.</b> Dois por mês, quartas às 19h, seis deles presenciais em Curitiba. Cada um tem tema, quem pode conduzir e o post de divulgação pronto para adaptar.</p>
-  </header>
-  <div class="strip" id="strip"></div>
+  <div class="head">
+    <div>
+      <h1>Calendário <span>2027</span></h1>
+      <p>Treinamentos para mulheres engenheiras de segurança do trabalho · APES · quartas, 19h</p>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--teal)"></i>Online</span>
+      <span><i style="background:var(--lima)"></i>Presencial em Curitiba</span>
+      <span><i style="border:1px dashed var(--texto-2)"></i>Feriado</span>
+    </div>
+  </div>
 
-  <div class="months" id="meses"></div>
-  <div id="monthView"></div>
+  <nav class="stepper" aria-label="Meses"><div class="steps" id="steps"></div></nav>
 
-  <section class="block" id="agenda">
-    <h2>Agenda completa</h2>
-    <table class="agenda" id="agendaTable"></table>
-    <div class="btns"><button class="btn" id="copyAll">Copiar a agenda inteira</button></div>
-  </section>
-
-  <section class="block" id="visual">
-    <h2>Visual da série</h2>
-    <div class="cols">
-      <div>
-        <h3>Nome</h3>
-        <div class="names">
-          <div><b>Engenheiras em Campo</b><span class="small">Direto. Fala de obra, indústria e fiscalização.</span></div>
-          <div><b>Elas na Prevenção</b><span class="small">Mais acolhedor, bom para saúde e carreira.</span></div>
-          <div><b>Ciclo Enedina</b><span class="small">Homenagem à curitibana Enedina Alves Marques, primeira engenheira negra do Brasil. O ciclo abre no aniversário dela, 13/01.</span></div>
+  <div class="month">
+    <section class="panel">
+      <div class="cal-head">
+        <h2 id="calTitle"></h2>
+        <div class="nav">
+          <button id="prev" aria-label="Mês anterior">‹</button>
+          <button id="next" aria-label="Próximo mês">›</button>
         </div>
       </div>
-      <div>
-        <h3>Cores e letra</h3>
-        <div class="swatch"><i style="background:#111"></i><i style="background:#FFD21F"></i><i style="background:#fff"></i></div>
-        <p>Preto, amarelo sinalização e branco, as cores das placas de segurança. Nada além disso. Letra Barlow Condensed nos títulos e Barlow no texto, gratuitas no Google Fonts e no Canva.</p>
-      </div>
-      <div>
-        <h3>Foto manda</h3>
-        <ul>
-          <li>Foto real ocupando mais da metade do post.</li>
-          <li>Data num bloco amarelo sobre a foto.</li>
-          <li>Título curto, em maiúsculas, sem efeito.</li>
-          <li>Sem degradê, brilho, ícone ou selo.</li>
-          <li>As melhores fotos são das próprias associadas da APES em campo. As desta página são do Unsplash (uso livre) e servem de exemplo.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+      <div class="wd"><div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div></div>
+      <div class="days" id="days"></div>
+    </section>
+    <aside class="side" id="side"></aside>
+  </div>
 
-  <section class="block" id="publico">
-    <h2>Para quem é</h2>
-    <div class="cols">
-      <div>
-        <h3>A APES</h3>
-        <p>Associação Paranaense dos Engenheiros de Segurança do Trabalho, de Curitiba. Atua junto ao CREA PR e realizou o CONPAREST 2026. Mulheres são cerca de 20% dos profissionais registrados no Sistema Confea/Crea.</p>
-      </div>
-      <div>
-        <h3>As participantes</h3>
-        <ul>
-          <li>Engenheiras de segurança em empresas, consultorias e perícias.</li>
-          <li>Engenheiras de outras áreas fazendo a especialização.</li>
-          <li>Recém formadas atrás de mentoria e primeiro emprego.</li>
-          <li>Muitas vezes, a única mulher na obra ou na fábrica.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>O que buscam</h3>
-        <ul>
-          <li>Atualização nas NRs que mais mudam, como a NR-1 com riscos psicossociais (vigente desde maio de 2026).</li>
-          <li>Postura e liderança em ambiente masculino.</li>
-          <li>Rede de contatos e indicação de trabalho.</li>
-          <li>Carreira própria: laudos, perícia, preço.</li>
-        </ul>
-      </div>
-    </div>
-    <p class="small" style="margin-top:24px">Fontes:
-      <a href="https://www.confea.org.br/com-incentivo-e-oportunidades-base-feminina-vem-forte" target="_blank" rel="noopener">Confea</a> ·
-      <a href="https://www.curitiba.pr.gov.br/noticias/greca-inaugura-escultura-em-homenagem-a-primeira-engenheira-negra-do-brasil-enedina-alves-marques-no-centro-de-curitiba/71959" target="_blank" rel="noopener">Prefeitura de Curitiba</a> ·
-      <a href="https://www.migalhas.com.br/depeso/428166/implementacao-da-nr-1-para-enfrentar-riscos-psicossociais-e-assedio" target="_blank" rel="noopener">NR-1 (Migalhas)</a> ·
-      <a href="https://www.conjur.com.br/2025-jun-13/combate-ao-assedio-moral-e-sexual-como-novas-atribuicoes-das-cipas//?print=1" target="_blank" rel="noopener">CIPA e assédio (Conjur)</a> ·
-      Fotos: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>
-    </p>
+  <section class="year">
+    <h2>O ano inteiro</h2>
+    <div class="year-grid" id="yearGrid"></div>
   </section>
 
   <footer>
-    <span>Proposta para a APES · 2027 · datas e temas são sugestões</span>
-    <a href="../">Calendário de conteúdo 2027</a>
+    <span>Proposta para a APES · datas e temas são sugestões</span>
+    <a href="../apes-blog/">Ver fichas completas, posts e público</a>
   </footer>
 </div>
 
 <script>
   const YEAR = 2027;
   const MESES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
-  const DIAS = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+  const DIAS = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
   const pad = n => String(n).padStart(2, "0");
   const keyOf = (m, d) => `${YEAR}-${pad(m + 1)}-${pad(d)}`;
   const dateOf = iso => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
   const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-  const photo = (id, w) => `https://images.unsplash.com/photo-${id}?w=${w}&q=75&auto=format&fit=crop`;
-
-  // Fotos do Unsplash (licença livre), só como exemplo
-  const P = {
-    planta: "1716037991590-c975184b37df", laranja: "1549909773-ab3c0eb3f73e", duas: "1773844389459-110d2b5e18e2",
-    andaime: "1575282366139-d605e098a825", caminhoes: "1725811641350-f63dc7442725", caminhoes2: "1725811641354-abf990c9c0a7",
-    conversa: "1774600166834-175d06febcd4", mina: "1569437978954-e2779f96c0b6", colete: "1618674622492-b25ff0999d93",
-    azul: "1552476088-e923f9cc2c4f", telefone: "1684920346076-8733f5679b7e", fabrica: "1742967422135-616546e2ff25",
-    fabrica2: "1742967418709-f1cee530a634", computador: "1741707039100-f18c73b78f83", fabrica3: "1742967421787-602b2ab2b961",
-    fabrica4: "1742967419087-1a0059d42150", fabrica5: "1742967419166-f88003b3d120", obra2: "1575282384538-b7ae877e0505",
-  };
 
   const HOLIDAYS = {
     "2027-01-01": "Ano Novo", "2027-02-08": "Carnaval", "2027-02-09": "Carnaval", "2027-02-10": "Cinzas",
     "2027-03-26": "Paixão de Cristo", "2027-04-21": "Tiradentes", "2027-05-01": "Dia do Trabalho",
-    "2027-05-27": "Corpus Christi", "2027-09-07": "Independência", "2027-09-08": "Nossa Senhora da Luz (Curitiba)",
-    "2027-10-12": "Nossa Senhora Aparecida", "2027-11-02": "Finados", "2027-11-15": "Proclamação da República",
+    "2027-05-27": "Corpus Christi", "2027-09-07": "Independência", "2027-09-08": "N. Sra. da Luz (Curitiba)",
+    "2027-10-12": "N. Sra. Aparecida", "2027-11-02": "Finados", "2027-11-15": "República",
     "2027-11-20": "Consciência Negra", "2027-12-25": "Natal",
   };
   const REFS = {
-    "2027-01-13": "Nascimento de Enedina Alves Marques", "2027-02-11": "Dia das Mulheres e Meninas na Ciência",
-    "2027-03-08": "Dia Internacional da Mulher", "2027-04-28": "Dia Mundial da Segurança e Saúde no Trabalho",
-    "2027-06-23": "Dia Internacional da Mulher na Engenharia", "2027-07-27": "Dia Nacional de Prevenção de Acidentes do Trabalho",
-    "2027-08-07": "Lei Maria da Penha faz 21 anos", "2027-09-10": "Dia Mundial de Prevenção do Suicídio",
-    "2027-11-27": "Dia do Técnico de Segurança do Trabalho", "2027-12-11": "Dia do Engenheiro",
+    "2027-01-13": "Nascimento de Enedina Alves Marques", "2027-02-11": "Mulheres e Meninas na Ciência",
+    "2027-03-08": "Dia Internacional da Mulher", "2027-04-28": "Dia Mundial da SST",
+    "2027-06-23": "Dia da Mulher na Engenharia", "2027-07-27": "Prevenção de Acidentes do Trabalho",
+    "2027-09-10": "Prevenção do Suicídio", "2027-11-27": "Dia do Técnico de Segurança", "2027-12-11": "Dia do Engenheiro",
   };
 
-  const TRAININGS = [
-    { date: "2027-01-13", fmt: "Presencial em Curitiba", img: P.planta, short: "Abertura: Enedina e as pioneiras",
-      title: "Abertura do ciclo: Enedina e as pioneiras da engenharia no Paraná",
-      desc: "Lançamento no dia em que Enedina Alves Marques faria 114 anos. Apresentação da agenda, roda de conversa sobre trajetórias e café de boas vindas.",
-      who: "Diretoria da APES e uma engenheira com longa carreira no Paraná.", take: "Rede de contatos e o calendário do ano.",
-      prompt: "Fotografia documental, engenheira brasileira negra de 40 anos com capacete branco e colete refletivo, olhando a planta de uma obra em Curitiba, luz natural de fim de tarde" },
-    { date: "2027-01-27", fmt: "Online", img: P.computador, short: "NR-1 e riscos psicossociais",
-      title: "NR-1 e riscos psicossociais: como montar o inventário na prática",
-      desc: "O que mudou no PGR desde maio de 2026, ferramentas de levantamento, como ouvir os trabalhadores e como registrar sem virar diagnóstico de psicologia.",
-      who: "Engenheira com PGR já implantado com riscos psicossociais.", take: "Modelo de inventário e roteiro de entrevista.",
-      prompt: "Fotografia realista, engenheira de segurança entrevistando trabalhadores numa sala de reunião de fábrica, prancheta na mesa, luz natural" },
-    { date: "2027-02-17", fmt: "Online", img: P.caminhoes, short: "A única mulher na obra",
-      title: "Liderança em campo: como se posicionar sendo a única mulher na obra",
-      desc: "Comunicação firme, DDS com equipes masculinas, lidar com descrédito e construir autoridade técnica sem se desgastar.",
-      who: "Engenheira com experiência em construção pesada ou mineração.", take: "Atitudes práticas para o primeiro dia numa obra nova.",
-      prompt: "Fotografia documental, engenheira de capacete conduzindo conversa de segurança com trabalhadores em canteiro de obras, manhã, poeira leve" },
-    { date: "2027-02-24", fmt: "Online", img: P.laranja, short: "EPI para o corpo feminino",
-      title: "EPI que serve no corpo feminino: seleção, tamanhos e a NR-6",
-      desc: "Por que EPI grande demais vira risco, o que pedir ao fornecedor, ensaio de vedação de respirador, calçado e vestimenta, e como registrar a escolha.",
-      who: "Engenheira de segurança e representante de fabricante de EPI.", take: "Checklist de compra e ficha de entrega de EPI.",
-      prompt: "Fotografia de detalhe, mulher ajustando respirador e luvas de proteção em ambiente industrial, foco nas mãos, luz lateral natural" },
-    { date: "2027-03-10", fmt: "Presencial em Curitiba", img: P.duas, short: "Trajetórias de engenheiras",
-      title: "Mês da Mulher: trajetórias de engenheiras de segurança do Paraná",
-      desc: "Mesa redonda com três engenheiras de áreas diferentes (indústria, construção e perícia): desafios, escolhas e o que fariam diferente.",
-      who: "Três associadas da APES, com mediação da Brenda.", take: "Inspiração e contatos de quem já passou pelo mesmo caminho.",
-      prompt: "Fotografia de grupo, três engenheiras brasileiras de idades diferentes num galpão industrial, cada uma com o EPI da sua área, luz natural" },
-    { date: "2027-03-24", fmt: "Online", img: P.fabrica4, short: "Saúde da trabalhadora",
-      title: "Saúde da trabalhadora: gestação, lactação e exposição a agentes de risco",
-      desc: "Afastamento de gestantes de atividades insalubres, ruído, químicos e radiação, conversa com o PCMSO e como orientar a empresa.",
-      who: "Médica do trabalho e engenheira de segurança.", take: "O que fazer quando uma trabalhadora comunica a gestação.",
-      prompt: "Fotografia realista, trabalhadora gestante de uniforme conversando com médica do trabalho em consultório simples de empresa, luz natural" },
-    { date: "2027-04-14", fmt: "Online", img: P.azul, short: "Investigação de acidentes",
-      title: "Abril Verde: investigação de acidentes com árvore de causas",
-      desc: "Passo a passo de uma investigação real, como não culpar o trabalhador e como levar a análise para o PGR.",
-      who: "Engenheira com experiência em investigação e perícia.", take: "Modelo de relatório de investigação.",
-      prompt: "Fotografia documental, engenheira com prancheta analisando área isolada com fita zebrada numa fábrica, luz industrial" },
-    { date: "2027-04-28", fmt: "Presencial em Curitiba", img: P.colete, short: "Cultura de segurança",
-      title: "Dia Mundial da SST: cultura de segurança, da norma ao comportamento",
-      desc: "Encontro no dia mais importante do ano para a área. Como medir maturidade de cultura, liderança visível e programas que funcionam.",
-      who: "Gestora de SST de uma grande empresa do Paraná.", take: "Indicadores simples de cultura de segurança.",
-      prompt: "Fotografia aberta, equipe de trabalhadores e trabalhadoras com capacetes em pátio industrial, engenheira ao centro falando, manhã" },
-    { date: "2027-05-12", fmt: "Online", img: P.fabrica, short: "Ergonomia na prática",
-      title: "Ergonomia NR-17 e AEP: ferramentas para o dia a dia",
-      desc: "Avaliação Ergonômica Preliminar, quando partir para a AET, ferramentas de observação e as queixas mais comuns.",
-      who: "Ergonomista ou fisioterapeuta do trabalho.", take: "Roteiro de AEP pronto para usar.",
-      prompt: "Fotografia realista, engenheira observando a postura de uma operadora em linha de montagem, luz industrial" },
-    { date: "2027-05-26", fmt: "Online", img: P.conversa, short: "Assédio e a CIPA",
-      title: "Assédio e a CIPA: o papel da engenheira na prevenção",
-      desc: "O que a Lei 14.457/2022 exige, canal de denúncia, treinamento anual, acolhimento e a ligação com os riscos psicossociais da NR-1.",
-      who: "Advogada trabalhista e engenheira de segurança.", take: "Checklist de conformidade da empresa.",
-      prompt: "Fotografia realista, reunião de comissão interna em sala simples de empresa, mulheres e homens à mesa, luz natural, clima sério" },
-    { date: "2027-06-09", fmt: "Online", img: P.fabrica2, short: "Laudos que se sustentam",
-      title: "Laudos que se sustentam: LTCAT, insalubridade e periculosidade",
-      desc: "Erros que derrubam um laudo, como medir e registrar, ART e o que o perito judicial olha primeiro.",
-      who: "Engenheira de segurança perita judicial.", take: "Lista de verificação antes de assinar um laudo.",
-      prompt: "Fotografia documental, engenheira segurando medidor de ruído em área industrial, protetor auricular, luz natural" },
-    { date: "2027-06-23", fmt: "Presencial em Curitiba", img: P.obra2, short: "Mentoria entre gerações",
-      title: "Dia da Mulher na Engenharia: mentoria entre gerações",
-      desc: "Engenheiras experientes e recém formadas em mesas pequenas, com rodízio a cada 20 minutos.",
-      who: "Associadas da APES como mentoras.", take: "Uma mentora e um plano de carreira de 12 meses.",
-      prompt: "Fotografia realista, engenheira de 55 anos e engenheira de 25 anos conversando sobre uma planta aberta, escritório de obra, luz natural" },
-    { date: "2027-07-14", fmt: "Online", img: P.andaime, short: "Altura e espaço confinado",
-      title: "Trabalho em altura e espaço confinado: NR-35 e NR-33",
-      desc: "Análise de risco, permissão de trabalho, plano de resgate que funciona e falhas comuns em fiscalização.",
-      who: "Engenheira com atuação em indústria ou construção.", take: "Modelo de plano de resgate.",
-      prompt: "Fotografia documental, engenheira com cinturão paraquedista conferindo ancoragem em estrutura metálica, céu ao fundo" },
-    { date: "2027-07-28", fmt: "Online", img: P.caminhoes2, short: "Gestão de terceiros",
-      title: "Gestão de terceiros: responsabilidade da contratante na SST",
-      desc: "Documentos a exigir, integração de prestadores, fiscalização de contratadas e o que acontece quando o terceiro se acidenta.",
-      who: "Engenheira de segurança e advogada empresarial.", take: "Lista de documentos para contratar terceiros.",
-      prompt: "Fotografia realista, engenheira apresentando regras de integração a prestadores de serviço uniformizados na portaria de uma fábrica" },
-    { date: "2027-08-11", fmt: "Online", img: P.fabrica5, short: "DDS que engaja",
-      title: "Comunicação que engaja: DDS e treinamentos que as pessoas lembram",
-      desc: "Falas curtas, histórias reais, equipes de baixa escolaridade e como saber se o recado chegou.",
-      who: "Engenheira com prática em treinamentos.", take: "Roteiro de DDS de 5 minutos.",
-      prompt: "Fotografia documental, engenheira falando para uma equipe de operários atentos em galpão, luz natural" },
-    { date: "2027-08-25", fmt: "Online", img: P.telefone, short: "Agosto Lilás",
-      title: "Agosto Lilás: violência contra a mulher e o papel da empresa",
-      desc: "Como a violência doméstica aparece no trabalho, acolhimento, sigilo, rede de apoio e o que a SST pode fazer.",
-      who: "Psicóloga e representante da rede de proteção à mulher.", take: "Fluxo de acolhimento e contatos da rede no Paraná.",
-      prompt: "Fotografia discreta, duas mulheres conversando num banco na área externa de uma empresa, luz suave de fim de tarde" },
-    { date: "2027-09-15", fmt: "Online", img: P.mina, short: "Saúde mental de quem cuida",
-      title: "Setembro Amarelo: saúde mental de quem cuida da segurança",
-      desc: "Sobrecarga, responsabilidade por acidentes e cobrança de todos os lados. Como a profissional de SST se protege e onde buscar ajuda.",
-      who: "Psicóloga do trabalho.", take: "Plano pessoal de cuidado e limites.",
-      prompt: "Fotografia realista, engenheira sentada em pausa no canteiro com o capacete no colo, olhando o horizonte, luz dourada" },
-    { date: "2027-09-29", fmt: "Online", img: P.computador, short: "eSocial sem erro",
-      title: "eSocial SST sem erro: S-2210, S-2220 e S-2240",
-      desc: "Eventos de acidente, monitoramento de saúde e condições ambientais, erros que geram multa e integração com clínica e PGR.",
-      who: "Especialista em eSocial e equipe da eProtege, com demonstração do App.", take: "Tabela de prazos e erros comuns.",
-      prompt: "Fotografia realista, engenheira trabalhando no notebook em escritório de obra, capacete branco sobre a mesa, luz natural" },
-    { date: "2027-10-13", fmt: "Online", img: P.caminhoes, short: "Incêndio e brigada",
-      title: "Proteção contra incêndio: NR-23 e as normas do Corpo de Bombeiros do PR",
-      desc: "Brigada, rotas de fuga, simulados, extintores e a relação entre a NR-23 e o código estadual.",
-      who: "Engenheira com projetos de prevenção de incêndio.", take: "Roteiro de simulado de abandono.",
-      prompt: "Fotografia documental, engenheira com cronômetro acompanhando simulado de abandono, brigadistas conduzindo trabalhadores, área externa de fábrica" },
-    { date: "2027-10-27", fmt: "Presencial em Curitiba", img: P.conversa, short: "Carreira própria em SST",
-      title: "Carreira autônoma em SST: consultoria, perícia e preço",
-      desc: "Como montar a própria consultoria, formar preço de laudos e programas, contratos, ART e primeiros clientes. Fecha com conversa sobre Outubro Rosa e autocuidado.",
-      who: "Engenheiras com consultoria própria.", take: "Planilha de formação de preço.",
-      prompt: "Fotografia realista, engenheira em seu pequeno escritório conversando com cliente, laudos e capacete na estante, luz natural" },
-    { date: "2027-11-10", fmt: "Online", img: P.fabrica3, short: "Máquinas e NR-12",
-      title: "Máquinas e equipamentos: apreciação de risco na NR-12",
-      desc: "Quando a apreciação é obrigatória, categorias de segurança, proteções e o que olhar numa máquina antiga.",
-      who: "Engenheira com atuação em NR-12.", take: "Roteiro de inspeção de máquina.",
-      prompt: "Fotografia documental, engenheira com óculos de proteção inspecionando a proteção de uma máquina industrial, luz industrial" },
-    { date: "2027-11-24", fmt: "Online", img: P.fabrica4, short: "Tecnologia na SST",
-      title: "Tecnologia na SST: aplicativos, dados e inteligência artificial",
-      desc: "Dados para priorizar riscos, aplicativos de gestão, o que a IA já faz bem e cuidados com a LGPD.",
-      who: "Equipe da eProtege apresentando o App de Gestão, com convidada de tecnologia.", take: "Critérios para escolher um sistema de gestão de SST.",
-      prompt: "Fotografia realista, engenheira com capacete registrando uma inspeção num tablet no chão de fábrica, luz natural" },
-    { date: "2027-12-01", fmt: "Online", img: P.planta, short: "Responsabilidade técnica",
-      title: "Responsabilidade civil e criminal da engenheira de segurança",
-      desc: "O que pesa na assinatura de um laudo ou programa, ART, como se proteger nos documentos e casos reais.",
-      who: "Advogada especialista em responsabilidade técnica.", take: "Cuidados antes de assinar qualquer documento.",
-      prompt: "Fotografia de detalhe, mão de mulher assinando um laudo técnico, carimbo e capacete branco ao lado, luz natural lateral" },
-    { date: "2027-12-15", fmt: "Presencial em Curitiba", img: P.duas, short: "Encerramento do ciclo",
-      title: "Encerramento do ciclo: balanço, certificados e planejamento 2028",
-      desc: "Entrega de certificados, votação dos temas de 2028 e confraternização de fim de ano.",
-      who: "Diretoria da APES.", take: "Certificado do ciclo e voto nos temas de 2028.",
-      prompt: "Fotografia realista, grupo de engenheiras sorrindo com certificados nas mãos num salão simples, luz quente de fim de tarde" },
-  ];
+  // p = presencial em Curitiba; o resto é online
+  const T = [
+    ["2027-01-13", 1, "Abertura: Enedina e as pioneiras", "Abertura do ciclo: Enedina e as pioneiras da engenharia no Paraná"],
+    ["2027-01-27", 0, "NR-1 e riscos psicossociais", "NR-1 e riscos psicossociais: como montar o inventário na prática"],
+    ["2027-02-17", 0, "A única mulher na obra", "Liderança em campo: como se posicionar sendo a única mulher na obra"],
+    ["2027-02-24", 0, "EPI para o corpo feminino", "EPI que serve no corpo feminino: seleção, tamanhos e a NR-6"],
+    ["2027-03-10", 1, "Trajetórias de engenheiras", "Mês da Mulher: trajetórias de engenheiras de segurança do Paraná"],
+    ["2027-03-24", 0, "Saúde da trabalhadora", "Gestação, lactação e exposição a agentes de risco"],
+    ["2027-04-14", 0, "Investigação de acidentes", "Abril Verde: investigação de acidentes com árvore de causas"],
+    ["2027-04-28", 1, "Cultura de segurança", "Dia Mundial da SST: cultura de segurança, da norma ao comportamento"],
+    ["2027-05-12", 0, "Ergonomia na prática", "Ergonomia NR-17 e AEP: ferramentas para o dia a dia"],
+    ["2027-05-26", 0, "Assédio e a CIPA", "Assédio e a CIPA: o papel da engenheira na prevenção"],
+    ["2027-06-09", 0, "Laudos que se sustentam", "LTCAT, insalubridade e periculosidade na perícia"],
+    ["2027-06-23", 1, "Mentoria entre gerações", "Dia da Mulher na Engenharia: mentoria entre gerações"],
+    ["2027-07-14", 0, "Altura e espaço confinado", "Trabalho em altura e espaço confinado: NR-35 e NR-33"],
+    ["2027-07-28", 0, "Gestão de terceiros", "Responsabilidade da contratante na SST"],
+    ["2027-08-11", 0, "DDS que engaja", "Comunicação: DDS e treinamentos que as pessoas lembram"],
+    ["2027-08-25", 0, "Agosto Lilás", "Violência contra a mulher e o papel da empresa"],
+    ["2027-09-15", 0, "Saúde mental de quem cuida", "Setembro Amarelo: saúde mental de quem cuida da segurança"],
+    ["2027-09-29", 0, "eSocial sem erro", "eSocial SST: S-2210, S-2220 e S-2240"],
+    ["2027-10-13", 0, "Incêndio e brigada", "NR-23 e as normas do Corpo de Bombeiros do PR"],
+    ["2027-10-27", 1, "Carreira própria em SST", "Consultoria, perícia e formação de preço"],
+    ["2027-11-10", 0, "Máquinas e NR-12", "Apreciação de risco em máquinas e equipamentos"],
+    ["2027-11-24", 0, "Tecnologia na SST", "Aplicativos, dados e inteligência artificial"],
+    ["2027-12-01", 0, "Responsabilidade técnica", "Responsabilidade civil e criminal da engenheira de segurança"],
+    ["2027-12-15", 1, "Encerramento do ciclo", "Balanço, certificados e planejamento 2028"],
+  ].map(([date, p, short, title]) => ({ date, pres: !!p, short, title }));
 
   const _now = new Date();
-  let viewMonth = _now.getFullYear() === YEAR ? _now.getMonth() : 0;
-  const num = t => TRAININGS.indexOf(t) + 1;
-  const ddmm = iso => { const d = dateOf(iso); return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}`; };
-  const longDate = iso => { const d = dateOf(iso); return `${DIAS[d.getDay()]}, ${d.getDate()} de ${MESES[d.getMonth()].toLowerCase()}`; };
+  const TODAY = keyOf(_now.getMonth(), _now.getDate());
+  let view = _now.getFullYear() === YEAR ? _now.getMonth() : 0;
+  const inMonth = m => T.filter(t => dateOf(t.date).getMonth() === m);
+  const color = t => t.pres ? "var(--lima)" : "var(--teal)";
 
-  function sheet(t) {
-    return `${num(t)}/24 · ${longDate(t.date)} de ${YEAR}, 19h · ${t.fmt}\n${t.title}\n${t.desc}\n` +
-      `Quem pode conduzir: ${t.who}\nA participante leva: ${t.take}\nFoto sugerida: ${t.prompt}`;
-  }
-  function copy(btn, txt) {
-    const old = btn.textContent;
-    const done = () => { btn.textContent = "Copiado"; setTimeout(() => btn.textContent = old, 1600); };
-    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done).catch(() => {});
-  }
-
-  // Faixa de fotos do topo
-  document.getElementById("strip").innerHTML = [P.planta, P.caminhoes, P.laranja, P.fabrica]
-    .map((id, i) => `<img src="${photo(id, i ? 500 : 900)}" alt="Engenheira em campo">`).join("");
-
-  // Seletor de meses
-  const monthsEl = document.getElementById("meses");
-  monthsEl.innerHTML = MESES.map((m, i) => `<button data-m="${i}">${m.slice(0, 3)}</button>`).join("");
-  monthsEl.querySelectorAll("button").forEach(b => b.onclick = () => { viewMonth = +b.dataset.m; renderMonth(); });
-
-  function post(t) {
-    return `<div class="post">
-      <div class="post-img" style="background-image:url('${photo(t.img, 700)}')"><div class="post-date">${ddmm(t.date)}</div></div>
-      <div class="post-txt">
-        <div class="post-title">${esc(t.short)}</div>
-        <div class="post-foot"><span>Quarta, 19h · ${t.fmt === "Online" ? "Online" : "Presencial"}</span><span>APES</span></div>
-      </div>
-    </div>`;
+  function renderSteps() {
+    document.getElementById("steps").innerHTML = MESES.map((m, i) =>
+      `<button class="step ${i < view ? "done" : ""} ${i === view ? "on" : ""}" data-m="${i}">
+        <span class="dot">${i < view ? "✓" : pad(i + 1)}</span><b>${m.slice(0, 3)}</b><small>${inMonth(i).length} encontros</small>
+      </button>`).join("");
+    document.querySelectorAll(".step").forEach(b => b.onclick = () => go(+b.dataset.m));
+    const on = document.querySelector(".step.on");
+    if (on) on.scrollIntoView({ block: "nearest", inline: "center" });
   }
 
-  function renderMonth() {
-    monthsEl.querySelectorAll("button").forEach(b => b.classList.toggle("on", +b.dataset.m === viewMonth));
-    const items = TRAININGS.filter(t => dateOf(t.date).getMonth() === viewMonth);
-
-    // mini calendário
-    const first = new Date(YEAR, viewMonth, 1).getDay(), days = new Date(YEAR, viewMonth + 1, 0).getDate();
-    let rows = "<tr>" + "DSTQQSS".split("").map(d => `<th>${d}</th>`).join("") + "</tr><tr>";
-    for (let i = 0; i < first; i++) rows += "<td></td>";
-    for (let d = 1; d <= days; d++) {
-      const k = keyOf(viewMonth, d), dow = (first + d - 1) % 7;
-      const cls = items.some(t => t.date === k) ? "t" : HOLIDAYS[k] ? "h" : (dow === 0 || dow === 6) ? "we" : "";
-      rows += `<td class="${cls}" ${cls === "t" ? `data-go="${k}"` : ""}>${d}</td>`;
-      if (dow === 6 && d < days) rows += "</tr><tr>";
-    }
-    rows += "</tr>";
-    const notes = Object.entries({ ...HOLIDAYS, ...REFS }).filter(([k]) => dateOf(k).getMonth() === viewMonth)
-      .sort(([a], [b]) => a.localeCompare(b))
-      .map(([k]) => `<div><b>${pad(dateOf(k).getDate())}</b> ${esc([HOLIDAYS[k] && HOLIDAYS[k] + " (feriado)", REFS[k]].filter(Boolean).join(" · "))}</div>`).join("");
-
-    document.getElementById("monthView").innerHTML = `
-      <div class="month">
-        <aside class="month-side">
-          <h2>${MESES[viewMonth]}</h2>
-          <table class="mini">${rows}</table>
-          ${notes ? `<div class="notes">${notes}</div>` : ""}
-        </aside>
-        <div>${items.map(t => `
-          <article class="meet" id="m-${t.date}">
-            <div>
-              <div class="meet-when">${longDate(t.date)}, 19h <span>· ${t.fmt} · encontro ${num(t)} de 24</span></div>
-              <h3 class="meet-title">${esc(t.title)}</h3>
-              <p class="meet-desc">${esc(t.desc)}</p>
-              <dl class="dl">
-                <div><dt>Quem pode conduzir</dt><dd>${esc(t.who)}</dd></div>
-                <div><dt>A participante leva</dt><dd>${esc(t.take)}</dd></div>
-                <div><dt>Foto ideal</dt><dd>${esc(t.prompt)}</dd></div>
-              </dl>
-              <div class="btns">
-                <button class="btn" data-sheet="${t.date}">Copiar ficha</button>
-                <button class="btn ghost" data-prompt="${t.date}">Copiar descrição da foto</button>
-              </div>
-            </div>
-            <div class="post-wrap">${post(t)}<div class="post-cap">Post de divulgação, 1080 × 1350</div></div>
-          </article>`).join("")}
-        </div>
+  function renderCalendar() {
+    document.getElementById("calTitle").innerHTML = `${MESES[view]} <span>${YEAR}</span>`;
+    document.getElementById("prev").disabled = view === 0;
+    document.getElementById("next").disabled = view === 11;
+    const first = new Date(YEAR, view, 1).getDay(), total = new Date(YEAR, view + 1, 0).getDate();
+    let html = "";
+    for (let i = 0; i < first; i++) html += `<div class="day empty"></div>`;
+    for (let d = 1; d <= total; d++) {
+      const k = keyOf(view, d), dow = (first + d - 1) % 7, t = T.find(x => x.date === k);
+      const cls = ["day", t ? `train ${t.pres ? "pres" : "online"}` : "", HOLIDAYS[k] ? "hol" : "",
+        !t && (dow === 0 || dow === 6) ? "we" : "", k === TODAY ? "today" : ""].join(" ");
+      html += `<div class="${cls}" ${t ? `data-go="${k}" title="${esc(t.title)}"` : ""}>
+        <span class="n">${d}</span>
+        ${t ? `<span class="theme">${esc(t.short)}</span>` : ""}
+        ${HOLIDAYS[k] ? `<span class="hol-name">${esc(HOLIDAYS[k])}</span>` : ""}
+        ${!t && REFS[k] ? `<span class="ref">${esc(REFS[k])}</span>` : ""}
       </div>`;
-
-    const find = d => TRAININGS.find(t => t.date === d);
-    document.querySelectorAll("[data-sheet]").forEach(b => b.onclick = () => copy(b, sheet(find(b.dataset.sheet))));
-    document.querySelectorAll("[data-prompt]").forEach(b => b.onclick = () => copy(b, find(b.dataset.prompt).prompt));
-    document.querySelectorAll("[data-go]").forEach(td => td.onclick = () => {
-      const el = document.getElementById("m-" + td.dataset.go);
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-      el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1500);
+    }
+    document.getElementById("days").innerHTML = html;
+    document.querySelectorAll("[data-go]").forEach(el => el.onclick = () => {
+      const c = document.getElementById("c-" + el.dataset.go);
+      c.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      c.classList.add("flash"); setTimeout(() => c.classList.remove("flash"), 1400);
     });
   }
 
-  function goMonth(m) {
-    viewMonth = m; renderMonth();
-    monthsEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  function renderSide() {
+    const notes = Object.keys({ ...HOLIDAYS, ...REFS }).filter(k => dateOf(k).getMonth() === view).sort()
+      .map(k => `<div><b>${pad(dateOf(k).getDate())}</b> ${esc(HOLIDAYS[k] ? HOLIDAYS[k] + " (feriado)" : REFS[k])}</div>`).join("");
+    document.getElementById("side").innerHTML = `<h3>Encontros de ${MESES[view].toLowerCase()}</h3>` +
+      inMonth(view).map(t => {
+        const d = dateOf(t.date);
+        return `<article class="card" id="c-${t.date}">
+          <div class="date" style="background:${color(t)}"><b>${pad(d.getDate())}</b><span>${MESES[view].slice(0, 3).toUpperCase()}</span></div>
+          <div><h4>${esc(t.short)}</h4><p>${esc(t.title)}</p>
+          <div class="meta">${DIAS[d.getDay()]}, 19h · ${t.pres ? "presencial em Curitiba" : "online"}</div></div>
+        </article>`;
+      }).join("") + (notes ? `<div class="notes">${notes}</div>` : "");
   }
 
-  document.getElementById("agendaTable").innerHTML = TRAININGS.map(t =>
-    `<tr data-m="${dateOf(t.date).getMonth()}"><td>${ddmm(t.date)}</td><td>${esc(t.title)}</td><td>${t.fmt}</td></tr>`).join("");
-  document.querySelectorAll("#agendaTable tr").forEach(r => r.onclick = () => goMonth(+r.dataset.m));
-  document.getElementById("copyAll").onclick = e => copy(e.target, TRAININGS.map(sheet).join("\n\n"));
+  function renderYear() {
+    document.getElementById("yearGrid").innerHTML = MESES.map((m, i) =>
+      `<button class="ym ${i === view ? "on" : ""}" data-m="${i}"><b>${m}</b><ul>` +
+      inMonth(i).map(t => `<li><span style="background:${color(t)}">${pad(dateOf(t.date).getDate())}</span>${esc(t.short)}</li>`).join("") +
+      `</ul></button>`).join("");
+    document.querySelectorAll(".ym").forEach(b => b.onclick = () => {
+      go(+b.dataset.m);
+      document.querySelector(".stepper").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
 
-  renderMonth();
+  function go(m) { view = m; render(); }
+  function render() { renderSteps(); renderCalendar(); renderSide(); renderYear(); }
+  document.getElementById("prev").onclick = () => view > 0 && go(view - 1);
+  document.getElementById("next").onclick = () => view < 11 && go(view + 1);
+  render();
 </script>
 </body>
 </html>
