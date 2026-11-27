@@ -11,20 +11,21 @@
   :root {
     --ameixa: #512B52;
     --lavanda: #635274;
-    --teal: #7BB0A8;
-    --menta: #A7DBAB;
-    --lima: #E4F5B1;
-    --bg: #F3F6EC;
+    --teal: #138A7A;   /* verde água forte: encontros online */
+    --menta: #138A7A;
+    --lima: #C8E63C;   /* verde limão forte: só destaques */
+    --bg: #FFFFFF;
     --papel: #FFFFFF;
-    --linha: #E3E6D8;
-    --texto: #2E1630;
-    --texto-2: #635274;
+    --linha: #E7E1E9;
+    --texto: #512B52;
+    --texto-2: #512B52;
+    --fundo-caixa: #F7F4F8;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: "Plus Jakarta Sans", Arial, sans-serif; background: var(--bg); color: var(--texto); line-height: 1.6; }
   button, a { font-family: inherit; }
 
-  .tools { position: sticky; top: 0; z-index: 5; background: rgba(243,246,236,.94); backdrop-filter: blur(6px);
+  .tools { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.95); backdrop-filter: blur(6px);
     border-bottom: 1px solid var(--linha); }
   .tools-in { max-width: 880px; margin: 0 auto; padding: 12px 24px; display: flex; gap: 10px; align-items: center;
     justify-content: space-between; flex-wrap: wrap; }
@@ -37,7 +38,7 @@
 
   .paper { max-width: 880px; margin: 28px auto 60px; background: var(--papel); border-radius: 18px;
     border: 1px solid var(--linha); padding: 56px 64px; }
-  .eyebrow { font-size: 14px; font-weight: 700; color: var(--teal); }
+  .eyebrow { font-size: 14px; font-weight: 700; color: var(--texto); }
   h1 { font-size: 34px; font-weight: 800; line-height: 1.15; letter-spacing: -.6px; color: var(--ameixa); margin-top: 6px; }
   .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; font-size: 14.5px; color: var(--texto-2); }
   .meta b { color: var(--texto); }
@@ -45,27 +46,27 @@
   .obj b { color: var(--ameixa); }
 
   h2 { font-size: 20px; font-weight: 800; color: var(--ameixa); margin: 40px 0 12px; display: flex; gap: 12px; align-items: baseline; }
-  h2 span { font-size: 13px; color: var(--teal); font-weight: 800; }
+  h2 span { font-size: 13px; color: var(--texto); font-weight: 800; }
   p { font-size: 15.5px; }
-  .quote { border-left: 4px solid var(--menta); padding: 6px 0 6px 18px; font-size: 16.5px; font-style: italic; color: var(--texto); }
+  .quote { border-left: 4px solid var(--teal); padding: 6px 0 6px 18px; font-size: 16.5px; font-style: italic; color: var(--texto); }
   .block { border: 1px solid var(--linha); border-radius: 14px; padding: 16px 20px; margin-bottom: 12px; }
   .block-h { display: flex; justify-content: space-between; gap: 12px; font-weight: 800; color: var(--ameixa); }
-  .block-h small { font-weight: 700; color: var(--teal); white-space: nowrap; }
+  .block-h small { font-weight: 700; color: var(--texto); white-space: nowrap; }
   ul { padding-left: 20px; margin-top: 8px; display: grid; gap: 4px; font-size: 15px; }
   table { width: 100%; border-collapse: collapse; font-size: 15px; }
   td { padding: 9px 10px 9px 0; border-top: 1px solid var(--linha); vertical-align: top; }
   td:first-child { font-weight: 800; color: var(--ameixa); white-space: nowrap; width: 120px; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .box { background: var(--bg); border-radius: 14px; padding: 16px 18px; }
-  .box h3 { font-size: 14px; font-weight: 800; color: var(--teal); margin-bottom: 6px; }
-  .caption { white-space: pre-line; background: var(--bg); border-radius: 14px; padding: 16px 18px; font-size: 15px; }
-  .tags { color: var(--teal); font-weight: 600; margin-top: 8px; font-size: 14px; }
+  .box { background: var(--fundo-caixa); border-radius: 14px; padding: 16px 18px; }
+  .box h3 { font-size: 14px; font-weight: 800; color: var(--texto); margin-bottom: 6px; }
+  .caption { white-space: pre-line; background: var(--fundo-caixa); border-radius: 14px; padding: 16px 18px; font-size: 15px; }
+  .tags { color: var(--texto); font-weight: 600; margin-top: 8px; font-size: 14px; }
   .copy { font-size: 13px; font-weight: 700; color: var(--ameixa); background: none; border: 1px solid var(--linha);
     border-radius: 8px; padding: 5px 10px; cursor: pointer; margin-left: auto; }
   .copy:hover { border-color: var(--ameixa); }
   ol.stories { padding-left: 20px; display: grid; gap: 6px; font-size: 15px; }
   .check li { list-style: none; position: relative; padding-left: 28px; }
-  .check li::before { content: ""; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border: 2px solid var(--teal); border-radius: 4px; }
+  .check li::before { content: ""; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border: 2px solid var(--texto); border-radius: 4px; }
   .check { padding-left: 0; }
   .next { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--linha); display: flex; justify-content: space-between;
     gap: 16px; flex-wrap: wrap; font-size: 14px; }
@@ -109,7 +110,9 @@
   const dateOf = iso => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
   const longDate = iso => { const d = dateOf(iso); return `${DIAS[d.getDay()]}, ${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`; };
 
-  const want = new URLSearchParams(location.search).get("d");
+  const qs = new URLSearchParams(location.search);
+  const want = qs.get("d");
+  const MKT = qs.has("mkt"); // parte de divulgação, só para a Fernanda
   const i = Math.max(0, ENCONTROS.findIndex(e => e.date === want));
   const e = ENCONTROS[i], prev = ENCONTROS[i - 1], next = ENCONTROS[i + 1];
   document.title = `${e.short} | Roteiro · Engenheiras em Campo`;
@@ -122,10 +125,10 @@
       `Objetivo: ${e.obj}`, "", "ABERTURA (fala sugerida)", e.abre, "",
       "CONTEÚDO", ...e.blocos.flatMap(b => [`${b.t} (${b.min} min)`, ...b.pts.map(p => `• ${p}`)]), "",
       `Pergunta para o público: ${e.pergunta}`, `Dinâmica: ${e.dinamica}`, `A participante leva: ${e.leva}`, "",
-      "FECHAMENTO (fala sugerida)", e.fecha, "",
-      "LEGENDA DO POST", e.legenda, e.tags, "",
-      "STORIES", ...e.stories.map((s, k) => `${k + 1}. ${s}`), "",
-      "CONVITE PARA WHATSAPP", e.whats,
+      "FECHAMENTO (fala sugerida)", e.fecha,
+      ...(MKT ? ["", "LEGENDA DO POST", e.legenda, e.tags, "",
+        "STORIES", ...e.stories.map((s, k) => `${k + 1}. ${s}`), "",
+        "CONVITE PARA WHATSAPP", e.whats] : []),
     ].join("\n");
   }
 
@@ -168,6 +171,7 @@
     <p class="quote">${esc(e.fecha)}</p>
     ${next ? `<p style="margin-top:12px">Anunciar o próximo: <b>${esc(next.short)}</b>, ${longDate(next.date)}, 19h.</p>` : ""}
 
+    ${MKT ? `
     <h2><span>06</span>Legenda do post <button class="copy" data-copy="legenda">Copiar</button></h2>
     <div class="caption">${esc(e.legenda)}<div class="tags">${esc(e.tags)}</div></div>
 
@@ -181,11 +185,11 @@
     <table>${PADRAO.divulgacao.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>
 
     <h2><span>10</span>Checklist de produção</h2>
-    <ul class="check">${PADRAO.checklist.map(c => `<li>${esc(c)}</li>`).join("")}</ul>
+    <ul class="check">${PADRAO.checklist.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
 
     <div class="next">
-      ${prev ? `<a href="?d=${prev.date}">← ${esc(prev.short)}</a>` : "<span></span>"}
-      ${next ? `<a href="?d=${next.date}">${esc(next.short)} →</a>` : "<span></span>"}
+      ${prev ? `<a href="?d=${prev.date}${MKT ? "&mkt" : ""}">← ${esc(prev.short)}</a>` : "<span></span>"}
+      ${next ? `<a href="?d=${next.date}${MKT ? "&mkt" : ""}">${esc(next.short)} →</a>` : "<span></span>"}
     </div>
     <p class="foot">Roteiro sugerido para a Engenheira Brenda Rocha adaptar. Datas, convidadas e dados técnicos devem ser confirmados antes do encontro.</p>`;
 

@@ -12,16 +12,15 @@
   :root {
     /* Mesma paleta do calendário */
     --preto: #512B52;
-    --amarelo: #E4F5B1;
+    --amarelo: #C8E63C;
     --branco: #FFFFFF;
-    --cinza: #F3F6EC;
-    --linha: #E1E5D5;
-    --texto-2: #635274;
-    --teal: #7BB0A8;
-    --menta: #A7DBAB;
+    --cinza: #F7F4F8;
+    --linha: #E7E1E9;
+    --texto-2: #512B52;
+    --teal: #138A7A;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "Barlow", Arial, sans-serif; background: var(--cinza); color: #2E1630;
+  body { font-family: "Barlow", Arial, sans-serif; background: var(--branco); color: var(--preto);
     font-size: 17px; line-height: 1.5; }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
   a { color: inherit; }
@@ -59,7 +58,7 @@
   .mini td { text-align: center; padding: 6px 0; font-weight: 600; }
   .mini td.t { background: var(--amarelo); font-weight: 800; cursor: pointer; }
   .mini td.h { color: #B3261E; text-decoration: line-through; }
-  .mini td.we { color: #A89BB0; }
+  .mini td.we { color: var(--preto); opacity: .45; }
   .notes { margin-top: 18px; border-top: 1px solid var(--linha); padding-top: 12px; font-size: 14.5px;
     display: grid; gap: 6px; color: var(--texto-2); }
   .notes b { color: var(--preto); }
@@ -191,8 +190,8 @@
       </div>
       <div>
         <h3>Cores e letra</h3>
-        <div class="swatch"><i style="background:#512B52"></i><i style="background:#635274"></i><i style="background:#7BB0A8"></i><i style="background:#A7DBAB"></i><i style="background:#E4F5B1"></i></div>
-        <p>Ameixa #512B52, lavanda #635274, verde água #7BB0A8, menta #A7DBAB e verde limão #E4F5B1. Ameixa nos textos e títulos, verde limão nos destaques. Letra Barlow Condensed nos títulos e Barlow no texto, gratuitas no Google Fonts e no Canva.</p>
+        <div class="swatch"><i style="background:#512B52"></i><i style="background:#138A7A"></i><i style="background:#C8E63C"></i><i style="background:#fff"></i></div>
+        <p>Fundo branco, texto sempre em ameixa #512B52, verde água #138A7A e verde limão #C8E63C só nos destaques. Letra Barlow Condensed nos títulos e Barlow no texto, gratuitas no Google Fonts e no Canva.</p>
       </div>
       <div>
         <h3>Foto manda</h3>
