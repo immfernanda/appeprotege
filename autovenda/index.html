@@ -207,6 +207,9 @@ button{font:inherit}
 .qt button:hover:not([disabled]){border-color:var(--teal)}
 .qt button[disabled]{opacity:.4;cursor:default}
 .qt b{min-width:22px;text-align:center;font-size:15px;color:var(--navy)}
+.qtin{width:42px;height:28px;border:1.5px solid var(--line);border-radius:8px;text-align:center;font:inherit;font-size:14px;font-weight:700;color:var(--navy);-moz-appearance:textfield;appearance:textfield}
+.qtin::-webkit-outer-spin-button,.qtin::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.qtin:focus{outline:none;border-color:var(--teal)}
 /* Configurador em 3 passos */
 .lbl{font-weight:700;color:var(--navy);font-size:15px;margin:16px 0 8px}
 .sn-dica{display:block;font-size:12.5px;color:var(--muted);margin:-2px 0 8px;line-height:1.4}
@@ -858,17 +861,15 @@ function render(){
     const tile=t=>{const q=S.trein[t.id]||0;return `<div class="tile ${q?'on':''}" data-tr="${t.id}" role="button" tabindex="0" aria-pressed="${!!q}">
       <span class="ck sq">${q?svg('ok',12,3.6):''}</span>
       <span class="tile-t"><b>${esc(t.nome.replace(/ \(NR-\d+\)/,''))}</b><small>${esc([t.carga,(t.nome.match(/NR-\d+/)||[''])[0]].filter(Boolean).join(' · '))}</small></span>
-      <span class="tile-v">${preco(t.por,t.de,unTxt(t).replace('por ','/').replace('turma de até ','turma até '))}${q?`<span class="qt" data-stop><button type="button" data-tq="${t.id}" data-d="-1" aria-label="Diminuir">−</button><b>${q}</b><button type="button" data-tq="${t.id}" data-d="1" aria-label="Aumentar">+</button></span>`:''}</span></div>`};
+      <span class="tile-v">${preco(t.por,t.de,unTxt(t).replace('por ','/').replace('turma de até ','turma até '))}${q?`<span class="qt" data-stop><button type="button" data-tq="${t.id}" data-d="-1" aria-label="Diminuir">−</button><input class="qtin" type="number" inputmode="numeric" min="0" max="999" value="${q}" data-tqi="${t.id}" aria-label="Quantidade"><button type="button" data-tq="${t.id}" data-d="1" aria-label="Aumentar">+</button></span>`:''}</span></div>`};
     const p=pacote(),n=treinIds().length,soma=treinValor();
     h=`${voltar()}<div class="q">${cons?'Horas do técnico':'Aproveite e inclua'}</div>
-      <p class="sub-q">${cons?'Escolha quantas horas por mês o técnico fica na sua empresa.':'Contratando junto, sai mais barato. Em janeiro a tabela muda.'}</p>
+      <p class="sub-q">${cons?'Escolha quantas horas por mês o técnico fica na sua empresa.':'Junto com o plano, os treinamentos saem quase pela metade. Em janeiro a tabela muda.'}</p>
       ${cons||obra()?tec:''}
-      ${cons?'':`<div class="lbl">Indicados para ${S.emp?.razao?esc(S.emp.fantasia||S.emp.razao):'a sua empresa'}</div>
-      <div class="tiles">${ind.map(x=>tile(TR[x.id])).join('')}</div>`}
+      ${cons?'':`<div class="tiles">${ind.map(x=>tile(TR[x.id])).join('')}</div>`}
       <div class="soma"><span>${esc(PL[S.sel[0]].nome)}${p?`<small>+ técnico ${esc(p.t)}</small>`:''}${n?`<small>+ ${n} ${n>1?'treinamentos':'treinamento'} (já nas parcelas)</small>`:''}</span><b>${precoHtml()}</b></div>
       ${cons?`<button type="button" class="btn" data-act="modo" data-v="equipe">Quero falar com a equipe</button><p class="hint" id="hint"></p>`
-      :`<button type="button" class="btn" data-act="modo" data-v="contratar">Continuar ${svg('seta',18,2.4)}</button><p class="hint" id="hint"></p>
-        ${n||p?'':`<button type="button" class="link" data-act="modo" data-v="contratar" style="display:block;margin:10px auto 0">Agora não, só o plano</button>`}`}`;
+      :`<button type="button" class="btn" data-act="modo" data-v="contratar">Continuar ${svg('seta',18,2.4)}</button><p class="hint" id="hint"></p>`}`;
   }
   if(S.step===P.DADOS){
     const d=S.dados,contratar=S.modo==='contratar',equipe=S.modo==='equipe',e=S.emp,grande=S.faixa===GRANDE;
@@ -988,6 +989,7 @@ view.addEventListener('input',e=>{
   if(['nome','tel','email','cidade'].includes(t.id)){S.dados[t.id]=t.value;t.closest('.f').classList.remove('err')}
 });
 view.addEventListener('change',e=>{
+  if(e.target.dataset.tqi){const id=e.target.dataset.tqi,v=Math.min(999,Math.max(0,parseInt(e.target.value,10)||0));S.trein[id]=v;track('autovenda_treinamento',{treinamento:id,qtd:v});render();return}
   if(e.target.id==='lgpd'){S.dados.lgpd=e.target.checked;e.target.closest('.terms').style.color=''}
 });
 
