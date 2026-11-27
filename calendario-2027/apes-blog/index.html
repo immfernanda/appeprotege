@@ -10,15 +10,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --preto: #111111;
-    --amarelo: #FFD21F;
+    /* Mesma paleta do calendário */
+    --preto: #512B52;
+    --amarelo: #E4F5B1;
     --branco: #FFFFFF;
-    --cinza: #F2F2F0;
-    --linha: #D9D9D4;
-    --texto-2: #4A4A46;
+    --cinza: #F3F6EC;
+    --linha: #E1E5D5;
+    --texto-2: #635274;
+    --teal: #7BB0A8;
+    --menta: #A7DBAB;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "Barlow", Arial, sans-serif; background: var(--branco); color: var(--preto);
+  body { font-family: "Barlow", Arial, sans-serif; background: var(--cinza); color: #2E1630;
     font-size: 17px; line-height: 1.5; }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
   a { color: inherit; }
@@ -56,7 +59,7 @@
   .mini td { text-align: center; padding: 6px 0; font-weight: 600; }
   .mini td.t { background: var(--amarelo); font-weight: 800; cursor: pointer; }
   .mini td.h { color: #B3261E; text-decoration: line-through; }
-  .mini td.we { color: #9A9A94; }
+  .mini td.we { color: #A89BB0; }
   .notes { margin-top: 18px; border-top: 1px solid var(--linha); padding-top: 12px; font-size: 14.5px;
     display: grid; gap: 6px; color: var(--texto-2); }
   .notes b { color: var(--preto); }
@@ -77,7 +80,7 @@
   .dl dt { font-weight: 700; }
   .dl dd { color: var(--texto-2); }
   .btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-  .btn { font-family: inherit; font-size: 15px; font-weight: 700; padding: 11px 18px; cursor: pointer;
+  .btn { font-family: inherit; font-size: 15px; font-weight: 700; padding: 11px 18px; cursor: pointer; text-decoration: none; border-radius: 10px;
     background: var(--preto); color: var(--branco); border: 2px solid var(--preto); }
   .btn.ghost { background: var(--branco); color: var(--preto); }
   .btn:hover { background: var(--amarelo); color: var(--preto); }
@@ -86,11 +89,11 @@
   .post { width: 100%; aspect-ratio: 4 / 5; background: var(--branco); border: 1px solid var(--linha);
     display: grid; grid-template-rows: 58% 1fr; overflow: hidden; container-type: inline-size; }
   .post-img { position: relative; background: var(--cinza) center / cover no-repeat; }
-  .post-date { position: absolute; left: 0; bottom: 0; background: var(--amarelo);
+  .post-date { position: absolute; left: 0; bottom: 0; background: var(--amarelo); color: var(--preto);
     font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 15cqw; line-height: 1;
     padding: 2.5cqw 4.5cqw 1.5cqw; }
   .post-txt { padding: 4.5cqw 5cqw 4cqw; display: flex; flex-direction: column; }
-  .post-title { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 7.6cqw;
+  .post-title { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 7.6cqw; color: var(--preto);
     line-height: 1.02; text-transform: uppercase; }
   .post-foot { margin-top: auto; display: flex; justify-content: space-between; gap: 3cqw;
     font-size: 3.8cqw; font-weight: 700; border-top: .5cqw solid var(--preto); padding-top: 2.4cqw; }
@@ -111,7 +114,7 @@
   .agenda td:last-child { color: var(--texto-2); white-space: nowrap; }
   .agenda tr { cursor: pointer; }
   .agenda tr:hover td { background: var(--cinza); }
-  .swatch { display: flex; margin: 6px 0 12px; }
+  .swatch { display: flex; flex-wrap: wrap; margin: 6px 0 12px; }
   .swatch i { width: 64px; height: 64px; border: 1px solid var(--linha); }
   .names { display: grid; gap: 14px; }
   .names b { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 30px;
@@ -150,7 +153,7 @@
 <body>
 <div class="wrap">
   <div class="bar">
-    <span>APES · Treinamentos 2027</span>
+    <span>Engenheira Brenda Rocha · Encontros para mulheres engenheiras APES</span>
     <nav>
       <a href="#meses">Mês a mês</a>
       <a href="#agenda">Agenda completa</a>
@@ -162,7 +165,7 @@
 
   <header class="hero">
     <h1>Engenheiras<br><span>em campo</span></h1>
-    <p><b>24 encontros para mulheres engenheiras de segurança do trabalho.</b> Dois por mês, quartas às 19h, seis deles presenciais em Curitiba. Cada um tem tema, quem pode conduzir e o post de divulgação pronto para adaptar.</p>
+    <p><b>24 encontros para mulheres engenheiras de segurança do trabalho, com a Engenheira Brenda Rocha.</b> Sugestão de dias: quartas, 19h, a cada 15 dias, seis deles presenciais em Curitiba. Cada encontro tem tema, roteiro completo e post de divulgação.</p>
   </header>
   <div class="strip" id="strip"></div>
 
@@ -188,14 +191,14 @@
       </div>
       <div>
         <h3>Cores e letra</h3>
-        <div class="swatch"><i style="background:#111"></i><i style="background:#FFD21F"></i><i style="background:#fff"></i></div>
-        <p>Preto, amarelo sinalização e branco, as cores das placas de segurança. Nada além disso. Letra Barlow Condensed nos títulos e Barlow no texto, gratuitas no Google Fonts e no Canva.</p>
+        <div class="swatch"><i style="background:#512B52"></i><i style="background:#635274"></i><i style="background:#7BB0A8"></i><i style="background:#A7DBAB"></i><i style="background:#E4F5B1"></i></div>
+        <p>Ameixa #512B52, lavanda #635274, verde água #7BB0A8, menta #A7DBAB e verde limão #E4F5B1. Ameixa nos textos e títulos, verde limão nos destaques. Letra Barlow Condensed nos títulos e Barlow no texto, gratuitas no Google Fonts e no Canva.</p>
       </div>
       <div>
         <h3>Foto manda</h3>
         <ul>
           <li>Foto real ocupando mais da metade do post.</li>
-          <li>Data num bloco amarelo sobre a foto.</li>
+          <li>Data num bloco verde limão sobre a foto.</li>
           <li>Título curto, em maiúsculas, sem efeito.</li>
           <li>Sem degradê, brilho, ícone ou selo.</li>
           <li>As melhores fotos são das próprias associadas da APES em campo. As desta página são do Unsplash (uso livre) e servem de exemplo.</li>
@@ -477,6 +480,7 @@
               </dl>
               <div class="btns">
                 <button class="btn" data-sheet="${t.date}">Copiar ficha</button>
+                <a class="btn ghost" href="../apes/roteiro.html?d=${t.date}">Abrir roteiro</a>
                 <button class="btn ghost" data-prompt="${t.date}">Copiar descrição da foto</button>
               </div>
             </div>

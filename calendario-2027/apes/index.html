@@ -17,12 +17,12 @@
     --menta: #A7DBAB;
     --lima: #E4F5B1;
 
-    --bg: var(--ameixa);
-    --painel: #5A3A62;
-    --painel-2: var(--lavanda);
-    --linha: rgba(228, 245, 177, .16);
-    --texto: #FFFFFF;
-    --texto-2: #D9CCE0;
+    --bg: #F3F6EC;
+    --painel: #FFFFFF;
+    --painel-2: #FFFFFF;
+    --linha: #E1E5D5;
+    --texto: #2E1630;
+    --texto-2: #635274;
     --escuro: #2E1630;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -35,16 +35,18 @@
   /* Topo */
   .bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; }
   .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; }
-  .logo i { width: 26px; height: 26px; border-radius: 8px; background: var(--lima); display: grid; place-items: center;
-    font-style: normal; color: var(--ameixa); font-size: 13px; font-weight: 800; }
-  .bar a.link { font-size: 14px; font-weight: 600; color: var(--lima); text-decoration: none;
+  .logo i { width: 26px; height: 26px; border-radius: 8px; background: var(--ameixa); display: grid; place-items: center;
+    font-style: normal; color: var(--lima); font-size: 13px; font-weight: 800; }
+  .bar a.link { font-size: 14px; font-weight: 600; color: var(--ameixa); background: #fff; text-decoration: none;
     border: 1px solid var(--linha); border-radius: 10px; padding: 9px 14px; }
-  .bar a.link:hover { background: var(--painel); }
+  .bar a.link:hover { border-color: var(--ameixa); }
 
   .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap;
     padding: 28px 0 30px; }
-  .head h1 { font-size: clamp(36px, 6vw, 60px); font-weight: 800; line-height: 1; letter-spacing: -1.5px; }
-  .head h1 span { color: var(--lima); }
+  .head h1 { font-size: clamp(36px, 6vw, 60px); font-weight: 800; line-height: 1; letter-spacing: -1.5px; color: var(--ameixa); }
+  .head h1 span { color: var(--teal); }
+  .head .when { display: inline-block; margin-top: 12px; background: var(--lima); color: var(--ameixa); font-weight: 700;
+    font-size: 14px; border-radius: 10px; padding: 6px 12px; }
   .head p { color: var(--texto-2); font-size: 16px; margin-top: 10px; }
   .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; font-weight: 600; color: var(--texto-2); }
   .legend span { display: flex; align-items: center; gap: 8px; }
@@ -59,16 +61,16 @@
   .step::before { content: ""; position: absolute; top: 19px; left: -50%; width: 100%; height: 2px;
     background: var(--linha); z-index: 0; }
   .step:first-child::before { display: none; }
-  .step.done::before, .step.on::before { background: var(--menta); }
+  .step.done::before, .step.on::before { background: var(--teal); }
   .dot { position: relative; z-index: 1; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
-    font-weight: 800; font-size: 14px; background: var(--painel); border: 2px solid var(--linha); color: var(--texto-2);
+    font-weight: 800; font-size: 14px; background: #fff; border: 2px solid var(--linha); color: var(--texto-2);
     transition: transform .15s; }
   .step:hover .dot { transform: scale(1.08); }
   .step.done .dot { background: var(--menta); border-color: var(--menta); color: var(--ameixa); }
-  .step.on .dot { background: var(--lima); border-color: var(--lima); color: var(--ameixa);
-    box-shadow: 0 0 0 5px rgba(228,245,177,.18); }
+  .step.on .dot { background: var(--ameixa); border-color: var(--ameixa); color: var(--lima);
+    box-shadow: 0 0 0 5px var(--lima); }
   .step b { font-size: 14px; font-weight: 700; color: var(--texto); }
-  .step.on b { color: var(--lima); }
+  .step.on b { color: var(--ameixa); }
   .step small { font-size: 11.5px; color: var(--texto-2); margin-top: -6px; }
 
   /* Mês */
@@ -79,39 +81,44 @@
   .cal-head h2 span { color: var(--texto-2); font-weight: 500; }
   .nav { display: flex; gap: 8px; }
   .nav button { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--linha); background: transparent;
-    color: var(--texto); font-size: 18px; cursor: pointer; }
-  .nav button:hover:not(:disabled) { background: var(--lima); color: var(--ameixa); border-color: var(--lima); }
+    color: var(--ameixa); font-size: 18px; cursor: pointer; }
+  .nav button:hover:not(:disabled) { background: var(--ameixa); color: var(--lima); border-color: var(--ameixa); }
   .nav button:disabled { opacity: .3; cursor: default; }
   .wd, .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
   .wd div { text-align: center; font-size: 12px; font-weight: 700; color: var(--texto-2); padding-bottom: 6px; }
-  .day { min-height: 92px; border-radius: 14px; padding: 8px; background: rgba(255,255,255,.04);
+  .day { min-height: 92px; border-radius: 14px; padding: 8px; background: #F6F8F0;
     display: flex; flex-direction: column; gap: 4px; min-width: 0; }
   .day.empty { background: transparent; }
-  .day.we { background: transparent; border: 1px dashed rgba(228,245,177,.08); }
+  .day.we { background: transparent; border: 1px dashed var(--linha); }
   .day .n { font-size: 13px; font-weight: 700; color: var(--texto-2); }
   .day.hol .n { text-decoration: line-through; opacity: .6; }
   .day .hol-name { font-size: 10.5px; color: var(--texto-2); opacity: .8; line-height: 1.2; }
-  .day .ref { font-size: 10.5px; color: var(--menta); line-height: 1.2; }
+  .day .ref { font-size: 10.5px; color: #4F8C83; font-weight: 600; line-height: 1.2; }
   .day.train { cursor: pointer; }
   .day.train.online { background: var(--teal); }
-  .day.train.pres { background: var(--lima); }
+  .day.train.pres { background: var(--ameixa); }
+  .day.train.pres .n, .day.train.pres .theme { color: var(--lima); }
   .day.train .n { color: var(--escuro); }
   .day.train .theme { font-size: 11.5px; font-weight: 700; color: var(--escuro); line-height: 1.25; }
   .day.train:hover { filter: brightness(1.05); }
-  .day.today { outline: 2px solid var(--lima); outline-offset: -2px; }
+  .day.today { outline: 2px solid var(--teal); outline-offset: -2px; }
 
   /* Cards do mês */
   .side { display: flex; flex-direction: column; gap: 14px; }
   .side h3 { font-size: 15px; font-weight: 700; color: var(--texto-2); padding: 0 4px; }
   .card { background: var(--painel-2); border: 1px solid var(--linha); border-radius: 22px; padding: 18px 20px;
-    display: grid; grid-template-columns: 58px 1fr; gap: 14px; align-items: start; scroll-margin-top: 20px; }
-  .card.flash { box-shadow: 0 0 0 2px var(--lima); }
+    display: grid; grid-template-columns: 58px 1fr; gap: 14px; align-items: start; scroll-margin-top: 20px;
+    text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
+  .card:hover { border-color: var(--ameixa); transform: translateY(-2px); }
+  .card.flash { box-shadow: 0 0 0 3px var(--lima); }
+  .card .open { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--ameixa);
+    background: var(--lima); border-radius: 8px; padding: 5px 10px; }
   .card .date { border-radius: 14px; text-align: center; padding: 8px 0 6px; color: var(--escuro); }
   .card .date b { display: block; font-size: 24px; font-weight: 800; line-height: 1; }
   .card .date span { font-size: 11px; font-weight: 700; }
   .card h4 { font-size: 16px; font-weight: 800; line-height: 1.25; }
   .card p { font-size: 13px; color: var(--texto-2); margin-top: 4px; }
-  .card .meta { font-size: 12.5px; font-weight: 600; color: var(--lima); margin-top: 8px; }
+  .card .meta { font-size: 12.5px; font-weight: 600; color: #4F8C83; margin-top: 8px; }
   .notes { font-size: 13px; color: var(--texto-2); padding: 4px 6px; display: grid; gap: 4px; }
   .notes b { color: var(--texto); }
 
@@ -121,8 +128,8 @@
   .year-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
   .ym { background: var(--painel); border: 1px solid var(--linha); border-radius: 20px; padding: 16px 18px;
     text-align: left; color: var(--texto); cursor: pointer; transition: background .15s; }
-  .ym:hover { background: var(--painel-2); }
-  .ym.on { border-color: var(--lima); }
+  .ym:hover { border-color: var(--teal); }
+  .ym.on { border-color: var(--ameixa); }
   .ym b { font-size: 16px; font-weight: 800; }
   .ym ul { list-style: none; margin-top: 10px; display: grid; gap: 7px; }
   .ym li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; font-size: 13px; color: var(--texto-2); line-height: 1.3; }
@@ -131,7 +138,7 @@
 
   footer { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--linha); display: flex;
     justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--texto-2); }
-  footer a { color: var(--lima); }
+  footer a { color: var(--ameixa); font-weight: 600; }
 
   @media (max-width: 1000px) {
     .month { grid-template-columns: 1fr; }
@@ -155,18 +162,19 @@
 <body>
 <div class="wrap">
   <div class="bar">
-    <div class="logo"><i>EC</i>Engenheiras em Campo</div>
-    <a class="link" href="../apes-blog/">Detalhes de cada encontro →</a>
+    <div class="logo"><i>BR</i>Engenheira Brenda Rocha</div>
+    <a class="link" href="../apes-blog/">Versão detalhada →</a>
   </div>
 
   <div class="head">
     <div>
       <h1>Calendário <span>2027</span></h1>
-      <p>Treinamentos para mulheres engenheiras de segurança do trabalho · APES · quartas, 19h</p>
+      <p>Encontros para mulheres engenheiras · APES</p>
+      <span class="when">Sugestão de dias: quartas, 19h, a cada 15 dias</span>
     </div>
     <div class="legend">
       <span><i style="background:var(--teal)"></i>Online</span>
-      <span><i style="background:var(--lima)"></i>Presencial em Curitiba</span>
+      <span><i style="background:var(--ameixa)"></i>Presencial em Curitiba</span>
       <span><i style="border:1px dashed var(--texto-2)"></i>Feriado</span>
     </div>
   </div>
@@ -199,6 +207,7 @@
   </footer>
 </div>
 
+<script src="roteiros.js"></script>
 <script>
   const YEAR = 2027;
   const MESES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
@@ -222,39 +231,14 @@
     "2027-09-10": "Prevenção do Suicídio", "2027-11-27": "Dia do Técnico de Segurança", "2027-12-11": "Dia do Engenheiro",
   };
 
-  // p = presencial em Curitiba; o resto é online
-  const T = [
-    ["2027-01-13", 1, "Abertura: Enedina e as pioneiras", "Abertura do ciclo: Enedina e as pioneiras da engenharia no Paraná"],
-    ["2027-01-27", 0, "NR-1 e riscos psicossociais", "NR-1 e riscos psicossociais: como montar o inventário na prática"],
-    ["2027-02-17", 0, "A única mulher na obra", "Liderança em campo: como se posicionar sendo a única mulher na obra"],
-    ["2027-02-24", 0, "EPI para o corpo feminino", "EPI que serve no corpo feminino: seleção, tamanhos e a NR-6"],
-    ["2027-03-10", 1, "Trajetórias de engenheiras", "Mês da Mulher: trajetórias de engenheiras de segurança do Paraná"],
-    ["2027-03-24", 0, "Saúde da trabalhadora", "Gestação, lactação e exposição a agentes de risco"],
-    ["2027-04-14", 0, "Investigação de acidentes", "Abril Verde: investigação de acidentes com árvore de causas"],
-    ["2027-04-28", 1, "Cultura de segurança", "Dia Mundial da SST: cultura de segurança, da norma ao comportamento"],
-    ["2027-05-12", 0, "Ergonomia na prática", "Ergonomia NR-17 e AEP: ferramentas para o dia a dia"],
-    ["2027-05-26", 0, "Assédio e a CIPA", "Assédio e a CIPA: o papel da engenheira na prevenção"],
-    ["2027-06-09", 0, "Laudos que se sustentam", "LTCAT, insalubridade e periculosidade na perícia"],
-    ["2027-06-23", 1, "Mentoria entre gerações", "Dia da Mulher na Engenharia: mentoria entre gerações"],
-    ["2027-07-14", 0, "Altura e espaço confinado", "Trabalho em altura e espaço confinado: NR-35 e NR-33"],
-    ["2027-07-28", 0, "Gestão de terceiros", "Responsabilidade da contratante na SST"],
-    ["2027-08-11", 0, "DDS que engaja", "Comunicação: DDS e treinamentos que as pessoas lembram"],
-    ["2027-08-25", 0, "Agosto Lilás", "Violência contra a mulher e o papel da empresa"],
-    ["2027-09-15", 0, "Saúde mental de quem cuida", "Setembro Amarelo: saúde mental de quem cuida da segurança"],
-    ["2027-09-29", 0, "eSocial sem erro", "eSocial SST: S-2210, S-2220 e S-2240"],
-    ["2027-10-13", 0, "Incêndio e brigada", "NR-23 e as normas do Corpo de Bombeiros do PR"],
-    ["2027-10-27", 1, "Carreira própria em SST", "Consultoria, perícia e formação de preço"],
-    ["2027-11-10", 0, "Máquinas e NR-12", "Apreciação de risco em máquinas e equipamentos"],
-    ["2027-11-24", 0, "Tecnologia na SST", "Aplicativos, dados e inteligência artificial"],
-    ["2027-12-01", 0, "Responsabilidade técnica", "Responsabilidade civil e criminal da engenheira de segurança"],
-    ["2027-12-15", 1, "Encerramento do ciclo", "Balanço, certificados e planejamento 2028"],
-  ].map(([date, p, short, title]) => ({ date, pres: !!p, short, title }));
+  const T = ENCONTROS; // dados e roteiros em roteiros.js
 
   const _now = new Date();
   const TODAY = keyOf(_now.getMonth(), _now.getDate());
   let view = _now.getFullYear() === YEAR ? _now.getMonth() : 0;
   const inMonth = m => T.filter(t => dateOf(t.date).getMonth() === m);
-  const color = t => t.pres ? "var(--lima)" : "var(--teal)";
+  const color = t => t.pres ? "var(--ameixa)" : "var(--teal)";
+  const ink = t => t.pres ? "var(--lima)" : "var(--escuro)";
 
   function renderSteps() {
     document.getElementById("steps").innerHTML = MESES.map((m, i) =>
@@ -298,18 +282,19 @@
     document.getElementById("side").innerHTML = `<h3>Encontros de ${MESES[view].toLowerCase()}</h3>` +
       inMonth(view).map(t => {
         const d = dateOf(t.date);
-        return `<article class="card" id="c-${t.date}">
-          <div class="date" style="background:${color(t)}"><b>${pad(d.getDate())}</b><span>${MESES[view].slice(0, 3).toUpperCase()}</span></div>
+        return `<a class="card" id="c-${t.date}" href="roteiro.html?d=${t.date}">
+          <div class="date" style="background:${color(t)};color:${ink(t)}"><b>${pad(d.getDate())}</b><span>${MESES[view].slice(0, 3).toUpperCase()}</span></div>
           <div><h4>${esc(t.short)}</h4><p>${esc(t.title)}</p>
-          <div class="meta">${DIAS[d.getDay()]}, 19h · ${t.pres ? "presencial em Curitiba" : "online"}</div></div>
-        </article>`;
+          <div class="meta">${DIAS[d.getDay()]}, 19h · ${t.pres ? "presencial em Curitiba" : "online"}</div>
+          <span class="open">Abrir roteiro →</span></div>
+        </a>`;
       }).join("") + (notes ? `<div class="notes">${notes}</div>` : "");
   }
 
   function renderYear() {
     document.getElementById("yearGrid").innerHTML = MESES.map((m, i) =>
       `<button class="ym ${i === view ? "on" : ""}" data-m="${i}"><b>${m}</b><ul>` +
-      inMonth(i).map(t => `<li><span style="background:${color(t)}">${pad(dateOf(t.date).getDate())}</span>${esc(t.short)}</li>`).join("") +
+      inMonth(i).map(t => `<li><span style="background:${color(t)};color:${ink(t)}">${pad(dateOf(t.date).getDate())}</span>${esc(t.short)}</li>`).join("") +
       `</ul></button>`).join("");
     document.querySelectorAll(".ym").forEach(b => b.onclick = () => {
       go(+b.dataset.m);
