@@ -72,13 +72,14 @@ button{font:inherit}
 .cfg-top{background:var(--grad);color:#fff;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .cfg-top b{font-size:15px}
 .cfg-top span{font-size:12.5px;opacity:.85;white-space:nowrap}
-.stp-nav{list-style:none;margin:0;padding:12px 18px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#F3F7FB;border-bottom:1px solid var(--line);counter-reset:e}
-.stp-nav li{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted);min-width:0}
+.stp-nav{list-style:none;margin:0;padding:12px 18px;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;gap:6px;background:#F3F7FB;border-bottom:1px solid var(--line);counter-reset:e}
+.stp-nav li{display:flex;align-items:center;justify-content:center;gap:6px;height:24px;font-size:12px;font-weight:600;line-height:1;color:var(--muted);min-width:0}
+.stp-nav li span svg{display:block}
 .stp-nav li span{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:800;flex:none;background:#fff;color:var(--muted)}
 .stp-nav li.at{color:var(--navy)}
 .stp-nav li.at span{border-color:var(--navy);background:var(--navy);color:#fff}
-.stp-nav li.ok span{border-color:var(--teal);background:var(--teal);color:#fff}
-.stp-nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;min-width:0}
+.stp-nav li.feito span{border-color:var(--teal);background:var(--teal);color:#fff}
+.stp-nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;min-width:0;height:24px;line-height:1}
 .stp-nav button:hover{color:var(--blue);text-decoration:underline}
 .stp-nav button:focus-visible{outline:2px solid var(--yellow);outline-offset:2px;border-radius:4px}
 .stp-nav em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -816,7 +817,7 @@ function render(){
   // etapas: as já feitas viram link para voltar e conferir (some no atalho do consultor e no fim)
   const nomes=['Empresa','Plano','Extras','Dados'],nav=$('stepNav');
   nav.hidden=S.direto||S.step===P.OK;
-  nav.innerHTML=nomes.map((n,i)=>{const st=i<S.step?'ok':i===S.step?'at':'';const c=`<span>${i<S.step?svg('ok',11,3.6):i+1}</span><em>${n}</em>`;
+  nav.innerHTML=nomes.map((n,i)=>{const st=i<S.step?'feito':i===S.step?'at':'';const c=`<span>${i<S.step?svg('ok',11,3.6):i+1}</span><em>${n}</em>`;
     return `<li class="${st}"${i===S.step?' aria-current="step"':''}>${i<S.step&&S.step!==P.OK?`<button type="button" data-ir="${i}">${c}</button>`:c}</li>`}).join('');
   $('barFill').style.width=[22,45,68,88,100][S.step]+'%';
   let h='';
@@ -1032,7 +1033,7 @@ function enviar(){
   // proposta automática só quando o cliente montou o plano e pediu a proposta (uma linha por plano no slide)
   const proposta=planos&&S.modo==='contratar'?{plano:planos,itens:PL[S.sel[0]].itens.concat(horas?[horas]:[],treinIds().map(id=>`Treinamento: ${S.trein[id]}x ${trNome(TR[id])} (R$ ${brl(TR[id].por)} ${unTxt(TR[id])}, na ativação)`)),
     parcela:condAtual()?.parc??null,ativacao:condAtual()?.ativ??null,parcelas:CONFIG.parcelas,funcionarios:faixa,empresa:campos['Empresa'],cnpj:campos['CNPJ'],sobMedida:['e','f'].includes(S.faixa),
-    planos:S.sel,vidas:{a:5,b:10,c:15,d:20}[S.faixa]||null,setor:e.cnaeDesc||atividade,momento}:null;
+    planos:S.sel,treinamentos:trein,vidas:{a:5,b:10,c:15,d:20}[S.faixa]||null,setor:e.cnaeDesc||atividade,momento}:null;
   const payload={campos,proposta,website:$('website').value,crm:{nome:campos['Nome'],email:campos['E-mail'],telefone:campos['Telefone'],empresa:campos['Empresa'],interesse,pagina:location.href,origem:UTM.utm_source||'',midia:UTM.utm_medium||'',campanha:UTM.utm_campaign||'',criativo:campos['Criativo']}};
   if(!CONFIG.planilha){console.warn('CONFIG.planilha vazio: pedido não enviado',payload);return new Promise(r=>setTimeout(r,500))}
   return fetch(CONFIG.planilha,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),keepalive:true}).catch(()=>{});
