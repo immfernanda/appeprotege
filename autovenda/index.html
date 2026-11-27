@@ -214,7 +214,7 @@ button{font:inherit}
 /* Configurador em 3 passos */
 .lbl{font-weight:700;color:var(--navy);font-size:15px;margin:16px 0 8px}
 .sn-dica{display:block;font-size:12.5px;color:var(--muted);margin:-2px 0 8px;line-height:1.4}
-.sn{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+.sn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sn button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:11px 8px;font:inherit;font-weight:700;font-size:14px;color:var(--navy);cursor:pointer}
 .sn button:hover{border-color:var(--teal-l)}
 .sn button.on{border-color:var(--teal);background:var(--soft)}
@@ -758,7 +758,7 @@ const empresaNome=()=>S.emp?.fantasia||S.emp?.razao||S.empManual.trim();
 /* ---------- Região: a pessoa responde se TODO o atendimento (sede e filiais) é em Curitiba e região ---------- */
 // não = um consultor monta a proposta com a rede de clínicas das outras cidades
 const naRegiao=()=>S.regiao!=='nao';
-const avisoRegiao=()=>naRegiao()?'':`<div class="found warn">Sem problema. Como há unidade fora de Curitiba e região, um consultor entra em contato e monta a proposta com a nossa rede de clínicas.</div>`;
+const avisoRegiao=()=>naRegiao()?'':`<div class="found warn">Sem problema! Uma consultora vai entrar em contato.</div>`;
 
 /* ---------- WhatsApp ---------- */
 // sorteia a consultora uma vez por visita (fica a mesma em todos os botões e vai para a planilha)
@@ -886,13 +886,12 @@ function render(){
       ${field('tel','WhatsApp','tel',d.tel,'Informe um telefone com DDD','inputmode="tel" autocomplete="tel" placeholder="(41) 99999 9999"')}
       ${field('email','E-mail','email',d.email,'Informe um e-mail válido','autocomplete="email" placeholder="voce@empresa.com.br"')}
       <div class="f" id="f_regiao"><span class="lbl" style="margin:4px 0 6px">Todo o atendimento será em Curitiba e região?</span>
-        <small class="sn-dica">Conte também as filiais. Se alguma unidade fica em outra cidade, escolha "Não".</small>
-        <div class="sn"><button type="button" class="${S.regiao==='sim'?'on':''}" data-k="regiao" data-v="sim" aria-pressed="${S.regiao==='sim'}">Sim</button><button type="button" class="${S.regiao==='nao'?'on':''}" data-k="regiao" data-v="nao" aria-pressed="${S.regiao==='nao'}">Não, tem unidade fora</button></div>
+        <div class="sn"><button type="button" class="${S.regiao==='sim'?'on':''}" data-k="regiao" data-v="sim" aria-pressed="${S.regiao==='sim'}">Sim</button><button type="button" class="${S.regiao==='nao'?'on':''}" data-k="regiao" data-v="nao" aria-pressed="${S.regiao==='nao'}">Não</button></div>
         <span class="msg">Responda para continuar</span></div>
       <div style="display:grid">${emp}</div>
       ${avisoRegiao()}
       <div class="terms"><label><input type="checkbox" id="lgpd" ${d.lgpd?'checked':''}><span>Autorizo a eProtege a usar estes dados para enviar a proposta e o contrato e entrar em contato, conforme a LGPD.</span></label></div>
-      <button type="submit" class="btn" ${S.enviando?'disabled':''}>${S.enviando?'<span class="spin"></span>Enviando':contratar?(naRegiao()?'Receber meu contrato':'Pedir contato do consultor'):grande?'Pedir contato do consultor':equipe?'Pedir contato da equipe':'Pedir contato do consultor'}</button>
+      <button type="submit" class="btn" ${S.enviando?'disabled':''}>${S.enviando?'<span class="spin"></span>Enviando':contratar?(naRegiao()?'Receber meu contrato':'Pedir contato da consultora'):grande?'Pedir contato do consultor':equipe?'Pedir contato da equipe':'Pedir contato do consultor'}</button>
       ${contratar&&naRegiao()?`<p class="seguro">${svg('cadeado',15,2.2)}Nada é cobrado agora. Você só assina depois que a nossa equipe conferir tudo com você.</p>`:''}
       ${S.direto?`<button type="button" class="link" data-act="montar" style="display:block;margin:14px auto 0">Prefiro montar meu plano primeiro</button>`:''}`;
   }
@@ -902,7 +901,7 @@ function render(){
     const zap=c?botaoZap(`Falar com a ${c.nome} no WhatsApp`):`<a class="btn" href="tel:+554132781663">Ligar para (41) 3278-1663</a>`;
     if(S.modo==='fora'){
       h=`<div class="ok"><div class="big">${svg('ok',36,3)}</div><div class="q">Recebemos o seu pedido!</div>
-        <p>Como a sua empresa tem unidade fora de Curitiba e região, um consultor da eProtege entra em contato para montar a proposta com a nossa rede de clínicas da sua região.</p>${zap}</div>`;
+        <p>Uma consultora da eProtege vai entrar em contato com você.</p>${zap}</div>`;
     }else if(equipe){
       h=`<div class="ok"><div class="big">${svg('ok',36,3)}</div><div class="q">Obrigada por preencher!</div>
         <p>Para empresas do porte da sua, um consultor precisa te atender para montar o plano certo. Nas próximas horas ele entra em contato. Se preferir adiantar, fale com a gente agora.</p>${zap}</div>`;
