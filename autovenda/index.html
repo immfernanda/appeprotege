@@ -227,7 +227,8 @@ button{font:inherit}
 .sn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sn button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:11px 8px;font:inherit;font-weight:700;font-size:14px;color:var(--navy);cursor:pointer}
 .sn button:hover{border-color:var(--teal-l)}
-.sn button.on{border-color:var(--teal);background:var(--soft)}
+.sn button.on{border-color:var(--teal-btn);background:var(--teal-btn);color:#fff}
+.sn button.on::before{content:"✓ "}
 .f.err .sn button{border-color:var(--err)}
 .sub-q{font-size:13.5px;color:var(--fg);margin:-8px 0 12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -317,8 +318,7 @@ a.btn svg{flex:none}
 /* passar o mouse: o card sobe e cresce um pouco, a sombra acompanha e os outros dois recuam (fica claro qual está em foco) */
 .pc{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,opacity .28s ease;will-change:transform}
 @media (hover:hover){
-  .pl:hover .pc{opacity:.82}
-  .pl .pc:hover,.pl .pc:focus-within{opacity:1;transform:translateY(-10px) scale(1.03);box-shadow:0 30px 60px rgba(0,27,74,.22);z-index:2}
+  .pl .pc:hover,.pl .pc:focus-within{transform:translateY(-10px) scale(1.03);box-shadow:0 30px 60px rgba(0,27,74,.22);z-index:2}
   .pl .pc.star:hover,.pl .pc.star:focus-within{box-shadow:0 36px 70px rgba(40,100,176,.45)}
 }
 .pc li.plus{font-weight:700}
@@ -452,9 +452,6 @@ footer img{height:38px;display:block}
         <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Exames com enfermagem ágil e liberação no mesmo dia</li>
         <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Pagamento facilitado: ativação + boleto em até 12x</li>
       </ul>
-      <div class="ctas">
-        <a href="#plano" class="btn out" data-go="consultor">Prefiro falar com um consultor</a>
-      </div>
     </div>
 
     <div class="cfg" id="plano" aria-live="polite">
@@ -499,7 +496,6 @@ footer img{height:38px;display:block}
     </div>
     <div class="cmp-cta">
       <a href="#plano" class="btn" data-go="plano">Simular minha proposta</a>
-      <a href="#plano" class="btn out" data-go="consultor">Falar com um consultor</a>
     </div>
   </div>
 </section>
@@ -831,10 +827,10 @@ const botaoConsultor=cls=>comZap().length
 function atualizaZap(){
   const ok=comZap().length;
   let f=$('zapFixo');
-  if(ok&&!f){f=document.createElement('a');f.id='zapFixo';f.className='zap-fixo';f.target='_blank';f.rel='noopener';f.setAttribute('aria-label','Falar no WhatsApp');
+  if(false){f=document.createElement('a');f.id='zapFixo';f.className='zap-fixo';f.target='_blank';f.rel='noopener';f.setAttribute('aria-label','Falar no WhatsApp');
     f.innerHTML=iconeZap+'<span>Fale com uma consultora</span>';f.addEventListener('click',()=>{f.href=linkZap();track('autovenda_whatsapp',{onde:'fixo'})});document.body.appendChild(f)}
   if(f)f.href=linkZap();
-  document.querySelectorAll('[data-go="consultor"]').forEach(a=>{if(ok&&!a.classList.contains('zap')){a.classList.remove('out');a.classList.add('zap');a.innerHTML=iconeZap+'Falar com uma consultora no WhatsApp'}});
+  document.querySelectorAll('[data-go="consultor"]').forEach(a=>{if(false&&!a.classList.contains('zap')){a.classList.remove('out');a.classList.add('zap');a.innerHTML=iconeZap+'Falar com uma consultora no WhatsApp'}});
 }
 
 /* ---------- Telas ---------- */
@@ -937,7 +933,7 @@ function render(){
       <div style="display:grid">${emp}</div>
       ${avisoRegiao()}
       <div class="terms"><label><input type="checkbox" id="lgpd" ${d.lgpd?'checked':''}><span>Autorizo a eProtege a usar estes dados para enviar a proposta e o contrato e entrar em contato, conforme a LGPD.</span></label></div>
-      <button type="submit" class="btn" ${S.enviando?'disabled':''}>${S.enviando?'<span class="spin"></span>Enviando':contratar?(naRegiao()?'Receber meu contrato':'Pedir contato da consultora'):grande?'Pedir contato do consultor':equipe?'Pedir contato da equipe':'Pedir contato do consultor'}</button>
+      <button type="submit" class="btn" ${S.enviando?'disabled':''}>${S.enviando?'<span class="spin"></span>Enviando':contratar?(naRegiao()?'Receber proposta e contrato':'Pedir contato da consultora'):grande?'Pedir contato do consultor':equipe?'Pedir contato da equipe':'Pedir contato do consultor'}</button>
       ${contratar&&naRegiao()?`<p class="seguro">${svg('cadeado',15,2.2)}Nada é cobrado agora. Você só assina depois que a nossa equipe conferir tudo com você.</p>`:''}
       ${S.direto?`<button type="button" class="link" data-act="montar" style="display:block;margin:14px auto 0">Prefiro montar meu plano primeiro</button>`:''}`;
   }
@@ -951,12 +947,12 @@ function render(){
     }else if(equipe){
       h=`<div class="ok"><div class="big">${svg('ok',36,3)}</div><div class="q">Obrigada por preencher!</div>
         <p>Para empresas do porte da sua, um consultor precisa te atender para montar o plano certo. Nas próximas horas ele entra em contato. Se preferir adiantar, fale com a gente agora.</p>${zap}</div>`;
-    }else h=`<div class="ok"><div class="big">${svg('ok',36,3)}</div><div class="q">${contratar?'Contrato enviado por e-mail!':'Pronto, recebemos!'}</div>
-      <p>${contratar?`O contrato vai para <b>${esc(S.dados.email)}</b>. Se não encontrar, confira a caixa de spam. ${c&&c.nome?`A ${esc(c.nome)}, sua consultora, vai cuidar do seu atendimento. Fale com ela agora:`:'Ficou com alguma dúvida? Fale com a gente agora.'}`:'Um consultor da eProtege vai entrar em contato em até 1 dia útil.'}</p>
+    }else h=`<div class="ok"><div class="big">${svg('ok',36,3)}</div><div class="q">${contratar?'Proposta e contrato enviados!':'Pronto, recebemos!'}</div>
+      <p>${contratar?`Sua proposta e seu contrato foram enviados para <b>${esc(S.dados.email)}</b>. Em até 2 horas (horário comercial) uma consultora vai entrar em contato. Se não encontrar o e-mail, confira a caixa de spam.`:'Um consultor da eProtege vai entrar em contato em até 1 dia útil.'}</p>
       ${contratar?zap:''}
       <div class="next">
-        <div><span>1</span>${contratar?'Você recebe o contrato por e-mail':'Conversa rápida com o consultor'}</div>
-        <div><span>2</span>${contratar?'Em até 2 horas (horário comercial) entramos em contato para conferência, validação e assinatura':'Proposta no seu e-mail'}</div>
+        <div><span>1</span>${contratar?'Você recebe a proposta e o contrato por e-mail':'Conversa rápida com o consultor'}</div>
+        <div><span>2</span>${contratar?'Em até 2 horas (horário comercial) uma consultora entra em contato para conferir, validar e assinar':'Proposta no seu e-mail'}</div>
         <div><span>3</span>${contratar?'Você se torna cliente eProtege':'Você recebe o contrato e se torna cliente'}</div>
       </div></div>`;
   }
