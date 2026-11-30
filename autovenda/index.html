@@ -303,6 +303,13 @@ a.btn svg{flex:none}
 .pc .tag{position:absolute;top:0;left:0;right:0;width:auto;border-radius:0;padding:9px 12px;display:flex;justify-content:center;align-items:center;gap:7px;font-size:12px;letter-spacing:.12em;background:var(--yellow);color:var(--navy)}
 .pc .tag svg{flex:none}
 .pc.star{padding-top:62px;margin-top:-22px;box-shadow:0 26px 60px rgba(40,100,176,.35);outline:3px solid rgba(244,187,14,.9);outline-offset:-3px}
+/* passar o mouse: o card sobe e cresce um pouco, a sombra acompanha e os outros dois recuam (fica claro qual está em foco) */
+.pc{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,opacity .28s ease;will-change:transform}
+@media (hover:hover){
+  .pl:hover .pc{opacity:.82}
+  .pl .pc:hover,.pl .pc:focus-within{opacity:1;transform:translateY(-10px) scale(1.03);box-shadow:0 30px 60px rgba(0,27,74,.22);z-index:2}
+  .pl .pc.star:hover,.pl .pc.star:focus-within{box-shadow:0 36px 70px rgba(40,100,176,.45)}
+}
 .pc li.plus{font-weight:700}
 .pk-t{flex:1;min-width:0}
 .pk-t b{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:15px;color:var(--navy)}
