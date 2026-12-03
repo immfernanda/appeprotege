@@ -1,0 +1,106 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Caça aos 100 patinhos</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FFFFFF"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Patinhos">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/icone-180.png"><link rel="icon" href="img/icone-180.png">
+<style>
+@font-face{font-family:Bowlby;src:url(fontes/BowlbyOne.woff2)}
+@font-face{font-family:Onest;font-weight:100 900;src:url(fontes/Onest.woff2)}
+:root{--agua:#1884D6;--azul:#0B3A78;--tinta:#10202E}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font:500 17px/1.4 Onest,sans-serif;color:var(--tinta);background:#fff;padding-bottom:calc(90px + env(safe-area-inset-bottom));overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button,.go{cursor:pointer;user-select:none;-webkit-user-select:none}
+:focus-visible{outline:4px solid var(--tinta);outline-offset:2px}
+header{position:relative;z-index:5;background:#fff;padding:calc(12px + env(safe-area-inset-top)) 20px 8px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header img{height:38px;display:block}
+header button{border:0;background:var(--azul);color:#fff;padding:12px 18px;border-radius:14px;font:17px/1 Bowlby}
+#lagoa{position:relative;border-top:3px solid #fff;background:var(--agua);height:calc(100svh - 58px - 96px);min-height:440px;overflow:hidden}
+.onda{overflow:visible;position:absolute;left:0;top:-4px;width:100%;height:24px;display:block;z-index:3;pointer-events:none}
+#placar{position:absolute;inset:0;padding:30px 20px 14px;pointer-events:none;z-index:1}
+#num{width:max-content;font:clamp(140px,46vw,250px)/.95 Bowlby;color:#fff;letter-spacing:-.03em;margin-left:-.03em;transform-origin:left center}
+#num.pula{animation:pula .6s}
+#num.tres{font-size:min(38vw,210px)}
+@keyframes pula{30%{transform:scale(1.15) rotate(-3deg)}60%{transform:scale(.97) rotate(1deg)}}
+#txt{width:max-content;max-width:100%}
+#frase{font:clamp(22px,6.4vw,32px)/1.08 Bowlby;color:#fff;max-width:11em}
+#premio{font-weight:700;color:#fff;margin-top:8px;max-width:17em}
+canvas{position:absolute;inset:0;width:100%;height:100%}#agua{z-index:0;opacity:0}#patos{z-index:2;touch-action:pan-y}
+header button{white-space:nowrap}
+#teste{font-size:12px;white-space:nowrap;margin-left:auto;line-height:1.2;text-align:right;opacity:.7}
+#como .d{padding-top:26px}#como h2{padding-right:52px;margin-bottom:22px}.go+.go{margin-top:12px}.go.claro{background:#E3F3FD;color:var(--azul)}
+#vivo{width:100%;border-radius:20px;background:var(--agua);display:block;margin-bottom:14px}#avisoCam{font-weight:700;color:#B32A00;margin-bottom:14px}
+.pv{position:relative}#trocar{position:absolute;right:14px;bottom:14px;border:0;border-radius:14px;background:#fff;color:var(--azul);font-weight:800;padding:12px 16px}
+main{padding:38px 20px;max-width:1100px;margin:auto}
+h2{font:34px/1 Bowlby;margin-bottom:18px}
+#mural{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px}
+@media(min-width:700px){#mural{grid-template-columns:repeat(4,1fr);gap:24px 18px}}
+#mural button{border:0;background:none;padding:0;text-align:left}
+#mural button:first-child{grid-column:span 2}
+.f{aspect-ratio:1;width:100%;object-fit:cover;display:block;background:var(--agua);border-radius:22px}
+#mural button:first-child .f{aspect-ratio:4/3}
+@media(min-width:700px){#mural button:first-child{grid-row:span 2}#mural button:first-child .f{aspect-ratio:auto;height:calc(100% - 32px)}}
+.sem{object-fit:contain;padding:16%}
+.l{display:flex;justify-content:space-between;gap:8px;padding-top:6px;font-weight:700;overflow-wrap:anywhere}
+.l b{font:17px Bowlby;white-space:nowrap}
+#faltamS{position:relative;background:var(--agua);border-top:3px solid #fff;padding:60px 20px 46px;}
+#faltamS>div{max-width:1060px;margin:auto}
+#faltam{display:grid;grid-template-columns:repeat(10,1fr);font:clamp(13px,3.7vw,22px)/1 Bowlby;text-align:center;row-gap:18px;color:#fff}
+#faltam span{padding:2px 0}
+#faltam .ok{color:transparent;background:url(img/pato3.webp) center/contain no-repeat;margin:-6px 0;padding:8px 0}
+#barra{position:fixed;inset:auto 0 0;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:#fff;z-index:10}
+.go{width:100%;border:0;background:var(--azul);color:#fff;font:24px/1 Bowlby;padding:21px 12px;border-radius:20px;text-align:center;display:block}
+#barra .go{max-width:640px;margin:auto}
+.go:active{transform:translateY(3px)}.go:disabled{background:#8a959e}
+dialog{border:0;padding:0;width:100%;max-width:520px;margin:auto auto 0;background:#fff;color:var(--tinta);max-height:96dvh;overflow:auto;border-radius:26px 26px 0 0}
+@media(min-width:700px){dialog{margin:auto;border-radius:26px}}
+dialog::backdrop{background:var(--tinta);opacity:.8}
+.d{padding:22px 22px calc(22px + env(safe-area-inset-bottom))}
+.d h2{font-size:29px;margin-bottom:14px}
+.d p+p{margin-top:14px}.d p+.go{margin-top:22px}
+.prev{width:100%;height:36vh;object-fit:cover;display:block;background:var(--agua)}
+.fx{border:0;background:none;padding:14px 0 4px;font-weight:700;text-decoration:underline;width:100%}
+label{font-weight:700;display:block;margin:0 0 4px}
+.d input{width:100%;border:0;border-bottom:4px solid var(--tinta);border-radius:0;background:none;padding:4px 0;margin-bottom:20px;font-size:24px}
+.d input:focus{outline:0;border-color:var(--azul)}
+#erro{color:#B32A00;font-weight:700;margin-bottom:12px}
+#festa{position:fixed;inset:0;background:var(--agua);color:#fff;z-index:30;border:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+#festa img{width:min(64vw,300px);animation:cai .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cai{from{transform:translateY(-100vh) rotate(-40deg)}}
+#festa b{font:clamp(34px,10vw,64px)/1.05 Bowlby;margin:22px 0 12px;max-width:12em}
+#qr{display:none}
+.tv{padding:0;overflow:hidden}.tv #barra,.tv main,.tv #faltamS,.tv header button,.tv #teste{display:none}
+.tv #lagoa{height:calc(100vh - 58px)}.tv #num{font-size:38vh}.tv #num.tres{font-size:31vh}.tv #frase{font-size:5vh}.tv #premio{font-size:2.8vh}
+.tv #qr{display:flex;align-items:center;gap:2vh;position:absolute;left:20px;bottom:20px;z-index:4;font:3.2vh/1.1 Bowlby;color:#fff;max-width:38vw}
+.tv #qr svg{width:20vh;height:20vh;flex:none;background:#fff;padding:1.6vh;border-radius:2vh}
+#regras .d{padding-top:30px}#regras h2{padding-right:52px}
+.x{position:sticky;float:right;top:14px;margin:14px 14px 0 0;width:46px;height:46px;border:0;border-radius:14px;background:#E3F3FD;color:var(--azul);display:grid;place-items:center;z-index:2}
+ol{list-style:none;padding:0;margin:20px 0;counter-reset:p}
+ol li{counter-increment:p;position:relative;padding:0 0 16px 54px}
+ol li:before{content:counter(p);position:absolute;left:0;top:-3px;font:44px/1 Bowlby;color:var(--agua)}
+ol b{display:block;font:20px/1.2 Bowlby}
+.pr{font:20px/1.2 Bowlby;color:var(--azul)}.mi{font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:480px){header button{font-size:15px;padding:12px 14px}#teste{display:none}}
+</style></head><body>
+<header><img src="img/logo-horizontal.svg" alt="eProtege" id="logo"><span id="teste" hidden>Modo teste</span><button id="bregras">Como brincar</button></header>
+<section id="lagoa"><svg class="onda" viewBox="0 0 1200 22" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0-4H1200V10C1100 22 1000 22 900 10S700-2 600 10 400 22 300 10 100-2 0 10Z"/></svg>
+<div id="placar"><div id="num" aria-live="polite">0</div><div id="txt"><p id="frase"></p><p id="premio">Se a gente achar os 100, a equipe inteira ganha um brinde!</p></div></div>
+<canvas id="agua" aria-hidden="true"></canvas><canvas id="patos" aria-label="Lagoa com os patinhos encontrados"></canvas><div id="qr"></div></section>
+<main><section id="muralS"><h2>Quem já achou</h2><div id="mural"></div></section></main>
+<section id="faltamS"><svg class="onda" viewBox="0 0 1200 22" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0-4H1200V10C1100 22 1000 22 900 10S700-2 600 10 400 22 300 10 100-2 0 10Z"/></svg><div><h2 id="ft"></h2><div id="faltam"></div></div></section>
+<div id="barra"><button class="go" id="achei">Achei um patinho!</button><input type="file" id="arq" accept="image/*" hidden><input type="file" id="camera" accept="image/*" capture="environment" hidden></div>
+<dialog id="como"><button class="x" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button><div class="d"><h2>Mostra o patinho!</h2><p id="avisoCam" role="alert" hidden></p>
+<div id="escolha"><button class="go" id="tirar">Tirar foto</button><button class="go claro" id="galeria">Escolher da galeria</button></div>
+<div id="filma" hidden><video id="vivo" playsinline muted></video><button class="go" id="clique">Tirar foto</button></div></div></dialog>
+<dialog id="envio"><div class="pv"><img class="prev" id="prev" alt="Sua foto"><button id="trocar" type="button">Trocar foto</button></div><form class="d" id="form" novalidate>
+<label for="nome">Quem achou?</label><input id="nome" maxlength="30" autocomplete="given-name" placeholder="Seu nome">
+<p id="erro" role="alert" hidden></p><button class="go" id="manda">Soltar na lagoa</button><button type="button" class="fx" data-x>Cancelar</button></form></dialog>
+<dialog id="ver"><img class="prev" id="vf" alt="" style="height:auto;max-height:64vh;object-fit:contain"><div class="d"><h2 id="vt"></h2><p id="vd"></p><button class="fx" data-x>Fechar</button></div></dialog>
+<dialog id="regras"><button class="x" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button><div class="d"><h2>São 100 patinhos e um time só</h2><p>De 7 a 10 de dezembro, eles estão escondidos pela eProtege e pelo lugar do evento. Os últimos vão estar na confraternização.</p>
+<ol><li><b>Ache um patinho</b>Eles podem estar em todo lugar: no banheiro, na cozinha, na recepção. Estão bem escondidos, para nenhum paciente pegar.</li><li><b>Tire uma foto dele na sua mão</b>Mande por aqui, uma foto por patinho.</li><li><b>Entregue o patinho para a Fernanda</b>Ela guarda todos até o fim da caça.</li></ol>
+<p class="pr">Tem brinde para a equipe inteira, mas só se a gente achar os 100.</p><p class="mi">A foto aparece para a equipe. Se tiver mais alguém nela, pergunte antes se pode.</p><button class="go" data-x>Bora caçar</button></div></dialog>
+<dialog id="porta"><form class="d" id="pf"><h2>Qual é a palavra da brincadeira?</h2><label for="pc">Ela veio junto com o convite</label><input id="pc" autocapitalize="none" autocomplete="off"><p id="pe" role="alert" hidden><b>Não é essa. Tente de novo.</b><br><br></p><button class="go">Entrar</button></form></dialog>
+<button id="festa" hidden><img src="img/pato2.webp" alt=""><b></b><span>Toque para ver na lagoa</span></button>
+<script src="qrcode.js"></script><script src="agua.js"></script><script src="app.js"></script></body></html>
