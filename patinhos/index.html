@@ -35,12 +35,9 @@ header button{white-space:nowrap}
 main{padding:38px 20px;max-width:1100px;margin:auto}
 h2{font:34px/1 Bowlby;margin-bottom:18px}
 #mural{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px}
-@media(min-width:700px){#mural{grid-template-columns:repeat(4,1fr);gap:24px 18px}}
+@media(min-width:700px){#mural{grid-template-columns:repeat(5,1fr);gap:24px 18px}}
 #mural button{border:0;background:none;padding:0;text-align:left}
-#mural button:first-child{grid-column:span 2}
 .f{aspect-ratio:1;width:100%;object-fit:cover;display:block;background:var(--agua);border-radius:22px}
-#mural button:first-child .f{aspect-ratio:4/3}
-@media(min-width:700px){#mural button:first-child{grid-row:span 2}#mural button:first-child .f{aspect-ratio:auto;height:calc(100% - 32px)}}
 .sem{object-fit:contain;padding:16%}
 .l{display:flex;justify-content:space-between;gap:8px;padding-top:6px;font-weight:700;overflow-wrap:anywhere}
 .l b{font:17px Bowlby;white-space:nowrap}
@@ -103,4 +100,4 @@ ol b{display:block;font:20px/1.2 Bowlby}
 <p class="pr">Tem brinde para a equipe inteira, mas só se a gente achar os 100.</p><p class="mi">A foto aparece para a equipe. Se tiver mais alguém nela, pergunte antes se pode.</p><button class="go" data-x>Bora caçar</button></div></dialog>
 <dialog id="porta"><form class="d" id="pf"><h2>Qual é a palavra da brincadeira?</h2><label for="pc">Ela veio junto com o convite</label><input id="pc" autocapitalize="none" autocomplete="off"><p id="pe" role="alert" hidden><b>Não é essa. Tente de novo.</b><br><br></p><button class="go">Entrar</button></form></dialog>
 <button id="festa" hidden><img src="img/pato2.webp" alt=""><b></b><span>Toque para ver na lagoa</span></button>
-<script src="qrcode.js"></script><script src="agua.js"></script><script src="app.js"></script></body></html>
+<script src="qrcode.js"></script><script src="agua.js"></script><script src="app.js?v=12"></script></body></html>

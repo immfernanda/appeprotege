@@ -9,10 +9,10 @@ if(tv)document.body.classList.add('tv');
 
 /* ---------- dados ---------- */
 const demo={
-  lista:(()=>{try{return JSON.parse(ler('pat-demo3'))}catch{}})()||Array.from({length:21},(_,i)=>({n:(i*37+11)%100+1,nome:['Brenda','Amauri','Flávia','Wagner'][i%4],t:Date.now()-(21-i)*5e5})),
+  lista:(()=>{try{return JSON.parse(ler('pat-demo4'))}catch{}})()||[],
   async post(d){await new Promise(r=>setTimeout(r,600));if(this.lista.some(a=>a.id===d.id))return{ok:false,erro:'repetida',estado:this.estado()};
     const u=new Set(this.lista.map(a=>a.n)),l=[];for(let i=1;i<=TOTAL;i++)if(!u.has(i))l.push(i);const n=l[Math.random()*l.length|0];
-    this.lista.push({n,nome:d.nome,t:Date.now(),id:d.id,local:'data:image/jpeg;base64,'+d.mini});gravar('pat-demo3',JSON.stringify(this.lista));return{ok:true,n,estado:this.estado()}},
+    this.lista.push({n,nome:d.nome,t:Date.now(),id:d.id,local:'data:image/jpeg;base64,'+d.mini});gravar('pat-demo4',JSON.stringify(this.lista));return{ok:true,n,estado:this.estado()}},
   estado(){return{ok:true,achados:this.lista}}};
 const pedir=async q=>(await fetch(API+'?'+new URLSearchParams({chave,...q}))).json();
 async function buscar(){
@@ -42,7 +42,18 @@ function frase(n){
   if(n===0)return'de 100 patinhos. Quem acha o primeiro?';
   return n===1?'de 100 patinhos já apareceu':'de 100 patinhos já foram achados';
 }
-let assinatura='';
+let assinatura='',giro=0;
+// "Quem já achou": 10 fotos por vez, troca a cada 10 minutos e depois volta para as primeiras
+const POR_VEZ=10,vez=()=>Math.floor(Date.now()/6e5);
+let ultimaVez=vez();
+function mural(){
+  const l=achados.slice().reverse(),n=l.length,p=n>POR_VEZ?((vez()-giro)%Math.ceil(n/POR_VEZ)+Math.ceil(n/POR_VEZ))%Math.ceil(n/POR_VEZ):0,k=n>POR_VEZ?Math.min(p*POR_VEZ,n-POR_VEZ):0;
+  $('mural').replaceChildren(...l.slice(k,k+POR_VEZ).map(a=>{
+    const b=document.createElement('button'),i=new Image(),l=document.createElement('span'),nm=document.createElement('span'),nu=document.createElement('b');
+    i.className='f sem';i.src='img/pato'+(a.n%4+1)+'.webp';i.alt='Foto de '+a.nome;l.className='l';nm.textContent=a.nome;nu.textContent='nº '+a.n;l.append(nm,nu);b.append(i,l);
+    b.onclick=()=>abrir(a);i._a=a;obs.observe(i);return b}));
+}
+setInterval(()=>{if(vez()!==ultimaVez){ultimaVez=vez();mural()}},5000);
 function aplicar(r){
   const antes=achados.length,novos=r.achados.slice().sort((a,b)=>a.t-b.t),n=novos.length;
   const s=novos.map(a=>a.n+':'+a.t).join();
@@ -54,10 +65,8 @@ function aplicar(r){
   $('premio').textContent=n>=TOTAL?'A equipe inteira ganhou o brinde!':'Se a gente achar os 100, a equipe inteira ganha um brinde!';
   sincronizar(primeira);primeira=false;
   $('muralS').hidden=!n;
-  const m=$('mural');m.replaceChildren(...achados.slice(-9).reverse().map(a=>{
-    const b=document.createElement('button'),i=new Image(),l=document.createElement('span'),nm=document.createElement('span'),nu=document.createElement('b');
-    i.className='f sem';i.src='img/pato'+(a.n%4+1)+'.webp';i.alt='Foto de '+a.nome;l.className='l';nm.textContent=a.nome;nu.textContent='nº '+a.n;l.append(nm,nu);b.append(i,l);
-    b.onclick=()=>abrir(a);i._a=a;obs.observe(i);return b}));
+  if(n>antes&&antes)giro=vez(); // chegou foto nova: volta para as mais recentes
+  mural();
   $('ft').textContent=n>=TOTAL?'Não falta nenhum!':n===99?'Só falta 1':'Ainda faltam '+(TOTAL-n);
   const tem=new Set(achados.map(a=>a.n));
   $('faltam').replaceChildren(...Array.from({length:TOTAL},(_,i)=>{const d=document.createElement('span');d.textContent=i+1;if(tem.has(i+1)){d.className='ok';d.setAttribute('aria-label',(i+1)+' achado')}return d}));
