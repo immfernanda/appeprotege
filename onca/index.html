@@ -179,7 +179,7 @@ let token = localStorage.getItem(TOKEN_K) || (localStorage.setItem(TOKEN_K, novo
 const TESTE = !API;
 const demo = (() => {
   const NOMES = ['Amauri Cruz','Beatriz','Brenda Paula Rocha','Caroline Ribeiro Pinheiro','Dr. Cesar','Dra. Annelise','Eliane Aparecida de Souza','Fernanda Aparecida Camargo de Lima','Fernanda Vicente Bertasso','Fernando','Flavia Prevedello dos Santos','Gabriel Ferreira Braga','Giovanna','Jennifer Cristiny Los Da Silva','Jessica Caroline De Melo Varela','Juliane Rodrigues de Melo','Juno','Karina','Layanne Custodio Gonçalves','Luiz Gustavo Wille','Marcos','Maria Clara Moura De Souza Neiva','Marya Eduarda Oltmann da Rosa','Nicoly Vieira Rodrigues','Nilce Rossi Arriello','Rubyanna Pereira Kasin','Stephany Skrepec','Thais Suellen Branco Moura','Vanessa Queiroz dos Santos Bueno','Wagner Tito Ishii'];
-  const K = 'onca-teste', PRAZO = '2026-12-07T21:00:00Z';
+  const K = 'onca-teste', PRAZO = '2026-12-07T11:00:00Z';
   const ler = () => JSON.parse(localStorage.getItem(K) || 'null') || { ps: NOMES.map(nome => ({ nome, participa: false, aparelho: '', dica: '', pergunta: '', tirou: '', viu: false })) };
   const salva = s => localStorage.setItem(K, JSON.stringify(s));
   const estado = s => ({ ok: true, fase: s.ps.some(x => x.tirou) ? 'sorteado' : 'inscricao', prazo: PRAZO, nomes: s.ps.map(x => x.nome), participantes: s.ps.filter(x => x.participa).length });
