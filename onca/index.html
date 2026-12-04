@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#C8161D">
+<title>Amigo da onça · eProtege</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,900,100,1&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--v:#C8161D;--e:#0E0E0E}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{background:var(--v);color:#fff;font-family:Archivo,Arial,sans-serif;font-size:17px;line-height:1.4;-webkit-tap-highlight-color:transparent}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:overlay;background:url(img/granulado.png)}
+main{max-width:460px;margin:0 auto;padding:28px 22px 60px}
+.adesivo{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:900;font-variation-settings:"SOFT" 100,"WONK" 1;color:var(--e);
+  letter-spacing:-.035em;line-height:.85}
+header .adesivo{font-size:58px;transform:rotate(-5deg);transform-origin:left;margin:14px 0 26px 4px}
+header .adesivo span{display:block;margin-left:44px}
+.linha{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid #fff;border-bottom:2px solid #fff;padding:10px 0;font-weight:600}
+.linha b{font-size:26px;font-weight:800;white-space:nowrap}
+h2{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:900;font-size:34px;line-height:1;margin:30px 0 12px}
+p+p{margin-top:10px}
+label{display:block;font-weight:800;margin:20px 0 8px}
+input,textarea{width:100%;font:inherit;font-size:20px;padding:14px;border:3px solid var(--e);background:#fff;color:var(--e);border-radius:0;outline:none}
+input:focus,textarea:focus{border-color:#fff;box-shadow:0 0 0 3px var(--e)}
+textarea{font-size:17px;min-height:84px;resize:vertical}
+button{font:inherit;cursor:pointer;border:0;border-radius:0}
+.bt{display:block;width:100%;margin-top:22px;padding:17px;background:var(--e);color:#fff;font-weight:800;font-size:19px}
+.bt:active{transform:translateY(2px)}
+.bt[disabled]{opacity:.5}
+.lk{background:none;color:#fff;text-decoration:underline;text-underline-offset:4px;margin-top:16px;font-size:16px;padding:4px 0}
+.nomes{margin-top:8px;border-top:2px solid rgba(255,255,255,.5)}
+.nomes button{display:block;width:100%;text-align:left;background:none;color:#fff;padding:13px 2px;font-size:18px;border-bottom:2px solid rgba(255,255,255,.5)}
+.nomes button:hover,.nomes button:focus{background:rgba(0,0,0,.15);outline:none}
+.nomes mark{background:none;color:#fff;font-weight:800;text-decoration:underline}
+.quem{font-weight:800;font-size:22px;border-bottom:2px solid #fff;padding-bottom:8px}
+.erro{background:var(--e);color:#fff;padding:10px 12px;margin-top:14px;font-weight:600}
+.ok{border:3px solid #fff;padding:16px;margin-top:18px}
+.revela{min-height:260px;display:grid;place-items:center;text-align:center;margin:20px 0 4px}
+.revela .adesivo{font-size:64px;transform:rotate(-4deg);word-break:break-word}
+.revela small{display:block;margin-top:16px;font-size:17px;font-weight:600}
+.dica{border-left:5px solid #fff;padding:6px 0 6px 14px;margin-top:10px;font-size:18px}
+.pergunta{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:900;font-size:24px;line-height:1.1;margin:0 0 10px}
+.regras li{margin:6px 0 0 18px}
+footer{margin-top:44px;opacity:.9}
+footer img{width:150px}
+.org table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+.org td{padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.4)}
+.org td:last-child{text-align:right;white-space:nowrap}
+.org .mini{background:#fff;color:var(--e);padding:4px 8px;font-size:13px;font-weight:800}
+.teste{background:var(--e);color:#fff;font-size:13px;padding:6px 10px;text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="teste" id="teste" hidden>Modo de teste: nada é salvo de verdade, só neste aparelho. <button class="lk" style="margin:0;font-size:13px" id="zerarTeste">zerar teste</button> · <button class="lk" style="margin:0;font-size:13px" id="outroCel">simular outro celular</button></div>
+<main>
+  <header>
+    <div class="adesivo" aria-label="Amigo da onça">amigo<span>da onça</span></div>
+    <div class="linha"><span id="fraseFase">Carregando…</span><b id="contador"></b></div>
+  </header>
+
+  <!-- 1. achar o nome -->
+  <section id="tNome" hidden>
+    <h2>Quem é você?</h2>
+    <p id="txNome">Digita seu nome e toca nele na lista.</p>
+    <label for="busca" style="position:absolute;left:-9999px">Seu nome</label>
+    <input id="busca" autocomplete="off" placeholder="Seu nome" style="margin-top:16px">
+    <div class="nomes" id="nomes"></div>
+  </section>
+
+  <!-- 2a. antes do sorteio: topa? -->
+  <section id="tEntrar" hidden>
+    <p class="quem" id="quemEntrar"></p>
+    <h2>Bora participar do amigo da onça?</h2>
+    <p>Você entra no sorteio e dá o presente mais zoado que achar, <span data-c="valor"></span>. Troca <span data-c="troca"></span>.</p>
+    <p>Não vai na festa? Participa igual: entrega o presente para a Fernanda, a Brenda ou o Wagner que a gente leva pra você.</p>
+    <label for="dica">Responde pra ajudar quem te tirar</label>
+    <p class="pergunta" id="pergunta"></p>
+    <textarea id="dica" maxlength="140" placeholder="Sua resposta"></textarea>
+    <button class="lk" id="trocaPergunta" style="margin-top:8px">Não gostei, sorteia outra pergunta</button>
+    <div id="erroEntrar" class="erro" hidden></div>
+    <button class="bt" id="btEntrar">Tô dentro</button>
+    <button class="lk" data-volta>Não sou eu</button>
+    <p style="margin-top:18px;font-size:15px">Não quer participar? Tudo bem, é só fechar esta página.</p>
+  </section>
+
+  <!-- 2b. dentro, esperando o sorteio -->
+  <section id="tDentro" hidden>
+    <p class="quem" id="quemDentro"></p>
+    <div class="ok"><h2 style="margin-top:0">Você tá dentro.</h2><p>O sorteio roda <span id="quandoSorteio"></span>. Depois disso é só abrir este link de novo: quem você tirou aparece na hora.</p></div>
+    <ul class="regras" style="margin-top:22px">
+      <li>Presente <span data-c="valor"></span>, troca <span data-c="troca"></span>.</li>
+      <li>Não vai na festa? Entrega o presente para a Fernanda, a Brenda ou o Wagner que a gente leva.</li>
+      <li>Zoado sim, ofensivo não.</li>
+      <li>Segredo até a hora da troca.</li>
+    </ul>
+    <div id="erroSair" class="erro" hidden></div>
+    <button class="lk" id="btSair">Quero sair da brincadeira</button>
+    <br><button class="lk" data-volta>Não sou eu</button>
+  </section>
+
+  <!-- 3. resultado -->
+  <section id="tRevela" hidden>
+    <p class="quem" id="quemRevela"></p>
+    <p style="font-weight:800;margin-top:16px">Você tirou…</p>
+    <div class="revela"><div><div class="adesivo" id="alvo"></div><small id="alvoCompleto"></small></div></div>
+    <div id="caixaDica" hidden><h2 style="font-size:24px" id="alvoPergunta"></h2><p class="dica" id="alvoDica"></p></div>
+    <p style="margin-top:24px">Esse resultado fica guardado neste celular: abriu o link de novo, aparece de novo. Só <b>não mostra pra ninguém</b>. Presente <span data-c="valor"></span>, troca <span data-c="troca"></span>. Não vai na festa? Entrega para a Fernanda, a Brenda ou o Wagner.</p>
+    <button class="lk" data-volta>Não sou eu</button>
+  </section>
+
+  <!-- avisos -->
+  <section id="tAviso" hidden>
+    <p class="quem" id="quemAviso"></p>
+    <h2 id="avisoTit"></h2>
+    <p id="avisoTx"></p>
+    <button class="lk" data-volta>Não sou eu</button>
+  </section>
+
+  <!-- organização (?org) -->
+  <section id="tOrg" class="org" hidden>
+    <h2>Organização</h2>
+    <div id="orgLogin">
+      <label for="chave">Senha da organização</label>
+      <input id="chave" type="password">
+      <button class="bt" id="btOrg">Entrar</button>
+    </div>
+    <div id="orgPainel" hidden>
+      <p id="orgTx"></p>
+      <table id="orgLista"></table>
+      <button class="bt" id="btSortear">Fechar e sortear agora</button>
+      <button class="lk" id="btDesfazer">Desfazer sorteio (todo mundo tira de novo)</button>
+    </div>
+    <div id="erroOrg" class="erro" hidden></div>
+  </section>
+
+  <footer><img src="img/logo-horizontal-branco.svg" alt="eProtege"></footer>
+</main>
+
+<script>
+// contorno de adesivo arredondado (sem as pontas que o text-stroke cria nos acentos)
+function contorno(sel, r, cor) {
+  document.querySelectorAll(sel).forEach(el => {
+    const s = [];
+    for (const k of [1, .7, .4]) for (let i = 0; i < 36; i++) { const a = i / 36 * 2 * Math.PI; s.push(`${(Math.cos(a) * r * k).toFixed(1)}px ${(Math.sin(a) * r * k).toFixed(1)}px 0 ${cor}`); }
+    el.style.textShadow = s.join(',');
+  });
+}
+// ============ Ajustes ============
+const API = 'https://script.google.com/macros/s/AKfycbyPhb4B-9DKAuAdiET2tPygirlW3O6PWXdwmcJL3ACcRqaec2q28Qakg4AFLIiP8JIB/exec'; // URL /exec do Apps Script. Vazio = modo de teste no aparelho.
+const C = { valor: 'até R$ 50', troca: 'na festa, dia 10/12' };
+// =================================
+
+const $ = id => document.getElementById(id);
+const telas = ['tNome','tEntrar','tDentro','tRevela','tAviso','tOrg'];
+const mostra = id => { telas.forEach(t => $(t).hidden = t !== id); scrollTo(0, 0); };
+document.querySelectorAll('[data-c]').forEach(e => e.textContent = C[e.dataset.c]);
+contorno('.adesivo', 6, '#fff');
+const sem = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const dataBR = iso => { const d = new Date(iso); return d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' }) + ' às ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }).replace(':00', 'h'); };
+const MSG = { fechado: 'O sorteio já rodou, não dá mais para entrar ou sair.', poucos: 'Precisa de pelo menos 3 pessoas para sortear.', chave: 'Senha da organização errada.', servidor: 'Deu ruim no servidor. Tenta de novo em instantes.', rede: 'Sem internet? Tenta de novo.' };
+
+// cada celular tem um código próprio, guardado nele (no lugar da senha)
+const TOKEN_K = 'onca-aparelho', NOME_K = 'onca-nome';
+const novoToken = () => Math.random().toString(36).slice(2) + Date.now().toString(36);
+let token = localStorage.getItem(TOKEN_K) || (localStorage.setItem(TOKEN_K, novoToken()), localStorage.getItem(TOKEN_K));
+
+// ---------- modo de teste: imita o Apps Script no próprio aparelho ----------
+const TESTE = !API;
+const demo = (() => {
+  const NOMES = ['Amauri Cruz','Beatriz','Brenda Paula Rocha','Caroline Ribeiro Pinheiro','Dr. Cesar','Dra. Annelise','Eliane Aparecida de Souza','Fernanda Aparecida Camargo de Lima','Fernanda Vicente Bertasso','Fernando','Flavia Prevedello dos Santos','Gabriel Ferreira Braga','Giovanna','Jennifer Cristiny Los Da Silva','Jessica Caroline De Melo Varela','Juliane Rodrigues de Melo','Juno','Karina','Layanne Custodio Gonçalves','Luiz Gustavo Wille','Marcos','Maria Clara Moura De Souza Neiva','Marya Eduarda Oltmann da Rosa','Nicoly Vieira Rodrigues','Nilce Rossi Arriello','Rubyanna Pereira Kasin','Stephany Skrepec','Thais Suellen Branco Moura','Vanessa Queiroz dos Santos Bueno','Wagner Tito Ishii'];
+  const K = 'onca-teste', PRAZO = '2026-12-07T21:00:00Z';
+  const ler = () => JSON.parse(localStorage.getItem(K) || 'null') || { ps: NOMES.map(nome => ({ nome, participa: false, aparelho: '', dica: '', pergunta: '', tirou: '', viu: false })) };
+  const salva = s => localStorage.setItem(K, JSON.stringify(s));
+  const estado = s => ({ ok: true, fase: s.ps.some(x => x.tirou) ? 'sorteado' : 'inscricao', prazo: PRAZO, nomes: s.ps.map(x => x.nome), participantes: s.ps.filter(x => x.participa).length });
+  const sortear = s => { const d = s.ps.filter(x => x.participa); if (d.length < 3) return false; for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; } d.forEach((x, i) => x.tirou = d[(i + 1) % d.length].nome); return true; };
+  return {
+    get: () => estado(ler()),
+    post: d => {
+      const s = ler(), fase = estado(s).fase, r = o => (salva(s), o);
+      if (d.acao.startsWith('org')) {
+        if (d.chave !== 'teste') return { ok: false, erro: 'chave' };
+        const x = s.ps.find(y => y.nome === d.nome);
+        if (d.acao === 'orgSortear' && fase === 'inscricao' && !sortear(s)) return { ok: false, erro: 'poucos' };
+        if (d.acao === 'orgDesfazer') s.ps.forEach(y => { y.tirou = ''; y.viu = false; });
+        if (d.acao === 'orgMarcar' && x && fase === 'inscricao') x.participa = !!d.valor;
+        if (d.acao === 'orgLiberar' && x) x.aparelho = '';
+        return r({ ok: true, estado: estado(s), lista: s.ps.map(y => ({ nome: y.nome, participa: y.participa, viu: y.viu })) });
+      }
+      const eu = s.ps.find(x => x.nome === d.nome); if (!eu) return { ok: false, erro: 'nome' };
+      const meu = !eu.aparelho || eu.aparelho === d.token;
+      if (d.acao === 'quem') return { ok: true, fase, participa: eu.participa, meu, estado: estado(s) };
+      if (d.acao === 'entrar') { if (fase !== 'inscricao') return { ok: false, erro: 'fechado' }; Object.assign(eu, { participa: true, aparelho: d.token, dica: d.dica || '', pergunta: d.pergunta || '' }); return r({ ok: true, estado: estado(s) }); }
+      if (d.acao === 'sair') { if (fase !== 'inscricao') return { ok: false, erro: 'fechado' }; if (!meu) return { ok: false, erro: 'outro' }; Object.assign(eu, { participa: false, aparelho: '', dica: '' }); return r({ ok: true, estado: estado(s) }); }
+      if (d.acao === 'revelar') { if (fase !== 'sorteado') return { ok: false, erro: 'cedo' }; if (!eu.participa) return { ok: false, erro: 'fora' }; if (eu.viu && !meu) return { ok: false, erro: 'outro' }; eu.viu = true; eu.aparelho = d.token; const alvo = s.ps.find(x => x.nome === eu.tirou); return r({ ok: true, tirou: eu.tirou, dica: alvo.dica, pergunta: alvo.pergunta, todos: s.ps.filter(x => x.participa).map(x => x.nome) }); }
+      return { ok: false, erro: 'acao' };
+    },
+    zerar: () => localStorage.removeItem(K)
+  };
+})();
+
+async function getEstado() { return TESTE ? demo.get() : (await fetch(API + '?app=onca')).json(); }
+async function post(d) {
+  d.token = token; d.app = 'onca';
+  try { return TESTE ? (await new Promise(r => setTimeout(r, 300)), demo.post(d)) : (await fetch(API, { method: 'POST', body: JSON.stringify(d) })).json(); }
+  catch (e) { return { ok: false, erro: 'rede' }; }
+}
+
+// ---------- estado geral ----------
+let E = null, eu = null;
+const primeiro = n => { if (/^dra?\.\s/i.test(n)) return n; const p = n.split(' '), repete = E && E.nomes.filter(x => x.split(' ')[0] === p[0]).length > 1; return repete ? p[0] + ' ' + p[p.length - 1] : p[0]; };
+function pintaEstado(e) {
+  E = e || E; if (!E) return;
+  const n = E.participantes;
+  $('contador').textContent = n + (n === 1 ? ' onça' : ' onças');
+  $('fraseFase').textContent = E.fase === 'sorteado' ? 'Sorteio feito' : 'Sorteio ' + new Date(E.prazo).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+  $('quandoSorteio').textContent = dataBR(E.prazo);
+  $('txNome').textContent = E.fase === 'sorteado' ? 'Digita seu nome e toca nele: quem você tirou aparece na hora.' : 'Digita seu nome e toca nele na lista.';
+}
+
+// ---------- achar o nome ----------
+function listaNomes() {
+  const q = sem($('busca').value.trim());
+  const achados = q ? E.nomes.filter(n => sem(n).includes(q)) : [];
+  $('nomes').innerHTML = '';
+  achados.slice(0, 8).forEach(n => {
+    const b = document.createElement('button'), i = sem(n).indexOf(q);
+    b.innerHTML = esc(n.slice(0, i)) + '<mark>' + esc(n.slice(i, i + q.length)) + '</mark>' + esc(n.slice(i + q.length));
+    b.onclick = () => escolhe(n);
+    $('nomes').appendChild(b);
+  });
+  if (q && !achados.length) $('nomes').innerHTML = '<p style="padding:12px 2px">Não achei. Tenta só o primeiro nome ou fala com a Fernanda.</p>';
+}
+$('busca').oninput = listaNomes;
+
+const aviso = (tit, tx) => { $('avisoTit').textContent = tit; $('avisoTx').textContent = tx; mostra('tAviso'); };
+async function escolhe(nome) {
+  eu = nome;
+  ['quemEntrar','quemDentro','quemRevela','quemAviso'].forEach(id => $(id).textContent = nome);
+  $('nomes').innerHTML = '<p style="padding:12px 2px">Um segundo…</p>';
+  const r = await post({ acao: 'quem', nome });
+  if (!r.ok) { $('nomes').innerHTML = '<p class="erro">' + (MSG[r.erro] || 'Não deu certo.') + '</p>'; return; }
+  pintaEstado(r.estado);
+  $('dica').value = ''; novaPergunta(); $('erroEntrar').hidden = $('erroSair').hidden = true;
+  if (r.fase === 'inscricao') return mostra(r.participa ? 'tDentro' : 'tEntrar');
+  if (!r.participa) return aviso('Esse sorteio já fechou.', 'Você não entrou dessa vez. Na troca ainda dá para torcer, rir e votar no presente mais zoado.');
+  revelar();
+}
+document.querySelectorAll('[data-volta]').forEach(b => b.onclick = () => { eu = null; localStorage.removeItem(NOME_K); $('busca').value = ''; listaNomes(); mostra('tNome'); });
+const erro = (id, e) => { $(id).textContent = MSG[e] || e; $(id).hidden = false; };
+async function trava(bt, fn) { bt.disabled = true; try { await fn(); } finally { bt.disabled = false; } }
+
+// ---------- perguntas aleatórias (pode repetir entre pessoas) ----------
+const PERGUNTAS = ['Qual cor você mais odeia?', 'Se você fosse um animal, qual seria?', 'Qual comida você não come nem pagando?', 'Qual música você tem vergonha de gostar?', 'Ganhou na loteria: qual a primeira besteira que você compra?', 'Qual o seu medo mais bobo?', 'Que personagem de novela você seria?', 'Qual cheiro você não suporta?', 'Que superpoder inútil você queria ter?', 'Se sua vida fosse um filme, qual seria o título?', 'O que você come de madrugada?', 'Café, chá ou nenhum dos dois?', 'Qual objeto você vive perdendo?', 'Qual a pior moda que você já usou?', 'Se você fosse um emoji, qual seria?', 'Qual barulho mais te irrita?', 'Time do frio ou do calor?', 'Qual seria seu domingo perfeito?', 'Qual mania estranha você tem?', 'Qual o sabor de pizza mais errado que existe?', 'Com qual famoso você jantaria?', 'Qual hobby você começou e largou?', 'Qual seu doce preferido?', 'Gato, cachorro ou planta?', 'Se você fosse um móvel, qual seria?', 'Qual seu bordão?', 'O que você faria se fosse invisível por um dia?', 'Qual série você já viu mais de uma vez?'];
+function novaPergunta() { const atual = $('pergunta').textContent; let p; do p = PERGUNTAS[Math.floor(Math.random() * PERGUNTAS.length)]; while (p === atual); $('pergunta').textContent = p; }
+$('trocaPergunta').onclick = () => { novaPergunta(); $('dica').focus(); };
+
+// ---------- entrar / sair ----------
+$('btEntrar').onclick = () => trava($('btEntrar'), async () => {
+  $('erroEntrar').hidden = true;
+  if (!$('dica').value.trim()) { $('dica').focus(); return erro('erroEntrar', 'Responde a pergunta (pode ser zoeira) para ajudar quem te tirar.'); }
+  const r = await post({ acao: 'entrar', nome: eu, dica: $('dica').value, pergunta: $('pergunta').textContent });
+  if (!r.ok) return erro('erroEntrar', r.erro);
+  localStorage.setItem(NOME_K, eu);
+  pintaEstado(r.estado); mostra('tDentro');
+});
+$('btSair').onclick = () => trava($('btSair'), async () => {
+  if (!confirm('Sair da brincadeira?')) return;
+  const r = await post({ acao: 'sair', nome: eu });
+  if (!r.ok) return erro('erroSair', r.erro === 'outro' ? 'Você entrou por outro celular. Sai por ele ou fala com a Fernanda.' : r.erro);
+  localStorage.removeItem(NOME_K);
+  pintaEstado(r.estado); mostra('tEntrar');
+});
+
+// ---------- resultado na hora, com roleta de nomes ----------
+async function revelar() {
+  const r = await post({ acao: 'revelar', nome: eu });
+  if (!r.ok) {
+    if (r.erro === 'outro') return aviso('Esse nome já foi aberto em outro celular.', 'Se foi você em outro aparelho, abre por lá. Se não foi, fala com a Fernanda que ela libera para este celular.');
+    return aviso('Ops', MSG[r.erro] || 'Não deu certo. Tenta de novo.');
+  }
+  const jaViu = localStorage.getItem(NOME_K) === eu && localStorage.getItem('onca-viu') === eu;
+  localStorage.setItem(NOME_K, eu); localStorage.setItem('onca-viu', eu);
+  mostra('tRevela');
+  $('caixaDica').hidden = true; $('alvoCompleto').textContent = '';
+  const alvo = $('alvo');
+  if (!jaViu) { // só gira na primeira vez
+    const outros = r.todos.filter(n => n !== eu);
+    let t = 45, passos = 0;
+    await new Promise(fim => (function gira() {
+      alvo.textContent = primeiro(outros[Math.floor(Math.random() * outros.length)]);
+      passos++; t *= passos < 18 ? 1.04 : 1.17;
+      if (t > 520) return fim();
+      setTimeout(gira, t);
+    })());
+    if (navigator.vibrate) navigator.vibrate([60, 40, 120]);
+  }
+  alvo.textContent = primeiro(r.tirou);
+  alvo.animate([{ transform: 'rotate(-4deg) scale(1.35)' }, { transform: 'rotate(-4deg) scale(1)' }], { duration: 420, easing: 'cubic-bezier(.2,1.6,.4,1)' });
+  $('alvoCompleto').textContent = r.tirou;
+  if (r.dica) { $('alvoPergunta').textContent = r.pergunta || 'A dica que deixou'; $('alvoDica').textContent = r.dica; $('caixaDica').hidden = false; }
+}
+
+// ---------- organização ----------
+function pintaOrg(r) {
+  pintaEstado(r.estado);
+  $('orgLogin').hidden = true; $('orgPainel').hidden = false;
+  const sorteado = r.estado.fase === 'sorteado';
+  $('btSortear').hidden = sorteado; $('btDesfazer').hidden = !sorteado;
+  $('orgTx').textContent = sorteado ? 'Quem tirou quem não aparece para ninguém. "Liberar" serve para quem trocou de celular.' : 'Toque no nome para marcar ou desmarcar quem topa (para quem avisou por fora do link).';
+  const lista = [...r.lista.filter(x => x.participa), ...r.lista.filter(x => !x.participa)];
+  $('orgLista').innerHTML = lista.map(x => `<tr><td>${sorteado ? '' : `<button class="lk" style="margin:0;text-decoration:none;font-size:15px" data-marca="${esc(x.nome)}" data-v="${x.participa ? '' : '1'}">`}${x.participa ? '✔ ' + esc(x.nome) : '<span style="opacity:.55">' + esc(x.nome) + '</span>'}${sorteado ? '' : '</button>'}</td><td>${sorteado && x.participa ? (x.viu ? 'já viu <button class="mini" data-libera="' + esc(x.nome) + '">liberar</button>' : 'ainda não viu') : ''}</td></tr>`).join('');
+  $('orgLista').querySelectorAll('[data-marca]').forEach(b => b.onclick = () => org('orgMarcar', b.dataset.marca, !!b.dataset.v));
+  $('orgLista').querySelectorAll('[data-libera]').forEach(b => b.onclick = () => { if (confirm('Liberar ' + b.dataset.libera + ' para abrir em outro celular?')) org('orgLiberar', b.dataset.libera); });
+}
+async function org(acao, nome, valor) {
+  $('erroOrg').hidden = true;
+  const r = await post({ acao, chave: $('chave').value, nome, valor });
+  if (!r.ok) return erro('erroOrg', r.erro);
+  pintaOrg(r);
+}
+$('btOrg').onclick = () => org('orgVer');
+$('chave').addEventListener('keydown', e => { if (e.key === 'Enter') org('orgVer'); });
+$('btSortear').onclick = () => { if (confirm('Fechar e sortear agora?')) org('orgSortear'); };
+$('btDesfazer').onclick = () => { if (confirm('Desfazer o sorteio? Quem já viu vai tirar outra pessoa.')) org('orgDesfazer'); };
+
+// ---------- início: se este celular já tem nome, vai direto ----------
+$('teste').hidden = !TESTE;
+$('zerarTeste').onclick = () => { demo.zerar(); [NOME_K, 'onca-viu'].forEach(k => localStorage.removeItem(k)); location.reload(); };
+$('outroCel').onclick = () => { localStorage.setItem(TOKEN_K, novoToken()); [NOME_K, 'onca-viu'].forEach(k => localStorage.removeItem(k)); location.reload(); };
+(async () => {
+  try { pintaEstado(await getEstado()); }
+  catch (e) { $('fraseFase').textContent = 'Sem conexão. Recarrega a página.'; return; }
+  if (location.search.includes('org')) return mostra('tOrg');
+  const salvo = localStorage.getItem(NOME_K);
+  if (salvo && E.nomes.includes(salvo)) escolhe(salvo); else mostra('tNome');
+})();
+</script>
+</body>
+</html>
