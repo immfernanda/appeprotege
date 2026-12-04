@@ -49,6 +49,9 @@ h2{font:34px/1 Bowlby;margin-bottom:18px}
 #barra{position:fixed;inset:auto 0 0;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:#fff;z-index:10}
 .go{width:100%;border:0;background:var(--azul);color:#fff;font:24px/1 Bowlby;padding:21px 12px;border-radius:20px;text-align:center;display:block}
 #barra .go{max-width:640px;margin:auto}
+#desfaz,#aviso{max-width:640px;margin:0 auto 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;color:var(--tinta)}#desfaz[hidden],#aviso[hidden]{display:none}
+#apaga{border:2px solid var(--azul);background:#fff;color:var(--azul);border-radius:14px;padding:11px 14px;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}#apaga.certeza{background:#C8102E;border-color:#C8102E;color:#fff}
+@media(max-width:400px){#desfaz span{display:none}#apaga{width:100%}}
 .go:active{transform:translateY(3px)}.go:disabled{background:#8a959e}
 dialog{border:0;padding:0;width:100%;max-width:520px;margin:auto auto 0;background:#fff;color:var(--tinta);max-height:96dvh;overflow:auto;border-radius:26px 26px 0 0}
 @media(min-width:700px){dialog{margin:auto;border-radius:26px}}
@@ -87,7 +90,7 @@ ol b{display:block;font:20px/1.2 Bowlby}
 <canvas id="agua" aria-hidden="true"></canvas><canvas id="patos" aria-label="Lagoa com os patinhos encontrados"></canvas><div id="qr"></div></section>
 <main><section id="muralS"><h2>Quem já achou</h2><div id="mural"></div></section></main>
 <section id="faltamS"><svg class="onda" viewBox="0 0 1200 22" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0-4H1200V10C1100 22 1000 22 900 10S700-2 600 10 400 22 300 10 100-2 0 10Z"/></svg><div><h2 id="ft"></h2><div id="faltam"></div></div></section>
-<div id="barra"><button class="go" id="achei">Achei um patinho!</button><input type="file" id="arq" accept="image/*" hidden><input type="file" id="camera" accept="image/*" capture="environment" hidden></div>
+<div id="barra"><p id="aviso" role="status" hidden></p><div id="desfaz" hidden><span>Mandou a foto errada?</span><button id="apaga"></button></div><button class="go" id="achei">Achei um patinho!</button><input type="file" id="arq" accept="image/*" hidden><input type="file" id="camera" accept="image/*" capture="environment" hidden></div>
 <dialog id="como"><button class="x" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button><div class="d"><h2>Mostra o patinho!</h2><p id="avisoCam" role="alert" hidden></p>
 <div id="escolha"><button class="go" id="tirar">Tirar foto</button><button class="go claro" id="galeria">Escolher da galeria</button></div>
 <div id="filma" hidden><video id="vivo" playsinline muted></video><button class="go" id="clique">Tirar foto</button></div></div></dialog>
@@ -96,8 +99,8 @@ ol b{display:block;font:20px/1.2 Bowlby}
 <p id="erro" role="alert" hidden></p><button class="go" id="manda">Soltar na lagoa</button><button type="button" class="fx" data-x>Cancelar</button></form></dialog>
 <dialog id="ver"><img class="prev" id="vf" alt="" style="height:auto;max-height:64vh;object-fit:contain"><div class="d"><h2 id="vt"></h2><p id="vd"></p><button class="fx" data-x>Fechar</button></div></dialog>
 <dialog id="regras"><button class="x" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button><div class="d"><h2>São 100 patinhos e um time só</h2><p>De 7 a 10 de dezembro, eles estão escondidos pela eProtege e pelo lugar do evento. Os últimos vão estar na confraternização.</p>
-<ol><li><b>Ache um patinho</b>Eles podem estar em todo lugar: no banheiro, na cozinha, na recepção. Estão bem escondidos, para nenhum paciente pegar.</li><li><b>Tire uma foto dele na sua mão</b>Mande por aqui, uma foto por patinho.</li><li><b>Entregue o patinho para a Fernanda</b>Ela guarda todos até o fim da caça.</li></ol>
+<ol><li><b>Ache um patinho</b>Eles podem estar em todo lugar: no banheiro, na cozinha, na recepção. Estão bem escondidos, para nenhum paciente pegar.</li><li><b>Tire uma foto dele na sua mão</b>Mande por aqui, uma foto por patinho. Mandou errado? Você tem 2 minutos para excluir.</li><li><b>Entregue o patinho para a Fernanda</b>Ela guarda todos até o fim da caça.</li></ol>
 <p class="pr">Tem brinde para a equipe inteira, mas só se a gente achar os 100.</p><p class="mi">A foto aparece para a equipe. Se tiver mais alguém nela, pergunte antes se pode.</p><button class="go" data-x>Bora caçar</button></div></dialog>
 <dialog id="porta"><form class="d" id="pf"><h2>Qual é a palavra da brincadeira?</h2><label for="pc">Ela veio junto com o convite</label><input id="pc" autocapitalize="none" autocomplete="off"><p id="pe" role="alert" hidden><b>Não é essa. Tente de novo.</b><br><br></p><button class="go">Entrar</button></form></dialog>
 <button id="festa" hidden><img src="img/pato2.webp" alt=""><b></b><span>Toque para ver na lagoa</span></button>
-<script src="qrcode.js"></script><script src="agua.js"></script><script src="app.js?v=14"></script></body></html>
+<script src="qrcode.js"></script><script src="agua.js"></script><script src="app.js?v=15"></script></body></html>

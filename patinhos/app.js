@@ -3,8 +3,7 @@ const API='https://script.google.com/macros/s/AKfycbyPhb4B-9DKAuAdiET2tPygirlW3O
 const INICIO=new Date('2026-12-07T00:00:00-03:00'),FIM=new Date('2026-12-11T06:00:00-03:00'),TOTAL=100;
 const $=i=>document.getElementById(i),tv=new URLSearchParams(location.search).has('tv'),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ler=k=>{try{return localStorage.getItem(k)}catch{return null}},gravar=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
-let chave=decodeURIComponent(location.hash.slice(1))||ler('pat-chave')||'',achados=[],primeira=true,envio=null,ocupado=false;
-if(chave)gravar('pat-chave',chave);
+let chave='',achados=[],primeira=true,envio=null,ocupado=false;
 if(tv)document.body.classList.add('tv');
 
 /* ---------- dados ---------- */
@@ -12,7 +11,8 @@ const demo={
   lista:(()=>{try{return JSON.parse(ler('pat-demo4'))}catch{}})()||[],
   async post(d){await new Promise(r=>setTimeout(r,600));if(this.lista.some(a=>a.id===d.id))return{ok:false,erro:'repetida',estado:this.estado()};
     const u=new Set(this.lista.map(a=>a.n)),l=[];for(let i=1;i<=TOTAL;i++)if(!u.has(i))l.push(i);const n=l[Math.random()*l.length|0];
-    this.lista.push({n,nome:d.nome,t:Date.now(),id:d.id,local:'data:image/jpeg;base64,'+d.mini});gravar('pat-demo4',JSON.stringify(this.lista));return{ok:true,n,estado:this.estado()}},
+    this.lista.push({n,nome:d.nome,t:Date.now(),id:d.id,token:d.token,local:'data:image/jpeg;base64,'+d.mini});gravar('pat-demo4',JSON.stringify(this.lista));return{ok:true,n,estado:this.estado()}},
+  async apagar(d){await new Promise(r=>setTimeout(r,500));const i=this.lista.findIndex(a=>a.id===d.id&&a.token===d.token);if(i<0)return{ok:false,erro:'tarde',estado:this.estado()};this.lista.splice(i,1);gravar('pat-demo4',JSON.stringify(this.lista));return{ok:true,estado:this.estado()}},
   estado(){return{ok:true,achados:this.lista}}};
 // prévia só neste computador: ?patos=100 enche a lagoa (não grava nada)
 const previa=location.hostname==='localhost'&&+new URLSearchParams(location.search).get('patos');
@@ -22,7 +22,7 @@ async function buscar(){
   if(document.hidden||ocupado)return;
   try{const r=API?await pedir({acao:'estado'}):demo.estado();
     if(r.ok){if(ocupado)return;if($('porta').open){$('porta').close();boasVindas()}aplicar(r)}
-    else if(r.erro==='chave')pedirPalavra()}catch{}
+    }catch{}
 }
 function pedirPalavra(){if(!$('porta').open)$('porta').showModal()}
 const memo={};
@@ -40,7 +40,6 @@ function foto(a,tipo){
 /* ---------- tela ---------- */
 function frase(n){
   const ag=new Date();
-  if(API&&ag<INICIO)return'Os patinhos chegam no dia 7';
   if(n>=TOTAL)return'Achamos todos os 100 patinhos!';
   if(n===0)return'de 100 patinhos. Quem acha o primeiro?';
   return n===1?'de 100 patinhos já apareceu':'de 100 patinhos já foram achados';
@@ -90,7 +89,7 @@ document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(!ocupado)b.cl
 $('envio').addEventListener('cancel',e=>{if(ocupado)e.preventDefault()});
 $('porta').addEventListener('cancel',e=>e.preventDefault());
 $('bregras').onclick=()=>$('regras').showModal();
-$('achei').onclick=()=>{if(API&&(new Date()<INICIO||new Date()>FIM))return $('regras').showModal();$('como').showModal()};
+$('achei').onclick=()=>{if(API&&new Date()>FIM)return $('regras').showModal();$('como').showModal()};
 $('galeria').onclick=()=>$('arq').click();
 const computador=matchMedia('(hover:hover) and (pointer:fine)').matches;
 let video=null;
@@ -130,8 +129,8 @@ $('form').onsubmit=async e=>{
   if(!nome){mostraErro('Falta o seu nome.');$('nome').focus();return}
   gravar('pat-nome',nome);mostraErro('');ocupado=true;$('manda').disabled=true;$('manda').textContent='Soltando...';prepararSom();
   try{
-    const d={...envio,nome,chave},r=API?await(await fetch(API,{method:'POST',body:JSON.stringify(d)})).json():await demo.post(d);
-    if(r.ok){$('envio').close();envio=null;aplicar(r.estado);festa(achados.length)}
+    const d={...envio,nome,chave,token:Math.random().toString(36).slice(2)+Date.now().toString(36)},r=API?await(await fetch(API,{method:'POST',body:JSON.stringify(d)})).json():await demo.post(d);
+    if(r.ok){$('envio').close();gravar('pat-meu',JSON.stringify({id:d.id,token:d.token,n:r.n,ate:Date.now()+DESFAZ}));envio=null;aplicar(r.estado);festa(achados.length);mostrarDesfaz()}
     else{if(r.estado)aplicar(r.estado);
       mostraErro({repetida:'Essa foto já está na lagoa.',cheio:'Já achamos todos os 100!',cedo:'A caça começa no dia 7.',fim:'A caça já terminou.',foto:'A foto não passou. Tente outra.',chave:'O link não vale mais. Abra de novo pelo convite.'}[r.erro]||'Não foi. Tente de novo.')}
   }catch{mostraErro('Sem internet agora. Sua foto continua aqui, é só tentar de novo.')}
@@ -143,6 +142,25 @@ function festa(n){
   if(navigator.vibrate)navigator.vibrate([60,40,120]);
 }
 $('festa').onclick=()=>{$('festa').hidden=true;scrollTo({top:0,behavior:calmo?'auto':'smooth'});soltarUltimo()};
+
+/* ---------- mandou errado: 2 minutos para excluir a própria foto ---------- */
+const DESFAZ=12e4;let relogio=null,certeza=false;
+function meu(){try{const m=JSON.parse(ler('pat-meu'));return m&&m.ate>Date.now()?m:null}catch{return null}}
+function mostrarDesfaz(){clearInterval(relogio);certeza=false;
+  const tic=()=>{const m=meu();if(!m){$('desfaz').hidden=true;clearInterval(relogio);return}
+    const s=Math.ceil((m.ate-Date.now())/1e3);$('desfaz').hidden=false;
+    $('apaga').textContent=certeza?'Toque de novo para excluir':'Excluir a foto do nº '+m.n+' · '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  tic();relogio=setInterval(tic,1000)}
+$('apaga').onclick=async()=>{const m=meu();if(!m||ocupado)return;
+  if(!certeza){certeza=true;$('apaga').classList.add('certeza');setTimeout(()=>{certeza=false;$('apaga').classList.remove('certeza')},4000);return}
+  ocupado=true;$('apaga').disabled=true;$('apaga').textContent='Excluindo...';
+  try{const d={acao:'apagar',id:m.id,token:m.token,chave},r=API?await(await fetch(API,{method:'POST',body:JSON.stringify(d)})).json():await demo.apagar(d);
+    if(r.estado){ocupado=false;aplicar(r.estado)}
+    if(r.ok){gravar('pat-meu','');$('desfaz').hidden=true;clearInterval(relogio);aviso('Foto excluída. Pode mandar a certa.')}
+    else aviso(r.erro==='tarde'?'Passou dos 2 minutos. Fale com a Fernanda.':'Não deu para excluir. Tente de novo.')}
+  catch{aviso('Sem internet agora. Tente de novo.')}
+  ocupado=false;$('apaga').disabled=false;certeza=false;$('apaga').classList.remove('certeza')};
+function aviso(t){const a=$('aviso');a.textContent=t;a.hidden=false;clearTimeout(aviso.t);aviso.t=setTimeout(()=>a.hidden=true,4000)}
 
 /* ---------- som ---------- */
 let som;
@@ -314,7 +332,7 @@ new ResizeObserver(medir).observe(cv);if(document.fonts)document.fonts.ready.the
 if(tv){const u=location.origin+location.pathname+(chave?'#'+encodeURIComponent(chave):''),q=qrcode(0,'M');q.addData(u);q.make();$('qr').innerHTML=q.createSvgTag({scalable:true,margin:0})+'<span>Achou um? Mande a foto</span>';
   document.addEventListener('click',prepararSom,{once:true})}
 $('teste').hidden=!!API;$('frase').textContent=API?'de 100 patinhos':'';
-if(API&&!chave)pedirPalavra();else{buscar();boasVindas()}
-setInterval(()=>{if(chave||!API)buscar()},tv?10000:25000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(chave||!API))buscar()});
+buscar();boasVindas();mostrarDesfaz();
+setInterval(buscar,tv?10000:25000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)buscar()});
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
