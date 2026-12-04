@@ -1,5 +1,5 @@
 // Endereço do App da Web (Apps Script). Vazio = modo de teste neste aparelho.
-const API='';
+const API='https://script.google.com/macros/s/AKfycbyPhb4B-9DKAuAdiET2tPygirlW3O6PWXdwmcJL3ACcRqaec2q28Qakg4AFLIiP8JIB/exec';
 const INICIO=new Date('2026-12-07T00:00:00-03:00'),FIM=new Date('2026-12-11T06:00:00-03:00'),TOTAL=100;
 const $=i=>document.getElementById(i),tv=new URLSearchParams(location.search).has('tv'),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ler=k=>{try{return localStorage.getItem(k)}catch{return null}},gravar=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
@@ -14,6 +14,9 @@ const demo={
     const u=new Set(this.lista.map(a=>a.n)),l=[];for(let i=1;i<=TOTAL;i++)if(!u.has(i))l.push(i);const n=l[Math.random()*l.length|0];
     this.lista.push({n,nome:d.nome,t:Date.now(),id:d.id,local:'data:image/jpeg;base64,'+d.mini});gravar('pat-demo4',JSON.stringify(this.lista));return{ok:true,n,estado:this.estado()}},
   estado(){return{ok:true,achados:this.lista}}};
+// prévia só neste computador: ?patos=100 enche a lagoa (não grava nada)
+const previa=location.hostname==='localhost'&&+new URLSearchParams(location.search).get('patos');
+if(previa&&!API){demo.lista=Array.from({length:Math.min(TOTAL,previa)},(_,i)=>({n:(i*37+11)%100+1,nome:['Brenda','Amauri','Flávia','Wagner'][i%4],t:Date.now()-(previa-i)*5e5}))}
 const pedir=async q=>(await fetch(API+'?'+new URLSearchParams({chave,...q}))).json();
 async function buscar(){
   if(document.hidden||ocupado)return;
@@ -63,7 +66,8 @@ function aplicar(r){
   $('num').textContent=n;$('num').classList.toggle('tres',n>99);
   if(!primeira&&n>antes){$('num').classList.remove('pula');void $('num').offsetWidth;$('num').classList.add('pula');if(tv)quack()}
   $('premio').textContent=n>=TOTAL?'A equipe inteira ganhou o brinde!':'Se a gente achar os 100, a equipe inteira ganha um brinde!';
-  sincronizar(primeira);primeira=false;
+  const ganhou=n>=TOTAL&&(primeira||antes<TOTAL);
+  sincronizar(primeira);primeira=false;if(ganhou)comemora();
   $('muralS').hidden=!n;
   if(n>antes&&antes)giro=vez(); // chegou foto nova: volta para as mais recentes
   mural();
@@ -135,7 +139,7 @@ $('form').onsubmit=async e=>{
 };
 function festa(n){
   const t={1:'O primeiro patinho é seu!',10:'10 patinhos! Começou bem.',25:'25! Um quarto da turma.',50:'50! Metade já está na lagoa.',75:'75! Agora os difíceis.',99:'99! Só falta um!',100:'100! A equipe inteira ganhou!'}[n]||`Já encontramos ${n} patinhos!`;
-  const f=$('festa');f.querySelector('img').src='img/pato'+(n%4+1)+'.webp';f.querySelector('b').textContent=t;f.hidden=false;quack();if(n===TOTAL)[600,1200].forEach(x=>setTimeout(()=>quack(),x));
+  const f=$('festa');f.querySelector('img').src='img/pato'+(n%4+1)+'.webp';f.querySelector('b').textContent=t;f.hidden=false;quack();if(n===TOTAL)scrollTo({top:0,behavior:calmo?'auto':'smooth'});if(n===TOTAL)[600,1200].forEach(x=>setTimeout(()=>quack(),x));
   if(navigator.vibrate)navigator.vibrate([60,40,120]);
 }
 $('festa').onclick=()=>{$('festa').hidden=true;scrollTo({top:0,behavior:calmo?'auto':'smooth'});soltarUltimo()};
@@ -159,12 +163,13 @@ function medir(){const d=DPR=Math.min(devicePixelRatio||1,2),o=cv.getBoundingCli
   if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}cx.setTransform(d,0,0,d,0,0);
   pedras=['num','txt','qr'].map(i=>$(i).getBoundingClientRect()).filter(q=>q.width&&q.height).map(q=>({x1:q.left-o.left,y1:q.top-o.top,x2:q.right-o.left,y2:q.bottom-o.top}));
   const n=pedras.find(p=>p.x2-p.x1>80&&p.y2-p.y1>100);if(n){n.y1+=(n.y2-n.y1)*.12}
-  raio()}
+  if(W<700&&!tv&&pedras.length)pedras=[{x1:0,y1:0,x2:W,y2:Math.max(...pedras.map(q=>q.y2))}]; // celular: o texto inteiro fica livre
+  medirFesteiro();raio()}
 const base=()=>H-R*.35;
 function raio(){const ocup=pedras.reduce((s,p)=>s+(p.x2-p.x1)*(p.y2-p.y1),0),a=Math.max(4e4,W*base()-ocup*1.4);R=Math.max(13,Math.min(tv?70:46,Math.sqrt(a*.4/Math.max(14,patos.length)/Math.PI)))}
 function forado(p){
   for(const q of pedras){const m=R*.95,x1=q.x1-m,x2=q.x2+m,y1=q.y1-m,y2=q.y2+m;if(p.x<=x1||p.x>=x2||p.y<=y1||p.y>=y2)continue;
-    const s=[];if(x1>R)s.push([p.x-x1,'x',x1]);if(x2<W-R)s.push([x2-p.x,'x',x2]);if(y1>R)s.push([p.y-y1,'y',y1]);if(y2<base()-R)s.push([y2-p.y,'y',y2]);
+    const s=[];if(x1>R)s.push([p.x-x1,'x',x1]);if(x2<W-R)s.push([x2-p.x,'x',x2]);if(y1>R+16)s.push([p.y-y1,'y',y1]);if(y2<base()-R)s.push([y2-p.y,'y',y2]);
     if(!s.length)continue;s.sort((a,b)=>a[0]-b[0]);const[,e,v]=s[0],k=Math.max(-8,Math.min(8,v-p[e]));p[e]+=k;p['v'+e]=Math.sign(k)*Math.max(.25,Math.abs(p['v'+e])*.5)}
 }
 const dentro=(x,y)=>pedras.some(q=>x>q.x1-R&&x<q.x2+R&&y>q.y1-R&&y<q.y2+R);
@@ -173,6 +178,7 @@ function sincronizar(ini){
   medir();const tem=new Map(achados.map(a=>[a.n,a]));patos=patos.filter(p=>tem.has(p.a.n));
   const ja=new Set(patos.map(p=>p.a.n));
   achados.forEach(a=>{if(!ja.has(a.n)){const[x,y]=lugar();patos.push({a,x,y,vx:(Math.random()-.5)*2,vy:0,f:Math.random()*6,k:a.n%4,e:a.n%8>3?-1:1,s:ini?1:0})}});
+  patos.forEach(p=>{p.virado=achados.findIndex(a=>a.n===p.a.n)%10===2});
   raio();
 }
 function soltarUltimo(){const p=patos[patos.length-1];if(p){p.s=0;[p.x,p.y]=lugar();onda(p.x,p.y);patos.forEach(q=>{if(q!==p)empurra(q,p.x,p.y,R*6,5)})}}
@@ -211,9 +217,9 @@ function pintarLinhaDagua(p,w,h,t){const y=p.y+h*.39,r=calmo?0:Math.sin(t/1700+p
   arco(p.x,y+h*.03,w*.64,h*.16,1.5+r,2.9+r,m*.75,'rgba(246,251,255,.5)');arco(p.x,y+h*.03,w*.66,h*.17,.2-r,1.0-r,m*.6,'rgba(246,251,255,.5)');
   p.r=(p.r||0)+(Math.max(0,Math.min(1,(Math.hypot(p.vx,p.vy)-2)/6))-(p.r||0))*.06; // rastro entra e sai aos poucos
   if(p.r>.05){const a=Math.atan2(-p.vy,-p.vx);for(const l of[-1,1]){const pts=[];for(let i=0;i<=8;i++){const d=w*(.45+.6*i/8),g=a+l*.42;pts.push([p.x+Math.cos(g)*d,y+Math.sin(g)*d*.7])}pincel(pts,m,`rgba(255,255,255,${(.55*p.r).toFixed(3)})`)}}}
-// um patinho mora de ponta-cabeça (sempre o terceiro achado) e bate os pezinhos quando mexem nele
+// 1 a cada 10 fica de ponta-cabeça (3º, 13º, 23º achado...): com 100 são 10. Bate os pezinhos quando mexem nele
 const pezinho=new Image();pezinho.src='img/mergulho.webp';
-const abobado=p=>achados.length>2&&p.a.n===achados[2].n&&pezinho.naturalWidth>0;
+const abobado=p=>p.virado&&pezinho.naturalWidth>0;
 function empurra(p,x,y,al,f){const dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy)||1;if(d<al){const k=f*(1-d/al);p.vx+=dx/d*k;p.vy+=dy/d*k}}
 let tAnt=0,proxOnda=0;
 function quadro(t){
@@ -232,21 +238,59 @@ function quadro(t){
   }
   for(let i=0;i<patos.length;i++)for(let j=i+1;j<patos.length;j++){const a=patos[i],b=patos[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,m=R*1.8;
     if(d<m){const k=(m-d)/d*.14;a.x-=dx*k;a.y-=dy*k;b.x+=dx*k;b.y+=dy*k;a.vx-=dx*k*.15;a.vy-=dy*k*.15;b.vx+=dx*k*.15;b.vy+=dy*k*.15}}
-  pintarAneis();
+  pintarAneis();moverFesteiro();
   const ord=patos.filter(p=>fotos[p.k].naturalWidth).sort((a,b)=>a===pego?1:b===pego?-1:a.y-b.y);
   for(const p of ord){const im=fotos[p.k];p.h=R*2.25*Math.max(.05,p.s);p.w=p.h*im.naturalWidth/im.naturalHeight;pintarSombra(p,im,p.w,p.h,t)}
+  let pintado=!fest;
   for(const p of ord){
-    const im=fotos[p.k],{w,h}=p,b=calmo?0:Math.sin(p.x/190-t/870+p.y/260)*R*.1+Math.sin(t/620+p.f)*R*.04;
+    if(!pintado&&p.y>fest.y){pintarFesteiro(t);pintado=true}
+    const im=fotos[p.k],{w,h}=p,b=calmo?0:Math.sin(p.x/190-t/870+p.y/260)*R*.1+Math.sin(t/620+p.f)*R*.04-pulinho(p);
     const ag=p.y+h*.39;
     cx.save();cx.beginPath();cx.rect(p.x-w*2,p.y-h*2,w*4,ag-p.y+h*2);cx.ellipse(p.x,ag,w*.53,h*.1,0,0,7);cx.clip();
     if(!abobado(p)){cx.translate(p.x,p.y+b);cx.rotate((calmo?0:Math.sin(t/800+p.f)*.055)+Math.max(-.13,Math.min(.13,p.vx*.02)));cx.scale(p.e,1);cx.drawImage(im,-w/2,-h/2,w,h)}
     else{const hh=h*.82,ww=hh*pezinho.naturalWidth/pezinho.naturalHeight,al=Math.min(1,Math.hypot(p.vx,p.vy)/4+(p===pego?.6:0));p.ag=(p.ag||0)+(al-(p.ag||0))*(al>(p.ag||0)?.2:.03);
-      cx.translate(p.x,ag+b);cx.rotate(calmo?0:Math.sin(t/1600)*.03+Math.sin(t/95)*.13*p.ag);
+      cx.translate(p.x,ag+b);cx.rotate(calmo?0:Math.sin(t/1600+p.f)*.03+Math.sin(t/95+p.f)*.13*p.ag);
       cx.drawImage(pezinho,-ww/2,-hh*.84,ww,hh)}
     cx.restore();
     pintarLinhaDagua(p,w,h,t);
   }
+  if(!pintado)pintarFesteiro(t);
+  pintarPapel();
 }
+/* --- comemoração dos 100: o pato festeiro pula da água, solta papel e a turma pula junto --- */
+const imFest=new Image();imFest.src='img/festeiro.webp';
+let fest=null,papel=[],farra=0; // farra = quadros de festa que faltam
+function comemora(){fest={x:0,y:0,h:0,z:0,vz:0,giro:0,s:0,n:0};medir();farra=calmo?0:600;if(!calmo)chuva(150)}
+function medirFesteiro(){if(achados.length<TOTAL)fest=null;if(!fest)return;const cel=W<700;
+  fest.h=cel?Math.min(W*.42,H*.24):Math.min(H*.46,W*.3);fest.x=cel?W*.5:W*.6;fest.y=cel?H*.86:H*.72; // y = linha d'água
+  const l=fest.h*.4;pedras.push({x1:fest.x-l,x2:fest.x+l,y1:fest.y-fest.h*.55,y2:fest.y+fest.h*.06})}
+function chuva(n){const c=['#fff','#FFD21F','#FF7A1A','#0B3A78'];
+  for(let i=0;i<n&&papel.length<320;i++)papel.push({x:Math.random()*W,y:-20-Math.random()*H*.9,vx:(Math.random()-.5)*1.2,vy:1.6+Math.random()*2,a:Math.random()*6,va:(Math.random()-.5)*.2,w:6+Math.random()*8,c:c[i%4]})}
+function estouro(){const c=['#fff','#FFD21F','#FF7A1A','#0B3A78'];
+  for(let i=0;i<46&&papel.length<320;i++){const g=-Math.PI/2+(Math.random()-.5)*1.9,f=6+Math.random()*9;papel.push({x:fest.x,y:fest.y-fest.h*.6,vx:Math.cos(g)*f,vy:Math.sin(g)*f,a:Math.random()*6,va:(Math.random()-.5)*.3,w:6+Math.random()*8,c:c[i%4]})}}
+function pula(f){if(fest.z<=0&&!fest.vz){fest.vz=f;onda(fest.x,fest.y,.9)}}
+function moverFesteiro(){
+  if(!fest)return;if(farra>0)farra--;fest.s+=(1-fest.s)*.06;if(calmo)return;
+  fest.n++;if(fest.z<=0&&!fest.vz&&fest.n%(farra?34:260)===0)pula(fest.h*(farra?.034:.026));
+  if(fest.vz||fest.z>0){fest.z+=fest.vz;fest.vz-=fest.h*.0022;
+    if(fest.z<=0){fest.z=0;fest.vz=0;onda(fest.x,fest.y,1.3);patos.forEach(p=>empurra(p,fest.x,fest.y,fest.h,1.6))}}
+  if(farra&&farra%130===0)estouro();
+}
+const pulinho=p=>farra&&!calmo?Math.abs(Math.sin(farra/13+p.f))*R*.5*Math.min(1,farra/90):0;
+function pintarFesteiro(t){
+  if(!imFest.naturalWidth)return;const h=fest.h*(.2+.8*fest.s),w=h*imFest.naturalWidth/imFest.naturalHeight,x=fest.x,y=fest.y,k=1-Math.min(.5,fest.z/fest.h);
+  cx.globalAlpha=.24;cx.fillStyle='#07427F';cx.beginPath();cx.ellipse(x,y+h*.02,w*.46*k,h*.075*k,0,0,7);cx.fill();cx.globalAlpha=1;
+  cx.save();cx.beginPath();cx.rect(x-w*2,y-h*4,w*4,h*4);cx.ellipse(x,y,w*.44,h*.06,0,0,7);cx.clip();
+  cx.translate(x,y+h*.14-fest.z);cx.rotate(calmo?0:Math.sin(t/(farra?170:700))*(farra?.1:.035));
+  const e=Math.max(-.07,Math.min(.07,fest.vz/h*2));cx.scale(1-e,1+e);cx.drawImage(imFest,-w/2,-h,w,h);cx.restore();
+  if(fest.z<h*.1){const m=Math.max(2.4,h*.014);arco(x,y,w*.46,h*.065,.2,2.9,m,'rgba(246,251,255,.5)');arco(x,y+h*.02,w*.56,h*.095,1.5,2.9,m*.8,'rgba(246,251,255,.5)');arco(x,y+h*.02,w*.57,h*.1,.2,1,m*.7,'rgba(246,251,255,.5)')}
+}
+function pintarPapel(){
+  papel=papel.filter(p=>p.y<H+20);
+  for(const p of papel){p.vx*=.985;p.vy=Math.min(3.4,p.vy+.16);p.x+=p.vx+Math.sin(p.a*.7)*.7;p.y+=p.vy;p.a+=p.va;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.scale(1,Math.cos(p.a*1.7));cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.w*.3,p.w,p.w*.6);cx.restore()}
+}
+const noFesteiro=(x,y)=>fest&&Math.abs(x-fest.x)<fest.h*.42&&y<fest.y&&y>fest.y-fest.h*.9;
 // Pegar e puxar: clique (ou dedo) em cima do patinho e arraste. Clique rápido abre a foto.
 let ini=null,pego=null;
 const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
@@ -262,6 +306,7 @@ cv.onpointermove=e=>{const[x,y]=pos(e);
 const larga=()=>{if(pego){onda(pego.x,pego.y+R*.8,.7);pego=null}ini=null;cv.style.cursor='default'};
 cv.onpointercancel=cv.onlostpointercapture=()=>{if(ini)larga()};
 cv.onpointerup=e=>{if(!ini)return;const[x,y]=pos(e),mexeu=ini[2],p=pego;larga();if(mexeu>9||tv)return;
+  if(!p&&noFesteiro(x,y)){quack();if(!calmo){farra=Math.max(farra,240);pula(fest.h*.04);estouro();chuva(40)}return} // tocou no festeiro: festa de novo
   if(p){quack();abrir(p.a)}else patos.forEach(q=>empurra(q,x,y,R*4,2.6))};
 new ResizeObserver(medir).observe(cv);if(document.fonts)document.fonts.ready.then(medir);medir();requestAnimationFrame(quadro);
 
