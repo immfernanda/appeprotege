@@ -44,6 +44,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:0}
 .dica{border-left:5px solid #fff;padding:6px 0 6px 14px;margin-top:10px;font-size:18px}
 .pergunta{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:900;font-size:24px;line-height:1.1;margin:0 0 10px}
 .regras li{margin:6px 0 0 18px}
+.intro{border-bottom:2px solid #fff;padding-bottom:18px}
 footer{margin-top:44px;opacity:.9}
 footer img{width:150px}
 .org table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
@@ -64,6 +65,14 @@ footer img{width:150px}
 
   <!-- 1. achar o nome -->
   <section id="tNome" hidden>
+    <div class="intro" id="intro">
+      <h2 style="margin-top:22px">Bora participar do amigo da onça?</h2>
+      <ul class="regras">
+        <li>Presente zoado <span data-c="valor"></span>.</li>
+        <li>Sorteio <span id="quandoIntro"></span>, troca <span data-c="troca"></span>.</li>
+        <li>Não vai na festa? Participa igual: entrega o presente para a Fernanda, a Brenda ou o Wagner que a gente leva pra você.</li>
+      </ul>
+    </div>
     <h2>Quem é você?</h2>
     <p id="txNome">Digita seu nome e toca nele na lista.</p>
     <label for="busca" style="position:absolute;left:-9999px">Seu nome</label>
@@ -74,9 +83,6 @@ footer img{width:150px}
   <!-- 2a. antes do sorteio: topa? -->
   <section id="tEntrar" hidden>
     <p class="quem" id="quemEntrar"></p>
-    <h2>Bora participar do amigo da onça?</h2>
-    <p>Você entra no sorteio e dá o presente mais zoado que achar, <span data-c="valor"></span>. Troca <span data-c="troca"></span>.</p>
-    <p>Não vai na festa? Participa igual: entrega o presente para a Fernanda, a Brenda ou o Wagner que a gente leva pra você.</p>
     <label for="dica">Responde pra ajudar quem te tirar</label>
     <p class="pergunta" id="pergunta"></p>
     <textarea id="dica" maxlength="140" placeholder="Sua resposta"></textarea>
@@ -218,7 +224,8 @@ function pintaEstado(e) {
   const n = E.participantes;
   $('contador').textContent = n + (n === 1 ? ' onça' : ' onças');
   $('fraseFase').textContent = E.fase === 'sorteado' ? 'Sorteio feito' : 'Sorteio ' + new Date(E.prazo).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
-  $('quandoSorteio').textContent = dataBR(E.prazo);
+  $('quandoSorteio').textContent = dataBR(E.prazo); $('quandoIntro').textContent = dataBR(E.prazo);
+  $('intro').hidden = E.fase === 'sorteado';
   $('txNome').textContent = E.fase === 'sorteado' ? 'Digita seu nome e toca nele: quem você tirou aparece na hora.' : 'Digita seu nome e toca nele na lista.';
 }
 
@@ -255,7 +262,7 @@ const erro = (id, e) => { $(id).textContent = MSG[e] || e; $(id).hidden = false;
 async function trava(bt, fn) { bt.disabled = true; try { await fn(); } finally { bt.disabled = false; } }
 
 // ---------- perguntas aleatórias (pode repetir entre pessoas) ----------
-const PERGUNTAS = ['Qual cor você mais odeia?', 'Se você fosse um animal, qual seria?', 'Qual comida você não come nem pagando?', 'Qual música você tem vergonha de gostar?', 'Ganhou na loteria: qual a primeira besteira que você compra?', 'Qual o seu medo mais bobo?', 'Que personagem de novela você seria?', 'Qual cheiro você não suporta?', 'Que superpoder inútil você queria ter?', 'Se sua vida fosse um filme, qual seria o título?', 'O que você come de madrugada?', 'Café, chá ou nenhum dos dois?', 'Qual objeto você vive perdendo?', 'Qual a pior moda que você já usou?', 'Se você fosse um emoji, qual seria?', 'Qual barulho mais te irrita?', 'Time do frio ou do calor?', 'Qual seria seu domingo perfeito?', 'Qual mania estranha você tem?', 'Qual o sabor de pizza mais errado que existe?', 'Com qual famoso você jantaria?', 'Qual hobby você começou e largou?', 'Qual seu doce preferido?', 'Gato, cachorro ou planta?', 'Se você fosse um móvel, qual seria?', 'Qual seu bordão?', 'O que você faria se fosse invisível por um dia?', 'Qual série você já viu mais de uma vez?'];
+const PERGUNTAS = ['Se você fosse um tempero, qual seria?', 'Qual objeto da sua casa claramente te odeia?', 'Que nome você daria para um pombo?', 'Qual animal você venceria numa briga? (seja honesto)', 'Se você fosse um sabor de miojo, qual seria?', 'Qual teoria da conspiração você meio que acredita?', 'Se você fosse uma fruta, estaria verde, madura ou passada?', 'Qual seria o nome da sua banda de pagode?', 'Qual o seu talento mais inútil?', 'Se pudesse proibir uma palavra no Brasil, qual seria?', 'Qual a sua opinião mais polêmica sobre comida?', 'Que barulho você faria se fosse um eletrodoméstico?', 'Qual seria seu último pedido no iFood antes do fim do mundo?', 'Se sua geladeira falasse, o que ela diria de você?', 'Que música você cantaria no karaokê da firma?', 'Se você fosse um meme, qual seria?', 'Que nome teria uma cor que só você enxerga?', 'Qual seria o sabor do sorvete com o seu nome?', 'Que coisa estranha você colecionaria?', 'Se você fosse uma planta, quanto tempo sobreviveria com você mesmo?', 'Qual a palavra mais engraçada que você conhece?', 'Qual seria a música da sua entrada num ringue?', 'Se você tivesse um rabo, o que faria com ele?', 'Um ET te abduz: o que ele acha no seu bolso?', 'Qual seria seu nome artístico?', 'Que lei absurda você criaria se mandasse no país por um dia?', 'Qual o pior presente que você já ganhou?', 'Que personagem de desenho você é numa segunda de manhã?', 'Se você fosse um aviso de WhatsApp, qual seria?', 'Qual comida você comeria no café, almoço e janta por um ano?', 'Se seu cachorro (ou gato) pudesse te dedurar, o que contaria?', 'Qual móvel do escritório mais combina com você?', 'Qual seria o título da sua autobiografia?', 'Que cheiro te teletransporta pra infância?', 'Se você fosse um golpe de WhatsApp, qual seria?', 'Que dancinha você faz quando ninguém está olhando?', 'Qual superpoder você teria, mas só funcionando às terças?', 'Se você fosse uma promoção de supermercado, qual seria?', 'O que você faria com um pato de estimação?', 'Que apelido você ganhou na família e finge que não gosta?'];
 function novaPergunta() { const atual = $('pergunta').textContent; let p; do p = PERGUNTAS[Math.floor(Math.random() * PERGUNTAS.length)]; while (p === atual); $('pergunta').textContent = p; }
 $('trocaPergunta').onclick = () => { novaPergunta(); $('dica').focus(); };
 
