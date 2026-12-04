@@ -152,7 +152,7 @@ function mostrarDesfaz(){clearInterval(relogio);certeza=false;
     $('apaga').textContent=certeza?'Toque de novo para excluir':'Excluir a foto do nº '+m.n+' · '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
   tic();relogio=setInterval(tic,1000)}
 $('apaga').onclick=async()=>{const m=meu();if(!m||ocupado)return;
-  if(!certeza){certeza=true;$('apaga').classList.add('certeza');setTimeout(()=>{certeza=false;$('apaga').classList.remove('certeza')},4000);return}
+  if(!certeza){certeza=true;$('apaga').classList.add('certeza');$('apaga').textContent='Toque de novo para excluir';setTimeout(()=>{certeza=false;$('apaga').classList.remove('certeza')},4000);return}
   ocupado=true;$('apaga').disabled=true;$('apaga').textContent='Excluindo...';
   try{const d={acao:'apagar',id:m.id,token:m.token,chave},r=API?await(await fetch(API,{method:'POST',body:JSON.stringify(d)})).json():await demo.apagar(d);
     if(r.estado){ocupado=false;aplicar(r.estado)}

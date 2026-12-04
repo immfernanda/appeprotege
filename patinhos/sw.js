@@ -1,4 +1,4 @@
-const C='patinhos-15',A=['./','index.html','app.js','agua.js','img/agua.webp','img/espuma.webp','img/logo-horizontal.svg','img/pato1.webp','img/pato2.webp','img/pato3.webp','img/pato4.webp','img/mergulho.webp','img/festeiro.webp','som/quack.mp3','fontes/BowlbyOne.woff2','fontes/Onest.woff2'];
+const C='patinhos-16',A=['./','index.html','app.js','agua.js','img/agua.webp','img/espuma.webp','img/logo-horizontal.svg','img/pato1.webp','img/pato2.webp','img/pato3.webp','img/pato4.webp','img/mergulho.webp','img/festeiro.webp','som/quack.mp3','fontes/BowlbyOne.woff2','fontes/Onest.woff2'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(A)))});
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
