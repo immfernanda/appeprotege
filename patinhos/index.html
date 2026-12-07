@@ -16,7 +16,7 @@ button,.go{cursor:pointer;user-select:none;-webkit-user-select:none}
 header{position:relative;z-index:5;background:#fff;padding:calc(12px + env(safe-area-inset-top)) 20px 8px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 header img{height:38px;display:block}
 header button{border:0;background:var(--azul);color:#fff;padding:12px 18px;border-radius:14px;font:17px/1 Bowlby}
-#lagoa{position:relative;border-top:3px solid #fff;background:var(--agua);height:calc(100svh - 58px - 96px);min-height:440px;overflow:hidden}
+#lagoa{position:relative;border-top:3px solid #fff;background:var(--agua) url(img/agua-reserva.webp) -330px -38px/1730px 1200px;animation:mare 64s linear infinite;height:calc(100svh - 58px - 96px);min-height:440px;overflow:hidden}
 .onda{overflow:visible;position:absolute;left:0;top:-4px;width:100%;height:24px;display:block;z-index:3;pointer-events:none}
 #placar{position:absolute;inset:0;padding:30px 20px 14px;pointer-events:none;z-index:1}
 #num{width:max-content;font:clamp(140px,46vw,250px)/.95 Bowlby;color:#fff;letter-spacing:-.03em;margin-left:-.03em;transform-origin:left center}
@@ -26,6 +26,7 @@ header button{border:0;background:var(--azul);color:#fff;padding:12px 18px;borde
 #txt{width:max-content;max-width:100%}
 #frase{font:clamp(22px,6.4vw,32px)/1.08 Bowlby;color:#fff;max-width:11em}
 #premio{font-weight:700;color:#fff;margin-top:8px;max-width:17em}
+@keyframes mare{to{background-position:-2060px -38px}}@media(prefers-reduced-motion:reduce){#lagoa{animation:none}}
 canvas{position:absolute;inset:0;width:100%;height:100%}#agua{z-index:0;opacity:0}#patos{z-index:2;touch-action:pan-y}
 header button{white-space:nowrap}
 #teste{font-size:12px;white-space:nowrap;margin-left:auto;line-height:1.2;text-align:right;opacity:.7}
@@ -103,4 +104,4 @@ ol b{display:block;font:20px/1.2 Bowlby}
 <p class="pr">Tem brinde para a equipe inteira, mas só se a gente achar os 100.</p><p class="mi">A foto aparece para a equipe. Se tiver mais alguém nela, pergunte antes se pode.</p><button class="go" data-x>Bora caçar</button></div></dialog>
 <dialog id="porta"><form class="d" id="pf"><h2>Qual é a palavra da brincadeira?</h2><label for="pc">Ela veio junto com o convite</label><input id="pc" autocapitalize="none" autocomplete="off"><p id="pe" role="alert" hidden><b>Não é essa. Tente de novo.</b><br><br></p><button class="go">Entrar</button></form></dialog>
 <button id="festa" hidden><img src="img/pato2.webp" alt=""><b></b><span>Toque para ver na lagoa</span></button>
-<script src="qrcode.js"></script><script src="agua.js"></script><script src="app.js?v=17"></script></body></html>
+<script src="qrcode.js"></script><script src="agua.js"></script><script src="app.js?v=18"></script></body></html>
