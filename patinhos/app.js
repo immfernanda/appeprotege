@@ -1,5 +1,5 @@
 // Endereço do App da Web (Apps Script). Vazio = modo de teste neste aparelho.
-const API='https://script.google.com/macros/s/AKfycbyPhb4B-9DKAuAdiET2tPygirlW3O6PWXdwmcJL3ACcRqaec2q28Qakg4AFLIiP8JIB/exec';
+const API=location.hostname==='localhost'&&new URLSearchParams(location.search).has('patos')?'':'https://script.google.com/macros/s/AKfycbyPhb4B-9DKAuAdiET2tPygirlW3O6PWXdwmcJL3ACcRqaec2q28Qakg4AFLIiP8JIB/exec';
 const INICIO=new Date('2026-12-07T00:00:00-03:00'),FIM=new Date('2026-12-11T06:00:00-03:00'),TOTAL=100;
 const $=i=>document.getElementById(i),tv=new URLSearchParams(location.search).has('tv'),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ler=k=>{try{return localStorage.getItem(k)}catch{return null}},gravar=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
@@ -28,6 +28,7 @@ function pedirPalavra(){if(!$('porta').open)$('porta').showModal()}
 const memo={};
 function foto(a,tipo){
   if(a.local)return Promise.resolve(a.local);
+  if(a.f===false)return Promise.resolve(null); // patinho lançado à mão, sem foto
   if(!API)return Promise.resolve(null);
   const k=a.n+'-'+a.t+'-'+tipo;
   return memo[k]||=(async()=>{const c='caches'in window?await caches.open('patinhos-fotos').catch(()=>null):null,u='foto/'+k;
@@ -41,15 +42,15 @@ function foto(a,tipo){
 function frase(n){
   const ag=new Date();
   if(n>=TOTAL)return'Achamos todos os 100 patinhos!';
-  if(n===0)return'de 100 patinhos. Quem acha o primeiro?';
-  return n===1?'de 100 patinhos já apareceu':'de 100 patinhos já foram achados';
+  if(n===0)return'de 100 patinhos encontrados. Quem acha o primeiro?';
+  return'de 100 patinhos encontrados';
 }
 let assinatura='',giro=0;
 // "Quem já achou": 10 fotos por vez, troca a cada 10 minutos e depois volta para as primeiras
 const POR_VEZ=10,vez=()=>Math.floor(Date.now()/6e5);
 let ultimaVez=vez();
 function mural(){
-  const l=achados.slice().reverse(),n=l.length,p=n>POR_VEZ?((vez()-giro)%Math.ceil(n/POR_VEZ)+Math.ceil(n/POR_VEZ))%Math.ceil(n/POR_VEZ):0,k=n>POR_VEZ?Math.min(p*POR_VEZ,n-POR_VEZ):0;
+  const l=achados.filter(a=>a.f!==false).reverse(),n=l.length,p=n>POR_VEZ?((vez()-giro)%Math.ceil(n/POR_VEZ)+Math.ceil(n/POR_VEZ))%Math.ceil(n/POR_VEZ):0,k=n>POR_VEZ?Math.min(p*POR_VEZ,n-POR_VEZ):0;
   $('mural').replaceChildren(...l.slice(k,k+POR_VEZ).map(a=>{
     const b=document.createElement('button'),i=new Image(),l=document.createElement('span'),nm=document.createElement('span'),nu=document.createElement('b');
     i.className='f sem';i.src='img/pato'+(a.n%4+1)+'.webp';i.alt='Foto de '+a.nome;l.className='l';nm.textContent=a.nome;nu.textContent='nº '+a.n;l.append(nm,nu);b.append(i,l);
