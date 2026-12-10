@@ -242,12 +242,26 @@ window.EDICAO = (function () {
       cfg = c;
       cfg.itens.forEach((it, i) => { if (!it._id) it._id = cfg.idDe(it, i); });
       const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
-      try { log = await ler(); log.forEach(aplicar); } catch (e) { console.warn("Edições: não foi possível ler a planilha", e); }
+      // 1) liga na hora com o que ficou guardado neste navegador
+      const cacheLog = "edicao_cache_" + cfg.cal, cacheQuem = "edicao_quem_" + chave;
+      try { log = JSON.parse(localStorage.getItem(cacheLog)) || []; log.forEach(aplicar); } catch (e) { log = []; }
       if (chave) {
-        try { quem = await quemSou(); } catch (e) { quem = null; }
+        try { quem = localStorage.getItem(cacheQuem); } catch (e) {}
+        if (!quem && cfg.script) quem = "…";
         if (quem) barra();
-        else if (cfg.script) toast("Link de edição inválido");
       }
+      cfg.aoMudar();
+      // 2) confere com a planilha ao mesmo tempo, sem travar a tela
+      const [rLog, rQuem] = await Promise.allSettled([ler(), chave ? quemSou() : Promise.resolve(null)]);
+      if (rLog.status === "fulfilled") {
+        log = rLog.value; log.forEach(aplicar);
+        try { localStorage.setItem(cacheLog, JSON.stringify(log)); } catch (e) {}
+      } else console.warn("Edições: não foi possível ler a planilha", rLog.reason);
+      if (chave && rQuem.status === "fulfilled") {
+        quem = rQuem.value;
+        if (quem) { try { localStorage.setItem(cacheQuem, quem); } catch (e) {} barra(); }
+        else { const b = document.getElementById("edBar"); if (b) b.remove(); toast("Link de edição inválido"); }
+      } else if (quem) barra();
       cfg.aoMudar();
     },
   };
