@@ -182,6 +182,24 @@ window.EDICAO = (function () {
     if (c && c.opcoes) { const o = c.opcoes.find(o => String(o[0]) === String(v)); if (o) return o[1]; }
     return fmtData(v);
   }
+  // salvar sem abrir janela (edição direto na caixinha)
+  async function salvarDireto(item, valores) {
+    const mudancas = [];
+    Object.keys(valores).forEach(k => {
+      const antes = item._naoSalvo ? "" : texto(k, item[k]);
+      const depois = String(valores[k] == null ? "" : valores[k]).trim();
+      if (depois !== antes) mudancas.push({ campo: k, rotulo: rotulo(k), antes, depois });
+    });
+    if (!mudancas.length) return false;
+    const previa = Object.assign({}, item, valores);
+    try {
+      const novas = await salvar(item, mudancas, cfg.tituloDe(previa));
+      if (item._naoSalvo) { delete item._naoSalvo; if (!cfg.itens.includes(item)) cfg.itens.push(item); }
+      novas.forEach(e => { log.push(e); aplicar(e); });
+      toast("Salvo"); barra(); cfg.aoMudar();
+      return true;
+    } catch (err) { toast("Não salvou. Tente de novo."); throw err; }
+  }
   function rotulo(k) { if (k === "obs") return "Observação"; const c = campo(k); return c ? c.label : k; }
   function painel() {
     const ultimo = visto();
@@ -211,6 +229,8 @@ window.EDICAO = (function () {
   return {
     get ativo() { return !!quem; },
     editar(item) { if (quem) form(item); },
+    salvarDireto(item, valores) { return salvarDireto(item, valores); },
+    criar(dados) { const it = Object.assign({ _id: "novo-" + Date.now(), _novo: true, _naoSalvo: true }, cfg.novo, dados); return salvarDireto(it, Object.assign({}, cfg.novo, dados)); },
     sugerir(dados) { if (quem && cfg.novo) form(Object.assign({ _id: "novo-" + Date.now(), _novo: true, _naoSalvo: true }, cfg.novo, dados)); },
     botao(item, texto) { return quem ? `<button class="ed-btn" data-ed-id="${esc(item._id)}">${esc(texto || "Editar")}</button>` : ""; },
     selo(item) {

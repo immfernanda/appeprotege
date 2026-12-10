@@ -124,6 +124,11 @@
   .editando .cell:not(.empty) { cursor: pointer; }
   .editando .cell:not(.empty):hover { border-color: var(--navy); box-shadow: 0 0 0 1px var(--navy) inset; }
   .editando .cell .sugerir { display: none; margin-top: auto; font-size: 12px; font-weight: 700; color: var(--navy); }
+  .ed-inline { width: 100%; font: inherit; font-size: 13px; font-weight: 700; line-height: 1.3; padding: 7px 9px;
+    border: 2px solid var(--navy); border-radius: 8px; resize: none; min-height: 58px; overflow: hidden; background: #fff; color: var(--navy); }
+  .ed-inline:focus { outline: none; }
+  .ed-inline:disabled { opacity: .6; }
+  .editando .cell:has(.ed-inline) .sugerir { display: none; }
   .editando .cell:not(.empty):hover .sugerir { display: block; }
   .cell.holiday .num { color: var(--navy); }
   .cell.today .num { color: var(--turquesa); }
@@ -533,8 +538,11 @@
       if (key === TODAY) cell.classList.add("today");
       cell.innerHTML = `<div class="num">${d}</div>`;
       if (EDICAO.ativo) {
-        cell.insertAdjacentHTML("beforeend", `<span class="sugerir">+ Sugerir tema</span>`);
-        cell.addEventListener("click", e => { if (!e.target.closest(".event")) EDICAO.sugerir({ date: key }); });
+        cell.insertAdjacentHTML("beforeend", `<span class="sugerir">+ Escrever tema</span>`);
+        cell.addEventListener("click", e => {
+          if (e.target.closest(".event, .ed-inline")) return;
+          caixa(cell, "", "Escreva o tema e aperte Enter", null, txt => EDICAO.criar({ date: key, cat: "data", title: txt, idea: "" }));
+        });
       }
       dayPosts.filter(visible).forEach(p => {
         const c = CATS[p.cat];
@@ -547,7 +555,11 @@
           `<span class="ev-title">${esc(p.title)}</span>`;
         b.addEventListener("click", (e) => {
           if (e.target.closest(".ev-check")) { e.stopPropagation(); toggleDone(p); return; }
-          if (EDICAO.ativo) { e.stopPropagation(); EDICAO.editar(p); return; }
+          if (EDICAO.ativo) {
+            e.stopPropagation();
+            caixa(cell, p.title, "Tema", b, txt => EDICAO.salvarDireto(p, { title: txt }), { background: c.color, color: c.text, borderColor: c.color });
+            return;
+          }
           const card = document.getElementById("card-" + p.date + "-" + slug(p.title));
           if (card) {
             card.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -561,6 +573,32 @@
     const monthPosts = posts.filter(p => dateOf(p.date).getMonth() === viewMonth && isPostable(p));
     document.getElementById("doneCounter").textContent =
       `${monthPosts.filter(isDone).length} de ${monthPosts.length} pautas publicadas`;
+  }
+
+  // Edição direto na caixinha do dia: Enter salva, Esc cancela, clicar fora salva
+  function caixa(cell, valor, dica, trocar, salvar, cor) {
+    if (cell.querySelector(".ed-inline")) return;
+    const t = document.createElement("textarea");
+    t.className = "ed-inline"; t.value = valor; t.placeholder = dica;
+    if (cor) Object.assign(t.style, cor);
+    if (trocar) trocar.replaceWith(t); else cell.appendChild(t);
+    const crescer = () => { t.style.height = "auto"; t.style.height = (t.scrollHeight + 4) + "px"; };
+    crescer(); t.addEventListener("input", crescer);
+    t.focus(); t.select();
+    let feito = false;
+    const fim = async ok => {
+      if (feito) return; feito = true;
+      const txt = t.value.trim();
+      if (!ok || !txt || txt === valor) { if (trocar) t.replaceWith(trocar); else t.remove(); return; }
+      t.disabled = true; t.value = "Salvando…";
+      try { await salvar(txt); } catch (e) { if (trocar) t.replaceWith(trocar); else t.remove(); }
+    };
+    t.addEventListener("keydown", e => {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); fim(true); }
+      if (e.key === "Escape") { e.preventDefault(); fim(false); }
+    });
+    t.addEventListener("blur", () => fim(true));
+    t.addEventListener("click", e => e.stopPropagation());
   }
 
   const slug = s => s.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "");
