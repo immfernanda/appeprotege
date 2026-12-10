@@ -156,14 +156,16 @@ function proxima() {
 }
 let rodando = false, fundoAtual = 1, timer, cenaNova = false;
 const chegadas = new Set(); // fotos que chegaram com a TV ligada ("acabou de chegar")
+const SOZINHA = [/^fernanda-40-/]; // fotos que passam só sozinhas (nunca no trio nem na cena da equipe)
+const junta = f => !SOZINHA.some(r => r.test(f.id));
 async function rodar() {
   if (!fotos.length) { rodando = false; vazio(); return; }
   rodando = true; clearTimeout(timer);
   let cena;
   try {
     passo++;
-    if (passo % 5 === 0 && fotos.length >= 2) {
-      const l = (await Promise.all(fotos.slice().sort(() => Math.random() - .5).slice(0, 2).map(preparar))).filter(Boolean);
+    if (passo % 5 === 0 && fotos.filter(junta).length >= 2) {
+      const l = (await Promise.all(fotos.filter(junta).sort(() => Math.random() - .5).slice(0, 2).map(preparar))).filter(Boolean);
       cena = cenaEquipe(l);
     } else {
       const f = proxima(), nova = !!f && chegadas.delete(f.id);
@@ -171,8 +173,8 @@ async function rodar() {
       if (!p) { timer = setTimeout(rodar, 1500); return; }
       const tipo = passo % 5;
       if (nova) cena = cenaDestaque(p, true);
-      else if (tipo === 2 && fotos.length >= 3) {
-        const outros = (await Promise.all(fotos.filter(x => x.id !== p.id).sort(() => Math.random() - .5).slice(0, 2).map(preparar))).filter(Boolean);
+      else if (tipo === 2 && junta(p) && fotos.filter(junta).length >= 3) {
+        const outros = (await Promise.all(fotos.filter(x => x.id !== p.id && junta(x)).sort(() => Math.random() - .5).slice(0, 2).map(preparar))).filter(Boolean);
         cena = outros.length === 2 ? cenaTrio([outros[0], p, outros[1]]) : cenaDestaque(p, false);
       } else if (tipo === 4 && p.quando !== 'ano') cena = cenaCalendario(p);
       else cena = cenaDestaque(p, false);
