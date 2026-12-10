@@ -319,6 +319,7 @@
   </footer>
 </div>
 
+<script src="edicao.js"></script>
 <script>
   const YEAR = 2027;
 
@@ -568,6 +569,7 @@
         actions += `<button class="btn btn-done${done ? " is-done" : ""}" data-done="${i}">${done ? "✓ Publicado" : "Marcar como publicado"}</button>`;
         actions += `<button class="btn btn-copy" data-copy="${i}">📋 Copiar ideia</button>`;
       }
+      actions += EDICAO.botao(p, "Editar");
       if (p.drive) actions += `<a class="btn btn-drive" href="${esc(p.drive)}" target="_blank" rel="noopener">📁 Abrir criativo no Drive</a>`;
       const status = isPostable(p) ? `<span class="pill ${done ? "ok" : "todo"}">${done ? "Publicado ✓" : "A publicar"}</span>` : "";
       return `
@@ -582,6 +584,7 @@
             </div>
           </div>
           ${p.idea ? `<div class="idea"><b>Ideia de pauta</b><p id="idea-${i}">${esc(p.idea)}</p></div>` : ""}
+          ${EDICAO.selo(p)}
           ${actions ? `<div class="post-actions">${actions}</div>` : ""}
         </div>`;
     }).join("");
@@ -688,6 +691,27 @@
   function renderAll() { renderStats(); renderLegend(); renderMonth(); renderYear(); }
 
   renderAll();
+
+  // ---- Edição compartilhada (Brenda e Fernanda) ----
+  // URL /exec do Apps Script da planilha "Edições dos calendários 2027"; "local" = teste só neste navegador
+  const SCRIPT_EDICAO = "https://script.google.com/macros/s/AKfycbxrd2YiS-LSCQcEnbyI-sTm5_1Xy_jt9AYrCP7kn2cecQLkqN4hN_2TveqekF0_uegw/exec";
+  const _porData = {};
+  EDICAO.init({
+    cal: "eprotege",
+    script: SCRIPT_EDICAO,
+    itens: posts,
+    idDe: p => { _porData[p.date] = (_porData[p.date] || 0) + 1; return p.date + "#" + _porData[p.date]; },
+    tituloDe: p => `${p.date.split("-").reverse().join("/")} · ${p.title}`,
+    campos: [
+      { k: "date", label: "Data", tipo: "data" },
+      { k: "cat", label: "Categoria", tipo: "opcoes", opcoes: Object.entries(CATS).map(([k, c]) => [k, c.name]) },
+      { k: "title", label: "Título", tipo: "texto" },
+      { k: "idea", label: "Ideia de pauta", tipo: "longo" },
+    ],
+    get novo() { return { date: keyOf(YEAR, viewMonth, 1), cat: "data", title: "", idea: "" }; },
+    obrigatorios: ["date", "title"],
+    aoMudar: () => renderAll(),
+  });
 </script>
 </body>
 </html>
