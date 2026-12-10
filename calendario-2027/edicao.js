@@ -101,6 +101,8 @@ window.EDICAO = (function () {
   .ed-selo{display:block;font-size:12.5px;font-weight:600;color:#7a5b00;background:#FFF6CC;padding:6px 10px;margin-top:10px}
   .ed-btn{font:inherit;font-weight:700;font-size:14px;padding:9px 14px;min-height:40px;cursor:pointer;border:1px solid #111;background:#FFD21F;color:#111;border-radius:0}
   .ed-btn:hover{background:#111;color:#FFD21F}
+  .ed-inline{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:13px;font-weight:700;line-height:1.3;padding:7px 9px;border:2px solid #111;border-radius:8px;resize:none;min-height:58px;overflow:hidden;background:#fff;color:#111}
+  .ed-inline:focus{outline:none}
   .ed-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;font-weight:700;z-index:10001}
   @media (max-width:600px){.ed-bar{left:8px;right:8px;bottom:8px;font-size:13px}.ed-bar span,.ed-bar button{padding:10px}}`;
 
@@ -200,6 +202,32 @@ window.EDICAO = (function () {
       return true;
     } catch (err) { toast("Não salvou. Tente de novo."); throw err; }
   }
+  // Edição direto na caixinha do dia: Enter salva, Esc cancela, clicar fora salva
+  function caixa(cell, valor, dica, trocar, salvar, cor) {
+    if (cell.querySelector(".ed-inline")) return;
+    const t = document.createElement("textarea");
+    t.className = "ed-inline"; t.value = valor; t.placeholder = dica;
+    if (cor) Object.assign(t.style, cor);
+    if (trocar) trocar.replaceWith(t); else cell.appendChild(t);
+    const crescer = () => { t.style.height = "auto"; t.style.height = (t.scrollHeight + 4) + "px"; };
+    crescer(); t.addEventListener("input", crescer);
+    t.focus(); t.select();
+    let feito = false;
+    const fim = async ok => {
+      if (feito) return; feito = true;
+      const txt = t.value.trim();
+      if (!ok || !txt || txt === valor) { if (trocar) t.replaceWith(trocar); else t.remove(); return; }
+      t.disabled = true; t.value = "Salvando…";
+      try { await salvar(txt); } catch (e) { if (trocar) t.replaceWith(trocar); else t.remove(); }
+    };
+    t.addEventListener("keydown", e => {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); fim(true); }
+      if (e.key === "Escape") { e.preventDefault(); fim(false); }
+    });
+    t.addEventListener("blur", () => fim(true));
+    t.addEventListener("click", e => e.stopPropagation());
+  }
+
   function rotulo(k) { if (k === "obs") return "Observação"; const c = campo(k); return c ? c.label : k; }
   function painel() {
     const ultimo = visto();
@@ -229,6 +257,7 @@ window.EDICAO = (function () {
   return {
     get ativo() { return !!quem; },
     editar(item) { if (quem) form(item); },
+    caixa,
     salvarDireto(item, valores) { return salvarDireto(item, valores); },
     criar(dados) { const it = Object.assign({ _id: "novo-" + Date.now(), _novo: true, _naoSalvo: true }, cfg.novo, dados); return salvarDireto(it, Object.assign({}, cfg.novo, dados)); },
     sugerir(dados) { if (quem && cfg.novo) form(Object.assign({ _id: "novo-" + Date.now(), _novo: true, _naoSalvo: true }, cfg.novo, dados)); },
