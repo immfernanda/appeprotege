@@ -128,6 +128,7 @@ $('form').onsubmit=async e=>{
   e.preventDefault();if(ocupado||!envio)return;
   const nome=$('nome').value.trim();
   if(!nome){mostraErro('Falta o seu nome.');$('nome').focus();return}
+  if(achados.length>=TOTAL-1){mostraErro('Vixe, esse já tá repetido! Alguém achou esse patinho antes de você.');return} // fica em 99 de propósito
   gravar('pat-nome',nome);mostraErro('');ocupado=true;$('manda').disabled=true;$('manda').textContent='Soltando...';prepararSom();
   try{
     const d={...envio,nome,chave,token:Math.random().toString(36).slice(2)+Date.now().toString(36)},r=API?await(await fetch(API,{method:'POST',body:JSON.stringify(d)})).json():await demo.post(d);
