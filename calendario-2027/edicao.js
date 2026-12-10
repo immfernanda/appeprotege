@@ -141,7 +141,7 @@ window.EDICAO = (function () {
   }
 
   function form(item) {
-    const titulo = item._naoSalvo ? "Nova data" : cfg.tituloDe(item);
+    const titulo = item._naoSalvo ? (item.date ? "Sugerir tema para " + fmtData(item.date) : "Nova data") : cfg.tituloDe(item);
     const f = modal(`
       <h3>${esc(titulo)}</h3>
       <div class="ed-sub">${item._naoSalvo ? "Preencha e salve. A data aparece no calendário para todo mundo." : "O que você mudar aqui aparece no calendário para todo mundo e fica registrado nas edições."}</div>
@@ -210,6 +210,8 @@ window.EDICAO = (function () {
 
   return {
     get ativo() { return !!quem; },
+    editar(item) { if (quem) form(item); },
+    sugerir(dados) { if (quem && cfg.novo) form(Object.assign({ _id: "novo-" + Date.now(), _novo: true, _naoSalvo: true }, cfg.novo, dados)); },
     botao(item, texto) { return quem ? `<button class="ed-btn" data-ed-id="${esc(item._id)}">${esc(texto || "Editar")}</button>` : ""; },
     selo(item) {
       if (!quem || !item._ed) return "";

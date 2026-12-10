@@ -121,6 +121,10 @@
   .cell.holiday { background: #EAF0F8; border-color: #C5D4E8; }
   .cell.today { border-color: var(--turquesa); box-shadow: 0 0 0 1px var(--turquesa) inset; }
   .cell .num { font-size: 15px; font-weight: 800; color: var(--text); }
+  .editando .cell:not(.empty) { cursor: pointer; }
+  .editando .cell:not(.empty):hover { border-color: var(--navy); box-shadow: 0 0 0 1px var(--navy) inset; }
+  .editando .cell .sugerir { display: none; margin-top: auto; font-size: 12px; font-weight: 700; color: var(--navy); }
+  .editando .cell:not(.empty):hover .sugerir { display: block; }
   .cell.holiday .num { color: var(--navy); }
   .cell.today .num { color: var(--turquesa); }
 
@@ -508,6 +512,7 @@
   }
 
   function renderCalendar() {
+    document.getElementById("calGrid").classList.toggle("editando", EDICAO.ativo);
     document.getElementById("calTitle").textContent = `${MESES[viewMonth]} ${YEAR}`;
     document.getElementById("prevBtn").disabled = viewMonth === 0;
     document.getElementById("nextBtn").disabled = viewMonth === 11;
@@ -527,6 +532,10 @@
       if (dayPosts.some(p => p.cat === "feriado")) cell.classList.add("holiday");
       if (key === TODAY) cell.classList.add("today");
       cell.innerHTML = `<div class="num">${d}</div>`;
+      if (EDICAO.ativo) {
+        cell.insertAdjacentHTML("beforeend", `<span class="sugerir">+ Sugerir tema</span>`);
+        cell.addEventListener("click", e => { if (!e.target.closest(".event")) EDICAO.sugerir({ date: key }); });
+      }
       dayPosts.filter(visible).forEach(p => {
         const c = CATS[p.cat];
         const done = isDone(p);
@@ -538,6 +547,7 @@
           `<span class="ev-title">${esc(p.title)}</span>`;
         b.addEventListener("click", (e) => {
           if (e.target.closest(".ev-check")) { e.stopPropagation(); toggleDone(p); return; }
+          if (EDICAO.ativo) { e.stopPropagation(); EDICAO.editar(p); return; }
           const card = document.getElementById("card-" + p.date + "-" + slug(p.title));
           if (card) {
             card.scrollIntoView({ behavior: "smooth", block: "center" });
