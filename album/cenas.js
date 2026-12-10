@@ -12,12 +12,26 @@ const FRASES = {
   festa: ['que noite boa de viver juntos', 'a gente vai lembrar disso', 'olha esse sorriso!', 'time que celebra junto, cresce junto', 'isso aqui é a eProtege', 'guarda esse momento', 'a melhor parte do ano', 'um brinde a quem faz acontecer', 'que bom ter vocês aqui'],
   ano: ['foi assim que 2026 aconteceu', 'cada dia contou', 'um ano feito por vocês', 'olha o quanto a gente cresceu', 'momentos que fizeram o nosso ano', 'isso merecia ficar guardado', 'valeu cada esforço', 'a gente cuida, junto']
 };
-const EQUIPE = ['Nossos 3 pilares têm rosto: o de cada um de vocês.', 'É uma honra ter vocês na nossa equipe.',
+const EQUIPE_BASE = ['Nossos 3 pilares têm rosto: o de cada um de vocês.', 'É uma honra ter vocês na nossa equipe.',
   'Inovação começa em quem tem coragem de mudar o jeito de fazer.', 'Do estande ao Outubro Rosa, vocês estavam lá.',
   'Atendimento humanizado se aprende com gente como vocês.', 'A eProtege não é a mesma sem vocês.',
   'Cada senha chamada na recepção teve alguém cuidando de verdade.', 'Vocês deixaram o nosso ano mais leve.',
   'A gente cresce junto: desenvolvimento de pessoas é com vocês.', 'Mais de 25 anos de história, e 2026 teve a cara de vocês.',
-  'Quem cuida da segurança dos outros também merece ser cuidado.', 'A eProtege valoriza cada um de vocês.'];
+  'Quem cuida da segurança dos outros também merece ser cuidado.', 'A eProtege valoriza cada um de vocês.',
+  'Por trás de cada exame, tem alguém de vocês fazendo dar certo.', 'Do CEASA ao congresso, vocês levaram a eProtege mais longe.',
+  'Cada empresa atendida este ano tem um pouco de cada um aqui.', 'Vocês fizeram dia corrido virar trabalho bem feito.',
+  'Obrigado por cada "deixa comigo" deste ano.', 'A gente fala de segurança. Vocês entregam cuidado.',
+  'Teve correria, teve prazo, teve vocês segurando junto.', 'O cliente lembra do atendimento. E o atendimento são vocês.',
+  'Inovar foi aprender coisa nova toda semana, e vocês toparam.', 'Cada treinamento dado é alguém voltando pra casa bem.',
+  'Mais de 750 clínicas na rede, e o coração está aqui dentro.', 'Outubro Rosa mostrou: aqui, o cuidado começa pela gente.',
+  'Um ano inteiro de "bom dia" na recepção. Obrigado por isso.', 'Ninguém faz um ano desses sozinho. A gente fez junto.',
+  'Vocês são o motivo de o cliente voltar.', 'Cada laudo, cada ligação, cada sorriso contou.',
+  '2026 foi grande porque vocês foram maiores.', 'Hoje é dia de comemorar o que vocês construíram.',
+  'Crescer junto é isso: um ensinando o outro.', 'Recepção cheia é sinal de confiança em vocês.',
+  'Saúde e segurança do trabalho, feitas por gente de verdade.', 'Que 2027 venha com vocês do nosso lado.',
+  'Um brinde a quem resolveu o problema que ninguém viu.', 'Técnicos e acolhedores ao mesmo tempo: esses são vocês.',
+  'O estande ficou bonito, mas o melhor dele foi o time.', 'Obrigado por cuidar das pessoas como se fossem da família.',
+  'Cada foto aqui é um pedaço do nosso ano.', 'A eProtege é feita de gente que se importa.'];
 // fotos de equipe (grupo) para a cena "2026"; as fotos da festa também contam
 const FOTOS_EQUIPE = [/^fernanda-(29|32|33|35|41)-/];
 const deEquipe = f => f.quando !== 'ano' || FOTOS_EQUIPE.some(r => r.test(f.id));
@@ -109,19 +123,20 @@ function cenaCalendario(f) {
   extra(c, f, 2.6);
   return { c, fundo: f.url, dur: 11 };
 }
-let nEquipe = 0;
+let nEquipe = 0, EQUIPE = null;
 function cenaEquipe(l) {
   const c = el('div', 'cena');
   luzes(c);
   adesivo(c, 'ano-2026', 610, 330, 700, -3, .6);
+  if (!EQUIPE) EQUIPE = embaralha(EQUIPE_BASE); // ordem diferente a cada vez que a TV abre, sem repetir até passar todas
   const msg = EQUIPE[nEquipe++ % EQUIPE.length];
   giz(c, msg, 100, 600, 1720, msg.length > 50 ? 66 : msg.length > 42 ? 74 : 86, -2, 1.2, 'sublinha', true);
-  adesivo(c, 'globo-disco', 90, 640, 330, -8, 1.0);
+  adesivo(c, 'globo-disco', 70, 700, 330, -8, 1.0);
   adesivo(c, 'girassois', 1180, 760, 280, 10, 1.4);
   risco(c, 'estrela', 1500, 250, 90, 90, 2.4);
   risco(c, 'estrela', 260, 330, 70, 70, 2.6);
   l.slice(0, 2).forEach((f, i) => foto(c, f, [150, 1480][i], [240, 250][i], 280, 280, [-9, 7][i], .4 + i * .2));
-  return { c, fundo: l[0] ? l[0].url : '', dur: 9 };
+  return { c, fundo: (l[2] || l[0] || {}).url || '', dur: 9 }; // fundo é uma 3ª foto, diferente das duas
 }
 
 /* ---------- dados e roteiro ---------- */
@@ -173,7 +188,7 @@ async function rodar() {
     passo++;
     if (passo % 5 === 0 && fotos.filter(junta).length >= 2) {
       const eq = fotos.filter(f => junta(f) && deEquipe(f)), base = eq.length >= 2 ? eq : fotos.filter(junta);
-      const l = (await Promise.all(embaralha(base).slice(0, 2).map(preparar))).filter(Boolean);
+      const l = (await Promise.all(embaralha(base).slice(0, 3).map(preparar))).filter(Boolean);
       cena = cenaEquipe(l);
     } else {
       const f = proxima(), nova = !!f && chegadas.delete(f.id);

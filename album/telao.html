@@ -30,6 +30,7 @@ html,body{height:100%;overflow:hidden;background:#0b1530;cursor:none}
 .gira{transform:rotate(var(--r,0deg))}
 /* giz */
 .giz{font-family:'Gochi Hand',cursive;color:#fffdf5;filter:url(#giz);line-height:1.1;-webkit-text-stroke:1.5px #fffdf5;paint-order:stroke fill;text-shadow:0 0 18px rgba(5,12,30,.9),0 0 4px rgba(5,12,30,.8)}
+.giz.abs{z-index:4} /* frase sempre na frente dos adesivos */
 .giz.escreve{animation:escreve 1.6s steps(28) both}
 @keyframes escreve{from{clip-path:inset(-20% 100% -20% -5%)}to{clip-path:inset(-20% -5% -20% -5%)}}
 svg.risco{position:absolute;overflow:visible;filter:url(#giz)}
@@ -73,6 +74,6 @@ svg.risco path,svg.sob path{fill:none;stroke:#fffdf5;stroke-width:3.4;stroke-lin
 <div id="tela">Clique para tela cheia</div>
 <script src="qrcode.js?v=7"></script>
 <script src="config.js?v=7"></script>
-<script src="cenas.js?v=11"></script>
+<script src="cenas.js?v=12"></script>
 </body>
 </html>
