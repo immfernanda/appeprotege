@@ -12,8 +12,15 @@ const FRASES = {
   festa: ['que noite boa de viver juntos', 'a gente vai lembrar disso', 'olha esse sorriso!', 'time que celebra junto, cresce junto', 'isso aqui é a eProtege', 'guarda esse momento', 'a melhor parte do ano', 'um brinde a quem faz acontecer', 'que bom ter vocês aqui'],
   ano: ['foi assim que 2026 aconteceu', 'cada dia contou', 'um ano feito por vocês', 'olha o quanto a gente cresceu', 'momentos que fizeram o nosso ano', 'isso merecia ficar guardado', 'valeu cada esforço', 'a gente cuida, junto']
 };
-const EQUIPE = ['É uma honra ter vocês na nossa equipe.', 'A eProtege não é a mesma sem vocês.', 'Vocês deixaram o nosso ano mais leve.',
-  'A eProtege valoriza cada um de vocês.', 'Muito bom ter vocês com a gente.', 'Obrigado por cuidarem de quem cuida.'];
+const EQUIPE = ['Nossos 3 pilares têm rosto: o de cada um de vocês.', 'É uma honra ter vocês na nossa equipe.',
+  'Inovação começa em quem tem coragem de mudar o jeito de fazer.', 'Do estande ao Outubro Rosa, vocês estavam lá.',
+  'Atendimento humanizado se aprende com gente como vocês.', 'A eProtege não é a mesma sem vocês.',
+  'Cada senha chamada na recepção teve alguém cuidando de verdade.', 'Vocês deixaram o nosso ano mais leve.',
+  'A gente cresce junto: desenvolvimento de pessoas é com vocês.', 'Mais de 25 anos de história, e 2026 teve a cara de vocês.',
+  'Quem cuida da segurança dos outros também merece ser cuidado.', 'A eProtege valoriza cada um de vocês.'];
+// fotos de equipe (grupo) para a cena "2026"; as fotos da festa também contam
+const FOTOS_EQUIPE = [/^fernanda-(29|32|33|35|41)-/];
+const deEquipe = f => f.quando !== 'ano' || FOTOS_EQUIPE.some(r => r.test(f.id));
 const ADESIVOS = ['estrelas-papel', 'girassois', 'camera', 'globo-disco'];
 const ESPECIAL = [{ nome: /fernanda\s+camargo/i, adesivo: 'chao-carneiro' }]; // fotos dela sempre com esse adesivo
 const hash = s => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
@@ -108,7 +115,7 @@ function cenaEquipe(l) {
   luzes(c);
   adesivo(c, 'ano-2026', 610, 330, 700, -3, .6);
   const msg = EQUIPE[nEquipe++ % EQUIPE.length];
-  giz(c, msg, 100, 600, 1720, 86, -2, 1.2, 'sublinha', true);
+  giz(c, msg, 100, 600, 1720, msg.length > 50 ? 66 : msg.length > 42 ? 74 : 86, -2, 1.2, 'sublinha', true);
   adesivo(c, 'globo-disco', 90, 640, 330, -8, 1.0);
   adesivo(c, 'girassois', 1180, 760, 280, 10, 1.4);
   risco(c, 'estrela', 1500, 250, 90, 90, 2.4);
@@ -165,7 +172,8 @@ async function rodar() {
   try {
     passo++;
     if (passo % 5 === 0 && fotos.filter(junta).length >= 2) {
-      const l = (await Promise.all(fotos.filter(junta).sort(() => Math.random() - .5).slice(0, 2).map(preparar))).filter(Boolean);
+      const eq = fotos.filter(f => junta(f) && deEquipe(f)), base = eq.length >= 2 ? eq : fotos.filter(junta);
+      const l = (await Promise.all(embaralha(base).slice(0, 2).map(preparar))).filter(Boolean);
       cena = cenaEquipe(l);
     } else {
       const f = proxima(), nova = !!f && chegadas.delete(f.id);
