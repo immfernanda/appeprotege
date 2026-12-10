@@ -33,13 +33,28 @@ const api = {
 };
 // foto do álbum como endereço de imagem (guarda na memória para não baixar duas vezes)
 const fotoMemo = new Map();
+// miniaturas: pedidas juntas numa chamada só e guardadas no celular para a próxima visita
+let filaMini = [], timerMini = null;
+function pedirMini(id) {
+  try { const s = localStorage.getItem('mini:' + id); if (s) return Promise.resolve(s); } catch {}
+  return new Promise(res => { filaMini.push({ id, res }); clearTimeout(timerMini); timerMini = setTimeout(soltarMinis, 40); });
+}
+async function soltarMinis() {
+  const lote = filaMini; filaMini = [];
+  for (let i = 0; i < lote.length; i += 25) { // de 25 em 25, em paralelo
+    const parte = lote.slice(i, i + 25);
+    api.get({ acao: 'minis', ids: parte.map(x => x.id).join(',') }).then(r => {
+      parte.forEach(x => { const b = r && r.ok && r.minis && r.minis[x.id]; if (b) { try { localStorage.setItem('mini:' + x.id, b); } catch {} } x.res(b || null); });
+    }).catch(() => parte.forEach(x => x.res(null)));
+  }
+}
 function fotoUrl(id, tipo) {
   const k = id + (tipo || '');
   if (fotoMemo.has(k)) return fotoMemo.get(k);
   if (DEMO) return Promise.resolve('_teste/' + id + '.jpg');
-  const p = api.get({ acao: 'foto', id, ...(tipo ? { tipo } : {}) }).then(r => {
-    if (!r.ok) throw 0;
-    return URL.createObjectURL(new Blob([Uint8Array.from(atob(r.b64), c => c.charCodeAt(0))], { type: 'image/jpeg' }));
-  }).catch(() => { fotoMemo.delete(k); return null; });
+  const umaSo = () => api.get({ acao: 'foto', id, ...(tipo ? { tipo } : {}) }).then(r => { if (!r.ok) throw 0; return r.b64; });
+  const p = (tipo === 'mini' ? pedirMini(id).then(b => b || umaSo()) : umaSo())
+    .then(b64 => URL.createObjectURL(new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))], { type: 'image/jpeg' })))
+    .catch(() => { fotoMemo.delete(k); return null; });
   fotoMemo.set(k, p); return p;
 }
