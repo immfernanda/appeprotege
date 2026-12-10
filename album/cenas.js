@@ -186,7 +186,7 @@ async function rodar() {
   let cena;
   try {
     passo++;
-    if (passo % 5 === 0 && fotos.filter(junta).length >= 2) {
+    if (passo % 6 === 0 && fotos.filter(junta).length >= 2) { // cena 2026 depois de 5 fotos
       const eq = fotos.filter(f => junta(f) && deEquipe(f)), base = eq.length >= 2 ? eq : fotos.filter(junta);
       const l = (await Promise.all(embaralha(base).slice(0, 3).map(preparar))).filter(Boolean);
       cena = cenaEquipe(l);
@@ -194,12 +194,12 @@ async function rodar() {
       const f = proxima(), nova = !!f && chegadas.delete(f.id);
       const p = f && await preparar(f);
       if (!p) { timer = setTimeout(rodar, 1500); return; }
-      const tipo = passo % 5;
+      const tipo = passo % 12; // em 12 cenas: 1 trio, 1 calendário, 2 da equipe, o resto foto única
       if (nova) cena = cenaDestaque(p, true);
-      else if (tipo === 2 && junta(p) && fotos.filter(junta).length >= 3) {
+      else if (tipo === 3 && junta(p) && fotos.filter(junta).length >= 3) {
         const outros = (await Promise.all(fotos.filter(x => x.id !== p.id && junta(x)).sort(() => Math.random() - .5).slice(0, 2).map(preparar))).filter(Boolean);
         cena = outros.length === 2 ? cenaTrio([outros[0], p, outros[1]]) : cenaDestaque(p, false);
-      } else if (tipo === 4 && p.quando !== 'ano') cena = cenaCalendario(p);
+      } else if (tipo === 9 && p.quando !== 'ano') cena = cenaCalendario(p);
       else cena = cenaDestaque(p, false);
       cena.nova = nova;
     }
