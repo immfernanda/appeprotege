@@ -69,7 +69,7 @@ function cenaDestaque(f, nova) {
   if (nova) giz(c, 'acabou de chegar!', 1180, 60, 640, 74, -4, 1.4, 'sublinha');
   const fr = frase(f);
   giz(c, fr, 1230, nova ? 250 : 150, 600, fr.length > 34 ? 58 : 70, -3, 1.7, 'sublinha');
-  risco(c, 'seta', 1120, nova ? 470 : 400, 150, 150, 3.6, 150);
+  risco(c, 'seta', Math.min(ft.x + ft.w + 25, 1100), nova ? 470 : 400, 150, 150, 3.6, 150); // seta encostada na foto
   bilhete(c, f, 1120, 560, 280, 5, 2.0);
   extra(c, f, 2.4);
   return { c, fundo: f.url, dur: nova ? 14 : 11 };
@@ -139,10 +139,20 @@ async function preparar(f) { // baixa a foto e descobre o formato
   await Promise.race([im.decode().catch(() => {}), new Promise(r => setTimeout(r, 3000))]);
   return { ...f, url, w: im.naturalWidth || 4, h: im.naturalHeight || 3 };
 }
+const embaralha = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function montarFila() { // alterna uma das mais recentes com uma das mais antigas
+  const ord = fotos.slice().sort((a, b) => b.t - a.t), m = Math.ceil(ord.length / 2);
+  const rec = embaralha(ord.slice(0, m)), ant = embaralha(ord.slice(m)), l = [];
+  while (rec.length || ant.length) { if (rec.length) l.push(rec.shift()); if (ant.length) l.push(ant.shift()); }
+  if (l.length > 1 && l[0].id === ultima) l.push(l.shift()); // não repete a que acabou de passar
+  return l;
+}
+let ultima = null, ultimaNova = false;
 function proxima() {
-  if (novas.length) return novas.shift();
-  if (!fila.length) fila = fotos.slice().sort(() => Math.random() - .5);
-  return fila.shift();
+  let f;
+  if (novas.length && !ultimaNova) { f = novas.shift(); fila = fila.filter(x => x.id !== f.id); } // nova entra, mas intercalada com antigas
+  else { if (!fila.length) fila = montarFila(); f = fila.shift(); }
+  ultimaNova = !!f && chegadas.has(f.id); ultima = f && f.id; return f;
 }
 let rodando = false, fundoAtual = 1, timer, cenaNova = false;
 const chegadas = new Set(); // fotos que chegaram com a TV ligada ("acabou de chegar")
