@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--navy:#001B4A;--blue:#2864B0;--teal:#12B0B6;--teal-d:#0B8086;--yellow:#F4BB0E;--fg:#0B1F3A;--muted:#3E5168;--line:#DCE5EE;--bg2:#F3F7FB;--soft:#E8F4F6;--err:#D64545}
+*{box-sizing:border-box;margin:0}
+body{font-family:Montserrat,system-ui,sans-serif;color:var(--fg);background:#fff;width:1400px}
+header{background:var(--navy);color:#fff;padding:34px 48px 30px}
+header small{color:var(--teal);font-weight:700;letter-spacing:.12em;font-size:13px}
+header h1{font-size:30px;font-weight:800;margin-top:6px}
+header p{color:#D6E4F5;font-size:15px;margin-top:8px;max-width:1000px;line-height:1.5}
+main{padding:32px 48px 40px;display:grid;grid-template-columns:1.15fr 1fr;gap:36px}
+h2{font-size:15px;font-weight:800;letter-spacing:.08em;color:var(--blue);margin-bottom:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:18px;background:#fff}
+.card h3{font-size:16px;font-weight:800;display:flex;align-items:center;gap:10px}
+.card .src{font-size:12px;color:var(--muted);font-weight:500;margin:4px 0 12px}
+.n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-size:13px;font-weight:800;flex:none}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:var(--bg2);color:var(--muted);font-weight:700;font-size:12px;text-align:center;padding:7px 6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
+td.pl{font-weight:700}
+td.pl small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+s{color:#8a9bb0}
+.tag{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:20px;margin-left:6px;vertical-align:middle}
+.fict{background:#FDECEC;color:var(--err)}
+.conf{background:#E3F5E8;color:#15803D}
+.chk{background:#FFF4D6;color:#9A6B00}
+.flow{display:flex;flex-direction:column;gap:0}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:14px 16px}
+.step b{font-size:15px}
+.step p{font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+.arrow{height:20px;display:grid;place-items:center;color:var(--teal);font-size:16px;font-weight:800}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12.5px;color:var(--navy);display:inline-block;margin-top:6px}
+.ex{margin-top:22px;border:2px solid var(--teal);border-radius:14px;padding:18px 20px}
+.ex h3{font-size:15px;font-weight:800;color:var(--teal-d);margin-bottom:10px}
+.ex .row{display:flex;justify-content:space-between;font-size:14px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.ex .row span:last-child{font-weight:700;font-variant-numeric:tabular-nums}
+.res{margin-top:14px;background:var(--navy);color:#fff;border-radius:10px;padding:14px;text-align:center}
+.res small{display:block;color:#D6E4F5;font-size:12px}
+.res b{font-size:22px;font-weight:800}
+.res b em{font-style:normal;color:var(--yellow)}
+.note{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:10px}
+.t1 td{padding:5px 6px}.t1 td.pl{vertical-align:top;padding-top:8px;border-right:1px solid var(--line)}
+.foot{grid-column:1/-1;background:var(--bg2);border-radius:12px;padding:14px 18px;font-size:13px;color:var(--muted);line-height:1.55}
+.foot b{color:var(--fg)}
+</style></head><body>
+<header>
+  <small>LP AUTOVENDA EPROTEGE</small>
+  <h1>De onde vêm os preços e como o valor final é calculado</h1>
+  <p>Não há banco de dados: os valores ficam numa tabela dentro da própria página (arquivo autovenda/index.html). A conta é feita na hora, no navegador do cliente. A planilha do Google só recebe os pedidos, ela não envia preço para a LP.</p>
+</header>
+<main>
+<section>
+  <h2>A BASE DE PREÇOS HOJE</h2>
+
+  <div class="card">
+    <h3><span class="n">1</span>Planos (os documentos vêm dentro deles) <span class="tag conf">PLANILHA DO AMAURI</span></h3>
+    <div class="src">Valor do ANO (R$), pelo grau de risco da NR 04 e pelo número de funcionários</div>
+    <table class="t1">
+      <tr><th>Plano</th><th>Funcionários</th><th>Grau 1</th><th>Grau 2</th><th>Grau 3</th><th>Grau 4</th></tr>
+<tr><td class="pl" rowspan="4">Básico<small>PGR, PCMSO, LTCAT ou ausência de risco, ASO, eSocial</small></td><td>1 a 5</td><td>1.317,17</td><td>1.435,75</td><td>2.536,80</td><td>2.790,89</td></tr>
+<tr><td>6 a 10</td><td>2.024,53</td><td>2.193,92</td><td>3.167,93</td><td>3.464,37</td></tr>
+<tr><td>11 a 15</td><td>3.036,80</td><td>3.290,89</td><td>3.799,06</td><td>4.137,85</td></tr>
+<tr><td>16 a 20</td><td>4.049,06</td><td>4.387,85</td><td>4.811,33</td><td>5.234,81</td></tr>
+<tr><td class="pl" rowspan="4">Essencial<small>Básico + psicossocial NR 01 + PPP</small></td><td>1 a 5</td><td>2.217,17</td><td>2.335,75</td><td>3.436,80</td><td>3.690,89</td></tr>
+<tr><td>6 a 10</td><td>3.274,53</td><td>3.443,92</td><td>4.417,93</td><td>4.714,37</td></tr>
+<tr><td>11 a 15</td><td>4.636,80</td><td>4.890,89</td><td>5.399,06</td><td>5.737,85</td></tr>
+<tr><td>16 a 20</td><td>6.049,06</td><td>6.387,85</td><td>6.811,33</td><td>7.234,81</td></tr>
+      <tr><td class="pl">Consultoria<small>Essencial + técnico presencial</small></td><td colspan="5" style="color:var(--muted);text-align:center">Sem preço na LP: proposta sob medida com a equipe</td></tr>
+    </table>
+    <p class="note">O grau vem do CNAE do CNPJ. Sem CNPJ, o cliente escolhe a atividade: escritório, comércio ou serviços usa o grau 2; obra, indústria, oficina ou saúde usa o grau 3. Mais de 20 funcionários: proposta com a equipe.</p>
+  </div>
+
+  <div class="card">
+    <h3><span class="n">2</span>Treinamentos (só fechando junto com o plano)</h3>
+    <div class="src">“De” = preço cheio (riscado na tela) · “Por” = preço fechando junto</div>
+    <table>
+      <tr><th>Treinamento</th><th>Carga</th><th>De</th><th>Por</th><th>Cobrado</th><th>Situação</th></tr>
+      <tr><td>CIPA (NR 05)</td><td>8h</td><td><s>140</s></td><td><b>80</b></td><td>por pessoa</td><td><span class="tag conf">CONFIRMADO</span></td></tr>
+      <tr><td>CIPA (NR 05)</td><td>12h</td><td><s>150</s></td><td><b>85</b></td><td>por pessoa</td><td><span class="tag chk">CONFIRMAR</span></td></tr>
+      <tr><td>CIPA (NR 05)</td><td>16h</td><td><s>160</s></td><td><b>95</b></td><td>por pessoa</td><td><span class="tag conf">CONFIRMADO</span></td></tr>
+      <tr><td>CIPA (NR 05)</td><td>20h</td><td><s>170</s></td><td><b>100</b></td><td>por pessoa</td><td><span class="tag chk">CONFIRMAR</span></td></tr>
+      <tr><td>CIPATR rural (NR 31)</td><td>20h</td><td><s>170</s></td><td><b>100</b></td><td>por pessoa</td><td><span class="tag chk">CONFIRMAR</span></td></tr>
+      <tr><td>Brigada de incêndio (NR 23)</td><td>8h</td><td><s>160</s></td><td><b>90</b></td><td>por pessoa</td><td><span class="tag chk">CONFIRMAR</span></td></tr>
+      <tr><td>Uso correto de EPI (NR 06)</td><td>2h</td><td><s>650</s></td><td><b>370</b></td><td>por turma até 10</td><td><span class="tag chk">CONFIRMAR</span></td></tr>
+      <tr><td>Palestra de SST</td><td>50min</td><td><s>800</s></td><td><b>455</b></td><td>por palestra</td><td><span class="tag chk">CONFIRMAR</span></td></tr>
+    </table>
+  </div>
+
+  <div class="card" style="margin-bottom:0">
+    <h3><span class="n">3</span>Técnico de segurança presencial</h3>
+    <div class="src">Valor da hora conforme o pacote mensal (mínimo 4h por mês)</div>
+    <table>
+      <tr><th>4 a 7 h/mês</th><th>8 a 19 h/mês</th><th>20 h ou mais</th><th>Hora avulsa</th></tr>
+      <tr><td style="text-align:center">R$ 95/h</td><td>R$ 75/h</td><td>R$ 70/h</td><td>R$ 140/h</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>COMO A LP CALCULA O VALOR FINAL</h2>
+  <div class="flow">
+    <div class="step"><span class="n">1</span><div><b>Busca o valor do ano do plano</b><p>Na tabela 1, pelo plano escolhido, pelo grau de risco da empresa e pela faixa de funcionários.</p></div></div>
+    <div class="arrow">▼</div>
+    <div class="step"><span class="n">2</span><div><b>Calcula o total do ano</b><p>Valor do ano do plano, mais o preço “por” de cada treinamento vezes a quantidade.</p><span class="formula">total = valor do ano + Σ (treinamento × qtd)</span></div></div>
+    <div class="arrow">▼</div>
+    <div class="step"><span class="n">3</span><div><b>Calcula a ativação (entrada)</b><p>5% do total do ano, com mínimo de R$ 100.</p><span class="formula">ativação = máx(5% do total, R$ 100)</span></div></div>
+    <div class="arrow">▼</div>
+    <div class="step"><span class="n">4</span><div><b>Divide o resto em 12 parcelas</b><p>Parcelas em reais inteiros. Os centavos que sobram vão para a ativação.</p><span class="formula">parcela final = (total − ativação) ÷ 12, sem centavos</span></div></div>
+    <div class="arrow">▼</div>
+    <div class="step"><span class="n">5</span><div><b>Mostra para o cliente</b><p>“Ativação R$ X + 12x de R$ Y”. O mesmo valor vai para o CRM e para o contrato.</p></div></div>
+  </div>
+
+  <div class="ex">
+    <h3>EXEMPLO: Essencial, grau de risco 2, 6 a 10 funcionários, 5 pessoas na Brigada</h3>
+    <div class="row"><span>Valor do ano do plano (tabela 1)</span><span>R$ 3.443,92</span></div>
+    <div class="row"><span>Brigada: 5 × R$ 90</span><span>R$ 450,00</span></div>
+    <div class="row"><span><b>Total do ano</b></span><span>R$ 3.893,92</span></div>
+    <div class="row"><span>5% do total (acima do mínimo de R$ 100)</span><span>R$ 195</span></div>
+    <div class="row"><span>Parcelas: (3.893,92 − 195) ÷ 12 = 308,24 → sem centavos</span><span>R$ 308</span></div>
+    <div class="row"><span>Ativação: 3.893,92 − (308 × 12)</span><span>R$ 197,92</span></div>
+    <div class="res"><small>O cliente vê na tela</small><b>Ativação R$ 197,92 + <em>12x de R$ 308</em></b></div>
+  </div>
+</section>
+
+<div class="foot"><b>O que mudou com a planilha do Amauri:</b> o preço agora sai pelo <b>grau de risco (1 a 4)</b> e não mais por “menor ou maior risco”; a primeira faixa passou a ser <b>1 a 5 funcionários</b>; o <b>LTCAT (ou ausência de risco)</b> foi para o Básico, e o Essencial ficou Básico + psicossocial NR 01 + PPP. O total do ano é o valor da planilha; a ativação de 5% sai dele, e o resto vai em 12 parcelas.</div>
+</main>
+</body></html>
