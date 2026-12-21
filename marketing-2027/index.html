@@ -443,6 +443,48 @@
     .topo-bar nav,.nav-mes,.btn-print{display:none}
     section{padding:40px 0;break-inside:avoid-page}
   }
+  /* portas e rotas (v6) */
+  .portas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:28px}
+  .porta{display:flex;flex-direction:column;padding:28px 24px 22px;min-height:250px;text-decoration:none;color:#fff;transition:transform .15s}
+  a.porta:hover{transform:translateY(-4px)}
+  .porta b{font-size:30px;font-weight:900;line-height:1;letter-spacing:-.02em}
+  .porta p{font-size:14.5px;margin-top:14px;flex:1}
+  .porta .st{font-size:13.5px;font-weight:800;margin-top:18px;padding-top:12px;border-top:2px solid currentColor}
+  .p-auto{background:var(--navy)}
+  .p-app{background:var(--azul)}
+  .p-psi{background:var(--turq)}
+  .p-aep{background:var(--amarelo);color:var(--navy)}
+  .p-psi .st,.p-aep .st{opacity:.85}
+  .rotas{display:grid;grid-template-columns:minmax(260px,.9fr) 1.6fr;margin-top:28px;border-top:3px solid var(--navy)}
+  .rotas-lista button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--linha);padding:16px 12px 16px 0;font:inherit;font-size:17px;font-weight:700;color:var(--cinza);cursor:pointer}
+  .rotas-lista button i{width:12px;height:12px;flex:none}
+  .rotas-lista button:hover{color:var(--navy)}
+  .rotas-lista button[aria-pressed="true"]{color:var(--navy);font-weight:800}
+  .rotas-lista button[aria-pressed="true"]::after{content:"→";margin-left:auto;color:var(--navy)}
+  .rota{background:var(--fundo);padding:34px 36px}
+  .rota h4{font-size:28px;font-weight:900;line-height:1.1;letter-spacing:-.02em}
+  .rota > p{font-size:16px;color:var(--cinza);margin-top:12px;max-width:560px}
+  .caminho{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:28px}
+  .caminho > div{background:#fff;padding:18px 20px}
+  .caminho h5{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:8px}
+  .caminho ul{list-style:none}
+  .caminho li{font-size:14.5px;padding:5px 0;border-top:1px solid var(--linha)}
+  .caminho li:first-child{border-top:0}
+  .caminho .fim{color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+  .caminho .fim h5{color:inherit}
+  .caminho .fim b{font-size:24px;font-weight:900;line-height:1.1}
+  .caminho .fim span{font-size:14px;margin-top:10px}
+  .caminho .fim.p-aep{color:var(--navy)}
+  .canais-linha{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:22px}
+  .canais-linha p{font-size:13.5px;color:var(--cinza)}
+  .canais-linha b{display:block;font-size:15px;color:var(--navy)}
+  @media(max-width:900px){
+    .portas{grid-template-columns:1fr 1fr}
+    .porta{min-height:0}
+    .rotas{grid-template-columns:1fr}
+    .rota{padding:26px 22px}
+    .caminho,.canais-linha{grid-template-columns:1fr}
+  }
 </style>
 </head>
 <body>
@@ -534,35 +576,45 @@
       </div>
     </div>
 
-    <h3 class="sub">Sugestão de slogans</h3>
-    <p class="fonte" style="font-size:14.5px">O slogan da marca continua o mesmo: Escale novos patamares com Saúde e Segurança. O slogan de campanha é a frase do ano, que fecha posts, vídeos e anúncios.</p>
-    <ul class="slogans">
-      <li class="fav">Cuidamos de quem trabalha com você.<small>A preferida até agora. Fala com o dono e com o RH ao mesmo tempo.</small></li>
-      <li>O RH cuida das pessoas. A eProtege cuida do resto.<small>Para LinkedIn e eventos de RH.</small></li>
-      <li>Da admissão ao último dia, a gente cuida.<small>Mostra que não é só exame: é o ciclo inteiro do colaborador.</small></li>
-      <li>Sua empresa em dia. Sua equipe bem cuidada.<small>Para o dono de pequena empresa, junto com a autovenda.</small></li>
-      <li>Gente bem cuidada trabalha melhor.<small>Para a ação com colaborador e conteúdos de saúde.</small></li>
-      <li>Menos papel. Mais gente.<small>Para o lançamento do eProtege Hub.</small></li>
-    </ul>
-
-    <h3 class="sub">Assuntos que a nova comunicação vai ocupar</h3>
-    <p class="fonte" style="font-size:14.5px">Cada assunto é uma conversa que acontece de verdade nas empresas. Primeiro, o que é cada canal e para que serve; depois, para onde vai cada assunto.</p>
-    <div class="canais">
-      <div><b>YouTube</b><p>Onde fica o episódio completo dos quadros. É um buscador: quem pesquisa a dúvida acha o vídeo, mesmo meses depois.</p><span>Para: RH e dono que pesquisam</span></div>
-      <div><b>Instagram</b><p>Feed com as datas do calendário, Reels com o trecho mais forte de cada episódio, carrossel de eventos e stories todo dia.</p><span>Para: dono de pequena empresa</span></div>
-      <div><b>LinkedIn</b><p>Página da empresa com os mesmos posts adaptados e o perfil do Amauri com opinião e bastidor.</p><span>Para: RH, SESMT e empresa grande</span></div>
-      <div><b>Anúncio</b><p>Google para quem já procura, Meta e LinkedIn para quem assistiu ou visitou. Leva sempre a uma página com formulário.</p><span>Para: virar lead no CRM</span></div>
-    </div>
-    <div class="territorios">
-      <div><b>O WhatsApp do RH</b><p>Pedido, atestado, reclamação e print, tudo misturado num celular. Quem responde, o que vira prova, como organizar.</p><u>Vai para: episódio do RH Perguntou no YouTube, Reel no Instagram e post no LinkedIn</u><i>Leva ao Hub</i></div>
-      <div><b>Afastamento e retorno</b><p>INSS, estabilidade, quem volta sem condição, quem some. Onde o RH mais erra e mais perde processo.</p><u>Vai para: episódios do RH Perguntou e LinkedIn do Amauri</u><i>Leva ao PCMSO e ao exame de retorno</i></div>
-      <div><b>Saúde mental e NR-01</b><p>Burnout como doença do trabalho, gestor que adoece a equipe, o que a lei passou a exigir.</p><u>Vai para: YouTube, Reel, anúncio no Google e no Meta, palestra de SIPAT</u><i>Leva à NR-01 pelo celular</i></div>
-      <div><b>Terceiros dentro de casa</b><p>A terceirizada se acidenta na sua empresa e a conta vem para você. Responsabilidade solidária sem juridiquês.</p><u>Vai para: Visita Técnica numa indústria, LinkedIn e anúncio para empresa grande</u><i>Leva à Gestão de Terceiros</i></div>
-      <div><b>Liderança e assédio</b><p>Onde termina a cobrança e começa o assédio. O dia seguinte à denúncia.</p><u>Vai para: RH Perguntou de agosto, palestra nas SIPATs e LinkedIn</u><i>Leva ao Canal de Denúncias e à palestra</i></div>
-      <div><b>O dono sem tempo</b><p>O que é obrigatório de verdade para quem tem 2 a 20 funcionários, e quanto custa não ter.</p><u>Vai para: Reel no Instagram, anúncio no Meta e no Google</u><i>Leva à autovenda</i></div>
+    <h3 class="sub">Quatro portas de entrada</h3>
+    <p class="fonte" style="font-size:14.5px">Todo conteúdo termina numa página onde a pessoa faz alguma coisa. Não é só exame: são quatro frentes, cada uma com seu público.</p>
+    <div class="portas">
+      <a class="porta p-auto" href="https://immfernanda.github.io/appeprotege/autovenda/" target="_blank" rel="noopener" data-p="auto">
+        <b>Autovenda</b>
+        <p>O dono de 2 a 20 funcionários coloca o CNPJ, escolhe o plano e recebe a proposta sem reunião.</p>
+        <span class="st">No ar · abrir →</span>
+      </a>
+      <a class="porta p-app" href="https://immfernanda.github.io/appeprotege/" target="_blank" rel="noopener" data-p="app">
+        <b>Sistema eProtege</b>
+        <p>O RH vê documentos, atestados, terceiros e exames no celular. É a porta do eProtege Hub.</p>
+        <span class="st">No ar · abrir →</span>
+      </a>
+      <div class="porta p-psi" data-p="psi">
+        <b>Psicossocial</b>
+        <p>A empresa aplica o questionário da NR-01 e recebe o painel de riscos da equipe.</p>
+        <span class="st">Página a criar</span>
+      </div>
+      <div class="porta p-aep" data-p="aep">
+        <b>AEP</b>
+        <p>Avaliação Ergonômica Preliminar da NR-17: posto de trabalho, postura, peso e tela.</p>
+        <span class="st">Página a criar</span>
+      </div>
     </div>
 
-    <h3 class="sub">Duas portas de entrada: pequenas e grandes</h3>
+    <h3 class="sub">Assuntos que levam a cada porta</h3>
+    <p class="fonte" style="font-size:14.5px">Cada assunto é uma conversa que acontece de verdade nas empresas. Clique para ver por onde ele passa e onde termina.</p>
+    <div class="rotas">
+      <div class="rotas-lista" id="rotasLista"></div>
+      <div class="rota" id="rota"></div>
+    </div>
+    <div class="canais-linha">
+      <p><b>YouTube</b> episódio completo dos quadros; quem pesquisa a dúvida acha o vídeo meses depois.</p>
+      <p><b>Instagram</b> datas do calendário, Reels com o trecho mais forte, eventos e stories.</p>
+      <p><b>LinkedIn</b> página da empresa e perfil do Amauri, para RH, SESMT e empresa grande.</p>
+      <p><b>Anúncio</b> Google para quem procura, Meta e LinkedIn para quem já viu. Sempre termina numa porta.</p>
+    </div>
+
+    <h3 class="sub">Pequenas e grandes: o caminho até a venda</h3>
     <p class="fonte" style="font-size:14.5px">A comunicação é a mesma. O caminho até a venda é diferente.</p>
     <div class="pp">
       <div class="pp-cab">
@@ -1312,6 +1364,35 @@ const salvo = JSON.parse(localStorage.getItem('mkt2027-dec-v2')||'[]');
 dec.forEach((c,i)=>{ c.checked=!!salvo[i]; c.parentElement.classList.toggle('ok',c.checked);
   c.onchange=()=>{ c.parentElement.classList.toggle('ok',c.checked); localStorage.setItem('mkt2027-dec-v2', JSON.stringify([...dec].map(x=>x.checked))); };
 });
+</script>
+<script>
+(function(){
+  const PORTAS={auto:['Autovenda','p-auto'],app:['Sistema eProtege','p-app'],psi:['Psicossocial','p-psi'],aep:['AEP','p-aep']};
+  const COR={auto:'var(--navy)',app:'var(--azul)',psi:'var(--turq)',aep:'var(--amarelo)'};
+  const R=[
+    {t:'O WhatsApp do RH',d:'Pedido, atestado, reclamação e print, tudo misturado num celular. Quem responde, o que vira prova, como organizar.',c:['Episódio do RH Perguntou no YouTube','Reel no Instagram','Post no LinkedIn'],p:'app',o:'Documentos e atestados num lugar só, no Hub'},
+    {t:'Afastamento e retorno',d:'INSS, estabilidade, quem volta sem condição, quem some. Onde o RH mais erra e mais perde processo.',c:['Episódios do RH Perguntou','LinkedIn do Amauri'],p:'app',o:'Atestados e exame de retorno controlados no sistema'},
+    {t:'Terceiros dentro de casa',d:'A terceirizada se acidenta na sua empresa e a conta vem para você. Responsabilidade solidária sem juridiquês.',c:['Visita Técnica numa indústria','LinkedIn','Anúncio para empresa grande'],p:'app',o:'Gestão de Terceiros no Hub'},
+    {t:'Saúde mental e NR-01',d:'Burnout como doença do trabalho, gestor que adoece a equipe, o que a lei passou a exigir.',c:['YouTube e Reel','Anúncio no Google e no Meta','Palestra de SIPAT'],p:'psi',o:'Questionário e painel de riscos psicossociais'},
+    {t:'Liderança e assédio',d:'Onde termina a cobrança e começa o assédio. O dia seguinte à denúncia.',c:['RH Perguntou de agosto','Palestra nas SIPATs','LinkedIn'],p:'psi',o:'Psicossocial, Canal de Denúncias e palestra'},
+    {t:'Dor nas costas e posto de trabalho',d:'Cadeira, tela, peso, ritmo. A NR-17 pede a AEP e a maioria das empresas nem sabe o que é.',c:['Visita Técnica','Reel no Instagram','LinkedIn'],p:'aep',o:'Avaliação Ergonômica Preliminar'},
+    {t:'O dono sem tempo',d:'O que é obrigatório de verdade para quem tem 2 a 20 funcionários, e quanto custa não ter.',c:['Reel no Instagram','Anúncio no Meta e no Google'],p:'auto',o:'Proposta pela LP, sem reunião'}
+  ];
+  const lista=document.getElementById('rotasLista'), rota=document.getElementById('rota');
+  if(!lista) return;
+  lista.innerHTML=R.map((r,k)=>`<button data-k="${k}" aria-pressed="${k===0}"><i style="background:${COR[r.p]}"></i>${r.t}</button>`).join('');
+  function mostra(k){
+    const r=R[k], P=PORTAS[r.p];
+    lista.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));
+    rota.innerHTML=`<h4>${r.t}</h4><p>${r.d}</p>
+      <div class="caminho">
+        <div><h5>Onde aparece</h5><ul>${r.c.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+        <div class="fim ${P[1]}"><h5>Onde termina</h5><b>${P[0]}</b><span>${r.o}</span></div>
+      </div>`;
+  }
+  lista.addEventListener('click',e=>{const b=e.target.closest('button');if(b)mostra(+b.dataset.k)});
+  mostra(0);
+})();
 </script>
 </body>
 </html>
