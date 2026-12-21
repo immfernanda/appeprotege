@@ -635,7 +635,7 @@ const CONFIG = {
   // de = preço normal (Tabela de valores padrão eProtege 2022: presencial individual, turma fechada ou palestra;
   // sem presencial na tabela, valor unitário do EAD). por = preço fechando junto. un = por pessoa, por turma ou por palestra.
   // por: Altura, CIPA 8h e CIPA 16h são os valores da Brenda (18/11/2026); os demais foram calculados com o mesmo
-  // desconto (cerca de 43%) e PRECISAM SER CONFIRMADOS. Cobrado na ativação.
+  // desconto (cerca de 43%) e PRECISAM SER CONFIRMADOS. Entram no total do ano (ativação + parcelas).
   treinamentos: [
     { id: 'cipa1', nome: 'CIPA (NR-05)', carga: '8h', de: 140, por: 80, un: 'pessoa' },
     { id: 'cipa2', nome: 'CIPA (NR-05)', carga: '12h', de: 150, por: 85, un: 'pessoa' },
@@ -1087,9 +1087,9 @@ function enviar(){
     'Consultora':consultora()?.nome||'','gclid':UTM.gclid||'','fbclid':UTM.fbclid||'','Página':location.href
   };
   // proposta automática só quando o cliente montou o plano e pediu a proposta (uma linha por plano no slide)
-  const proposta=planos&&S.modo==='contratar'?{plano:planos,itens:PL[S.sel[0]].itens.concat(horas?[horas]:[],treinIds().map(id=>`Treinamento: ${S.trein[id]}x ${trNome(TR[id])} (R$ ${brl(TR[id].por)} ${unTxt(TR[id])}, na ativação)`)),
+  const proposta=planos&&S.modo==='contratar'?{plano:planos,itens:PL[S.sel[0]].itens.concat(horas?[horas]:[],treinIds().map(id=>`Treinamento: ${S.trein[id]}x ${trNome(TR[id])} (R$ ${brl(TR[id].por)} ${unTxt(TR[id])}, já nas parcelas)`)),
     parcela:condAtual()?.parc??null,ativacao:condAtual()?.ativ??null,parcelas:CONFIG.parcelas,funcionarios:faixa,empresa:campos['Empresa'],cnpj:campos['CNPJ'],sobMedida:['e','f'].includes(S.faixa),
-    planos:S.sel,treinamentos:trein,vidas:{a:5,b:10,c:15,d:20}[S.faixa]||null,setor:e.cnaeDesc||atividade,momento}:null;
+    planos:S.sel,treinamentos:trein,grauRisco:grauPreco(),grauOrigem:S.gr?'CNAE do CNPJ':'atividade escolhida',valorAnoPlano:anual(),totalAno:totalAno(),vidas:{a:5,b:10,c:15,d:20}[S.faixa]||null,setor:e.cnaeDesc||atividade,momento}:null;
   const payload={campos,proposta,website:$('website').value,crm:{nome:campos['Nome'],email:campos['E-mail'],telefone:campos['Telefone'],empresa:campos['Empresa'],interesse,pagina:location.href,origem:UTM.utm_source||'',midia:UTM.utm_medium||'',campanha:UTM.utm_campaign||'',criativo:campos['Criativo']}};
   const crm=enviarCRM(campos,interesse);
   if(!CONFIG.planilha){console.warn('CONFIG.planilha vazio: pedido não enviado à planilha',payload);return crm}
