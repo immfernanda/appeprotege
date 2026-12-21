@@ -875,10 +875,129 @@
     .fases{grid-template-columns:1fr}
     .dias90{flex-direction:column}
   }
+
+
+  /* ===== v10 claro: fundo claro com luz da marca que se mexe, vidro claro, cadência animada ===== */
+  :root{--claro:#001B4A;--azul-l:#2864B0;--turq-l:#12B0B6;--glass:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.5));--glass-line:rgba(255,255,255,.95)}
+  body{background:#EEF3FA}
+  .shapes{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .shapes::after{display:none}
+  .shapes::before{content:"";position:absolute;inset:0;z-index:1;background:
+    linear-gradient(rgba(0,27,74,.05) 1px,transparent 1px) 0 0/72px 72px,
+    linear-gradient(90deg,rgba(0,27,74,.05) 1px,transparent 1px) 0 0/72px 72px;
+    -webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 40%,#000 25%,transparent 85%);mask-image:radial-gradient(ellipse 85% 75% at 50% 40%,#000 25%,transparent 85%)}
+  .shapes i{position:absolute;border-radius:50%;opacity:1;filter:blur(80px);transform:none}
+  .shapes .o1{width:46vw;height:46vw;background:radial-gradient(circle,rgba(40,100,176,.55),transparent 65%);top:-12vw;right:-10vw;animation:vaga1 26s ease-in-out infinite alternate}
+  .shapes .o2{width:40vw;height:40vw;background:radial-gradient(circle,rgba(18,176,182,.45),transparent 65%);bottom:-14vw;left:-12vw;animation:vaga2 32s ease-in-out infinite alternate}
+  .shapes .o3{width:30vw;height:30vw;background:radial-gradient(circle,rgba(100,198,204,.4),transparent 65%);top:35%;left:30%;animation:vaga3 38s ease-in-out infinite alternate}
+  .shapes .o4{width:22vw;height:22vw;background:radial-gradient(circle,rgba(244,187,14,.4),transparent 65%);top:58%;right:6%;animation:vaga1 30s ease-in-out infinite alternate-reverse}
+  .shapes .spot{position:absolute;z-index:2;width:520px;height:520px;border-radius:50%;left:0;top:0;transform:translate(calc(var(--mx,50vw) - 260px),calc(var(--my,30vh) - 260px));background:radial-gradient(circle,rgba(40,100,176,.14),transparent 60%);transition:transform .25s ease-out}
+  @keyframes vaga1{to{transform:translate(-8vw,10vh) scale(1.15)}}
+  @keyframes vaga2{to{transform:translate(10vw,-12vh) scale(1.1)}}
+  @keyframes vaga3{to{transform:translate(-14vw,8vh) scale(.85)}}
+  .glass,.cmp,.portas7 .pt,.conta7,.passo,.d90,.jornada li,.gd-nums,.motivos,.fases > div,.produto,.quadro,.perguntas,.ev7,.split7,.conta,.ritmo,.multiplica,.mes-v5,.metas div,.cad-fluxo,.cad-lista,.grafico{
+    background:var(--glass)!important;border:1px solid var(--glass-line)!important;box-shadow:inset 0 1px 0 #fff,0 24px 60px rgba(0,27,74,.1)!important;
+    -webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);border-radius:var(--r)}
+  .metas div{border-radius:20px}
+  .hero .w2,.assinatura .wrap em{background:linear-gradient(100deg,#2864B0,#12B0B6);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+  .fone{box-shadow:0 0 0 1px rgba(0,27,74,.1),0 0 90px rgba(40,100,176,.35),0 40px 80px rgba(0,27,74,.25)}
+  .fases .destaque{background:linear-gradient(160deg,#2864B0,#1D7FB8)!important;border-color:#2864B0!important;box-shadow:0 0 60px rgba(40,100,176,.35)!important}
+  .oferta7 > div{background:linear-gradient(135deg,#2864B0,#12A2B0);box-shadow:0 0 80px rgba(40,100,176,.3),inset 0 1px 0 rgba(255,255,255,.35)}
+  a.pt:hover{border-color:rgba(40,100,176,.5)!important;box-shadow:0 0 0 1px rgba(40,100,176,.2),0 30px 80px rgba(40,100,176,.25)!important}
+  .car-item[aria-pressed="true"] .arte{box-shadow:0 0 40px rgba(40,100,176,.45)}
+  /* ===== cadência: problema, onde vê, página, o que resolve ===== */
+  .cad{display:grid;grid-template-columns:360px 1fr;gap:20px;margin-top:32px;align-items:start}
+  .cad-lista{padding:10px;display:flex;flex-direction:column;gap:4px}
+  .cad-lista button{all:unset;cursor:pointer;display:grid;grid-template-columns:12px 1fr;gap:12px;align-items:start;padding:14px 14px;border-radius:14px;font-size:15px;font-weight:600;line-height:1.3;color:var(--navy);position:relative;overflow:hidden}
+  .cad-lista button i{width:10px;height:10px;border-radius:3px;background:var(--c);margin-top:5px;box-shadow:0 0 12px var(--c)}
+  .cad-lista button:hover{background:rgba(40,100,176,.07)}
+  .cad-lista button[aria-selected="true"]{background:#fff;box-shadow:0 0 0 1px rgba(40,100,176,.35),0 8px 24px rgba(40,100,176,.15)}
+  .cad-lista button[aria-selected="true"]::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,var(--azul-l),var(--turq-l));transform-origin:left;animation:tempo var(--t,7s) linear}
+  .cad-lista.parado button::after{display:none}
+  @keyframes tempo{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .cad-lista button:focus-visible{outline:2px solid var(--azul-l)}
+  .cad-fluxo{position:relative;padding:34px 34px 38px;min-height:560px}
+  .cad-fluxo svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+  .cad-fluxo .base{fill:none;stroke:rgba(40,100,176,.2);stroke-width:2}
+  .cad-fluxo .luz{fill:none;stroke:url(#gLuz);stroke-width:2.5;stroke-dasharray:10 14;animation:corre 1.2s linear infinite;filter:drop-shadow(0 0 5px rgba(40,100,176,.6))}
+  @keyframes corre{to{stroke-dashoffset:-24}}
+  .no{position:relative;z-index:1;width:min(430px,78%);padding:18px 20px 18px 20px;border-radius:18px;background:rgba(255,255,255,.85);border:1px solid rgba(40,100,176,.3);box-shadow:0 0 0 4px rgba(40,100,176,.06),0 0 40px rgba(40,100,176,.18),inset 0 1px 0 #fff;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s}
+  .no + .no{margin-top:34px}
+  .no:nth-child(odd){margin-left:auto}
+  .cad-fluxo.vivo .no{opacity:1;transform:none}
+  .cad-fluxo.vivo .no:nth-of-type(2){transition-delay:.12s}
+  .cad-fluxo.vivo .no:nth-of-type(3){transition-delay:.24s}
+  .cad-fluxo.vivo .no:nth-of-type(4){transition-delay:.36s}
+  .no > i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:800;font-stretch:72%;font-size:22px;color:#fff;background:linear-gradient(160deg,#4F8BDA,#2864B0);border:0;box-shadow:0 6px 16px rgba(40,100,176,.35)}
+  .no h4{color:var(--navy);font-size:20px;font-stretch:80%;font-weight:800;line-height:1.15}
+  .no p{color:var(--texto);font-size:14.5px;margin-top:4px}
+  .no.fim{border-color:rgba(18,176,182,.55);box-shadow:0 0 0 4px rgba(18,176,182,.08),0 0 50px rgba(18,176,182,.25)}
+  .no.fim > i{background:linear-gradient(160deg,#3FCBD0,#12B0B6)}
+  .no .pg{display:inline-flex;align-items:center;gap:8px;font-size:26px;font-stretch:72%;font-weight:800;color:var(--navy)}
+  .no .pg::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--c);box-shadow:0 0 14px var(--c)}
+  .cad-nota{position:absolute;right:30px;bottom:12px;font-size:13px;color:var(--cinza)}
+
+  /* ===== funil em cartas empilhadas ===== */
+  .baralho{position:relative;height:440px}
+  .carta{position:absolute;left:0;width:min(440px,100%);height:120px;border-radius:20px;padding:20px 24px;display:flex;flex-direction:column;justify-content:center;
+    background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.65));border:1px solid rgba(40,100,176,.3);box-shadow:0 0 0 4px rgba(40,100,176,.05),0 20px 50px rgba(0,27,74,.14),inset 0 1px 0 #fff;
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s;top:0;transform:translate(calc(var(--i)*28px),calc(var(--i)*22px)) scale(calc(.9 + var(--i)*.025));opacity:.6}
+  .carta b{font-size:56px;font-stretch:72%;font-weight:800;color:var(--navy);line-height:.9}
+  .carta span{font-size:15px;color:var(--navy);margin-top:6px}
+  .carta span em{font-style:normal;color:var(--azul-l);font-weight:700}
+  .carta.ult{background:linear-gradient(180deg,#FFD84D,#F4BB0E);border-color:#F4BB0E;box-shadow:0 0 60px rgba(244,187,14,.45)}
+  .carta.ult span em{color:var(--navy)}
+  .baralho.on .carta{transform:translate(calc(var(--i)*-26px + 78px),calc(var(--i)*102px)) scale(1);opacity:1}
+  .baralho .carta:nth-child(1){z-index:1}.baralho .carta:nth-child(2){z-index:2}.baralho .carta:nth-child(3){z-index:3}.baralho .carta:nth-child(4){z-index:4}
+
+  /* ===== gráfico dos 90 dias ===== */
+  .grafico{margin-top:28px;padding:22px 26px 14px;position:relative}
+  .grafico svg{display:block;width:100%;height:auto;overflow:visible}
+  .grafico .eixo{stroke:rgba(0,27,74,.1)}
+  .grafico .txt{fill:var(--cinza);font:600 12px Archivo,Arial,sans-serif}
+  .grafico .seg{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 1.8s ease-out,opacity .3s,stroke-width .3s}
+  .grafico.on .seg{stroke-dashoffset:0}
+  .grafico .area{opacity:0;transition:opacity 1.2s .8s}
+  .grafico.on .area{opacity:1}
+  .grafico .ponto{fill:#fff;stroke:#2864B0;stroke-width:2.5;opacity:0;transition:opacity .4s 1.6s}
+  .grafico.on .ponto{opacity:1}
+  .grafico .mira{stroke:var(--amarelo);stroke-dasharray:6 8;stroke-width:2;opacity:.8}
+  .grafico.foco .seg{opacity:.25}
+  .grafico.foco .seg.on{opacity:1;stroke-width:5}
+  .grafico-leg{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--cinza);margin-top:8px}
+  .d90{transition:border-color .3s,box-shadow .3s;cursor:default}
+  .d90:hover{border-color:var(--c)!important;box-shadow:0 0 40px color-mix(in srgb,var(--c) 40%,transparent)!important}
+
+  /* aparecer ao rolar */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+  .rv.in{opacity:1;transform:none}
+
+  /* linha que liga os três passos da campanha */
+  .passos{position:relative}
+  .passos::before{content:"";position:absolute;left:8%;right:8%;top:44px;height:2px;z-index:0;background:linear-gradient(90deg,transparent,var(--azul-l),var(--turq-l),transparent) 0 0/200% 100%;animation:flui 4s linear infinite;filter:drop-shadow(0 0 6px var(--azul-l))}
+  .passo{position:relative;z-index:1}
+  @keyframes flui{to{background-position:-200% 0}}
+
+  @media (max-width:900px){
+    .cad{grid-template-columns:1fr}
+    .cad-lista{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory}
+    .cad-lista button{flex:0 0 78%;scroll-snap-align:start}
+    .no{width:100%}
+    .no:nth-child(odd){margin-left:0}
+    .cad-fluxo{padding:20px;min-height:0}
+    .baralho.on .carta{transform:translate(calc(var(--i)*10px),calc(var(--i)*102px)) scale(1)}
+    .passos::before{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .shapes i,.cad-fluxo .luz,.passos::before{animation:none}
+    .rv{opacity:1;transform:none;transition:none}
+    .cad-lista button::after{display:none}
+  }
+  @media print{.rv{opacity:1;transform:none}.shapes{display:none}}
 </style>
 </head>
 <body>
-<div class="shapes" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5"></i><i class="s6"></i><i class="s7"></i><i class="s8"></i><i class="s9"></i><i class="s10"></i></div>
+<div class="shapes" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i><b class="spot"></b></div>
 
 <header class="topo">
   <div class="wrap">
@@ -944,7 +1063,7 @@
     <p class="intro">Porta é a página onde o cliente faz alguma coisa: pede proposta, entra no sistema ou responde um questionário.</p>
 
     <div class="portas7">
-      <a class="pt" style="--c:var(--navy)" href="https://immfernanda.github.io/appeprotege/autovenda/" target="_blank" rel="noopener">
+      <a class="pt" style="--c:#001B4A" href="https://immfernanda.github.io/appeprotege/autovenda/" target="_blank" rel="noopener">
         <b>Autovenda</b>
         <p>O dono de 2 a 20 funcionários coloca o CNPJ e recebe a proposta sem reunião.</p>
         <span class="pt-st on">No ar · abrir →</span>
@@ -969,7 +1088,7 @@
 
     <h3 class="tit-bloco">Qual problema do cliente leva para qual página</h3>
     <p class="intro" style="font-size:16px">A gente não posta sobre exame. Posta sobre o problema que o RH e o dono vivem, e mostra onde a eProtege resolve.</p>
-    <div class="rotas7" id="rotas7"></div>
+    <div class="cad"><div class="cad-lista" role="tablist" aria-label="Problemas do cliente"></div><div class="cad-fluxo" role="tabpanel" aria-live="polite"></div></div>
   </div>
 </section>
 
@@ -987,14 +1106,11 @@
 
     <h3 class="tit-bloco">Quantas visitas a página precisa para fechar 10 contratos</h3>
     <div class="conta7">
-      <div class="funil7">
-        <div class="f7" style="--w:100%;--c:var(--navy)"><b>420</b><span>visitas na LP</span></div>
-        <em>30% começam o simulador</em>
-        <div class="f7" style="--w:62%;--c:var(--azul)"><b>125</b><span>simulam</span></div>
-        <em>20% pedem contrato</em>
-        <div class="f7" style="--w:36%;--c:var(--turq)"><b>25</b><span>pedem contrato</span></div>
-        <em>40% assinam</em>
-        <div class="f7" style="--w:18%;--c:var(--amarelo);--t:var(--navy)"><b>10</b><span>assinam</span></div>
+      <div class="baralho" aria-label="Funil: 420 visitas, 125 simulam, 25 pedem contrato, 10 assinam">
+        <div class="carta" style="--i:0"><b>420</b><span>visitas na página de autovenda</span></div>
+        <div class="carta" style="--i:1"><b>125</b><span>começam o simulador · <em>30% das visitas</em></span></div>
+        <div class="carta" style="--i:2"><b>25</b><span>pedem o contrato · <em>20% de quem simula</em></span></div>
+        <div class="carta ult" style="--i:3"><b>10</b><span>assinam · <em>40% de quem pede</em></span></div>
       </div>
       <div class="conta-txt">
         <p>Começa pela meta de 10 contratos e volta até as visitas. As taxas ainda são estimadas: viram números reais na semana 2, com os dados do GA4 e do GTM da autovenda.</p>
@@ -1012,13 +1128,13 @@
     <p class="intro">R$ 1.500 por mês em três passos: a pessoa conhece a eProtege, considera, e volta para fechar.</p>
 
     <div class="split7">
-      <div style="flex:60;background:var(--navy)"><b>R$ 900</b>Google</div>
+      <div style="flex:60;background:#001B4A"><b>R$ 900</b>Google</div>
       <div style="flex:20;background:var(--azul)"><b>R$ 300</b>Meta</div>
       <div style="flex:20;background:var(--turq)"><b>R$ 300</b>Remarketing</div>
     </div>
 
     <div class="passos">
-      <article class="passo" style="--c:var(--navy)">
+      <article class="passo" style="--c:#001B4A">
         <h3><em style="color:var(--navy)">1</em> Google: aparecer para quem pesquisa a dúvida</h3>
         <b class="ps-v">R$ 900</b>
         <p>É onde a gente aumenta a consciência da marca na hora certa: quando o dono ou o RH digita uma dúvida. Não só “exame admissional”, mas também “o que é NR 01” e “contratei meu primeiro funcionário”. Quem pesquisa isso ainda não sabe que precisa da eProtege, e passa a conhecer.</p>
@@ -1063,8 +1179,23 @@
     <h3 class="tit-bloco">O que fazer com os anúncios nos primeiros 90 dias</h3>
     <p class="intro" style="font-size:16px">Nas duas primeiras semanas a gente só observa. Depois corta, depois aumenta, e no fim decide.</p>
     <div class="semanas" aria-hidden="true"><span style="flex:2;background:var(--navy)"></span><span style="flex:4;background:var(--azul)"></span><span style="flex:4;background:var(--turq)"></span><span style="flex:2;background:var(--amarelo)"></span></div>
+    <div class="grafico" aria-label="Curva esperada de contratos por mês nas 12 semanas">
+      <svg viewBox="0 0 1200 240" role="img">
+        <defs><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2864B0" stop-opacity=".22"/><stop offset="1" stop-color="#2864B0" stop-opacity="0"/></linearGradient></defs>
+        <line class="eixo" x1="0" y1="210" x2="1200" y2="210"/><line class="eixo" x1="200" y1="10" x2="200" y2="210"/><line class="eixo" x1="600" y1="10" x2="600" y2="210"/><line class="eixo" x1="1000" y1="10" x2="1000" y2="210"/>
+        <line class="mira" x1="0" y1="30" x2="1200" y2="30"/><text class="txt" x="1196" y="22" text-anchor="end">mira do ano: 20 contratos por mês</text>
+        <path class="area" fill="url(#gArea)" d="M0,210 L200,200 L600,150 L1000,110 L1200,90 L1200,210 Z"/>
+        <path class="seg" stroke="#001B4A" d="M0,210 L200,200" style="filter:drop-shadow(0 0 5px rgba(0,27,74,.4))"/>
+        <path class="seg" stroke="#2864B0" d="M200,200 L600,150" style="filter:drop-shadow(0 0 6px rgba(40,100,176,.6))"/>
+        <path class="seg" stroke="#12B0B6" d="M600,150 L1000,110" style="filter:drop-shadow(0 0 6px rgba(18,176,182,.6))"/>
+        <path class="seg" stroke="#F4BB0E" d="M1000,110 L1200,90" style="filter:drop-shadow(0 0 6px #F4BB0E)"/>
+        <circle class="ponto" cx="200" cy="200" r="6"/><circle class="ponto" cx="600" cy="150" r="6"/><circle class="ponto" cx="1000" cy="110" r="6"/><circle class="ponto" cx="1200" cy="90" r="7"/>
+        <text class="txt" x="600" y="138" text-anchor="middle">6</text><text class="txt" x="1000" y="98" text-anchor="middle">10</text><text class="txt" x="1200" y="78" text-anchor="end">12</text>
+      </svg>
+      <div class="grafico-leg"><span>Contratos por mês que a gente espera ver em cada fase. É meta, não dado real: vira dado na semana 2.</span><span>Passe o mouse numa fase para ver o trecho dela.</span></div>
+    </div>
     <div class="dias90">
-      <div class="d90" style="flex:2;--c:var(--navy)"><i>Semanas 1 e 2</i><b>Só observar</b>
+      <div class="d90" style="flex:2;--c:#001B4A"><i>Semanas 1 e 2</i><b>Só observar</b>
         <p><strong>Fazer:</strong> não mexer nos anúncios, o Google e o Meta estão aprendendo.</p>
         <p><strong>Olhar:</strong> custo por clique e quem começa o simulador.</p>
         <p><strong>Passa quando:</strong> tiver 14 dias de dados.</p></div>
@@ -1270,7 +1401,7 @@
   <div class="wrap">
     <h2 class="gig">Feiras, congressos e encontros em que a eProtege vai estar em 2027.</h2>
     <div class="niveis">
-      <span><i style="background:var(--navy)"></i><b>Estande</b></span>
+      <span><i style="background:#001B4A"></i><b>Estande</b></span>
       <span><i style="background:var(--turq)"></i><b>Visita ou palestra</b></span>
       <span><i style="background:var(--amarelo)"></i><b>Próprio</b>, organizado pela eProtege</span>
     </div>
@@ -1281,8 +1412,8 @@
       <li style="--c:var(--turq)"><span class="e-q">A partir de 09/07</span><b>Conecta PR 2027</b><a href="https://sebraepr.com.br/?p=511839" target="_blank" rel="noopener">Site →</a></li>
       <li style="--c:var(--turq)"><span class="e-q">10 a 12/08</span><b>CONARH 2027</b><a href="https://conarh.org.br/saude/" target="_blank" rel="noopener">Site →</a></li>
       <li style="--c:var(--turq)"><span class="e-q">24 a 26/08</span><b>Expo Proteção 2027</b><a href="https://expoprotecao.com.br/" target="_blank" rel="noopener">Site →</a></li>
-      <li style="--c:var(--navy)"><span class="e-q">20 a 22/10</span><b>2º CONPAREST</b><a href="https://conparest.com.br/" target="_blank" rel="noopener">Site →</a></li>
-      <li style="--c:var(--navy)"><span class="e-q">Outubro</span><b>CONPARH 2027</b><span class="e-sem">Data a confirmar</span></li>
+      <li style="--c:#001B4A"><span class="e-q">20 a 22/10</span><b>2º CONPAREST</b><a href="https://conparest.com.br/" target="_blank" rel="noopener">Site →</a></li>
+      <li style="--c:#001B4A"><span class="e-q">Outubro</span><b>CONPARH 2027</b><span class="e-sem">Data a confirmar</span></li>
       <li style="--c:var(--turq)"><span class="e-q">Novembro</span><b>RH Conexões 2027</b><a href="https://rolebom.com/en/curitiba/events/rh-conexoes-2027" target="_blank" rel="noopener">Site →</a></li>
       <li style="--c:var(--turq)"><span class="e-q">Ano todo</span><b>CEASA e sindicatos</b><span class="e-sem">Curitiba</span></li>
     </ul>
@@ -1607,14 +1738,87 @@ mostrar(new Date().getFullYear()===2027 ? new Date().getMonth() : 0);
     {t:'O funcionário tem dor nas costas e a empresa não tem a AEP que a NR 17 pede',d:'Cadeira, tela, peso, ritmo. A NR-17 pede a AEP e a maioria das empresas nem sabe o que é.',c:['Reel no Instagram','LinkedIn','Anúncio no Google'],p:'aep',o:'Avaliação Ergonômica Preliminar'},
     {t:'O dono de empresa pequena não sabe o que é obrigatório e não tem tempo para reunião',d:'O que é obrigatório de verdade para quem tem 2 a 20 funcionários, e quanto custa não ter.',c:['Reel no Instagram','Anúncio no Meta e no Google'],p:'auto',o:'Proposta pela LP, sem reunião'}
   ];
-  const el=document.getElementById('rotas7');
-  if(!el) return;
-  const nome={auto:'Autovenda',app:'eProtege Hub',psi:'Psicossocial',aep:'AEP'};
-  el.insertAdjacentHTML('beforeend', R.map(r=>`<div class="r7">
-      <div><h4>${r.t}</h4><p>${r.d}</p></div>
-      <div class="r7-can">${r.c.join(' · ')}</div>
-      <div class="r7-fim${r.p==='aep'?' esc':''}" style="--c:${COR[r.p]}"><b>${nome[r.p]}</b><small>${r.o}</small></div>
-    </div>`).join(''));
+  return;
+})();
+</script>
+<script>
+/* v10: fundo que segue o mouse, cadência, baralho, gráfico e aparecer ao rolar */
+(function(){
+  const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const sh = document.querySelector('.shapes');
+  if (sh && !calmo){ let f=0; addEventListener('pointermove',e=>{ if(f) return; f=requestAnimationFrame(()=>{ sh.style.setProperty('--mx',e.clientX+'px'); sh.style.setProperty('--my',e.clientY+'px'); f=0; }); },{passive:true}); }
+
+  // aparecer ao rolar
+  const alvos = document.querySelectorAll('section h2, .tit-bloco, .cmp, .portas7 .pt, .cad, .conta7, .split7, .passo, .grafico, .d90, .oferta7, .jornada li, .gd-nums, .motivos, .conta, .ritmo, .mes-v5, .fases > div, .produto, .quadro, .perguntas, .multiplica, .ev7, .assinatura');
+  const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{rootMargin:'0px 0px -8% 0px'});
+  alvos.forEach((el,i)=>{ el.classList.add('rv'); io.observe(el); });
+
+  // baralho e gráfico entram quando aparecem
+  const io2 = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io2.unobserve(e.target);} }),{threshold:.35});
+  document.querySelectorAll('.baralho,.grafico').forEach(el=>io2.observe(el));
+
+  // passar o mouse numa fase acende o trecho da curva
+  const g = document.querySelector('.grafico');
+  document.querySelectorAll('.d90').forEach((d,i)=>{
+    d.addEventListener('mouseenter',()=>{ g.classList.add('foco'); g.querySelectorAll('.seg').forEach((s,k)=>s.classList.toggle('on',k===i)); });
+    d.addEventListener('mouseleave',()=>g.classList.remove('foco'));
+  });
+})();
+
+/* cadência: do problema até a página */
+(function(){
+  const COR={auto:'#001B4A',app:'#2864B0',psi:'#12B0B6',aep:'#F4BB0E'};
+  const NOME={auto:'Autovenda',app:'eProtege Hub',psi:'Psicossocial',aep:'AEP'};
+  const R=[
+    {t:'O RH recebe atestado, pedido e reclamação pelo WhatsApp e perde o controle',c:'Episódio do RH Perguntou no YouTube, Reel no Instagram e post no LinkedIn',p:'app',o:'Documentos e atestados num lugar só, no Hub'},
+    {t:'O funcionário se afasta pelo INSS e o RH não sabe o que fazer na volta',c:'Episódios do RH Perguntou e LinkedIn do Amauri',p:'app',o:'Atestados e exame de retorno controlados no sistema'},
+    {t:'A terceirizada se acidenta dentro da empresa e a conta fica com o cliente',c:'Quem Trabalha numa indústria, LinkedIn e anúncio para empresa grande',p:'app',o:'Gestão de Terceiros no Hub'},
+    {t:'A NR 01 passou a cobrar saúde mental e a empresa não sabe por onde começar',c:'YouTube, Reel, anúncio no Google e no Meta e palestra de SIPAT',p:'psi',o:'Questionário e painel de riscos psicossociais'},
+    {t:'O gestor cobra demais, vira assédio e o RH só descobre na denúncia',c:'RH Perguntou de agosto, palestras nas SIPATs e LinkedIn',p:'psi',o:'Psicossocial, Canal de Denúncias e palestra'},
+    {t:'O funcionário tem dor nas costas e a empresa não tem a AEP que a NR 17 pede',c:'Reel no Instagram, LinkedIn e anúncio no Google',p:'aep',o:'Avaliação Ergonômica Preliminar'},
+    {t:'O dono de empresa pequena não sabe o que é obrigatório e não tem tempo para reunião',c:'Reel no Instagram e anúncio no Meta e no Google',p:'auto',o:'Proposta pela página de autovenda, sem reunião'}
+  ];
+  const lista=document.querySelector('.cad-lista'), fluxo=document.querySelector('.cad-fluxo');
+  if(!lista||!fluxo) return;
+  const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const T=7000; let atual=0, timer=null, parado=calmo;
+  lista.style.setProperty('--t',T+'ms');
+  lista.innerHTML=R.map((r,i)=>`<button role="tab" aria-selected="false" style="--c:${COR[r.p]}"><i></i><span>${r.t}</span></button>`).join('');
+  const bts=[...lista.children];
+  if(parado) lista.classList.add('parado');
+
+  function linhas(){
+    const svg=fluxo.querySelector('svg'), nos=[...fluxo.querySelectorAll('.no')];
+    const b=fluxo.getBoundingClientRect(); let d='';
+    for(let k=0;k<nos.length-1;k++){
+      const a=nos[k].getBoundingClientRect(), c=nos[k+1].getBoundingClientRect();
+      const x1=a.left+a.width/2-b.left, y1=a.bottom-b.top, x2=c.left+c.width/2-b.left, y2=c.top-b.top, my=(y1+y2)/2;
+      d+=`M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2} `;
+    }
+    svg.querySelectorAll('path').forEach(p=>p.setAttribute('d',d));
+  }
+  function mostrar(i){
+    atual=i; const r=R[i];
+    bts.forEach((b,k)=>{ b.setAttribute('aria-selected',k===i); b.tabIndex=k===i?0:-1; });
+    // reinicia a barrinha de tempo
+    const b=bts[i]; b.style.animation='none'; b.offsetHeight; b.style.animation='';
+    fluxo.classList.remove('vivo');
+    fluxo.innerHTML=`<svg aria-hidden="true"><defs><linearGradient id="gLuz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2864B0"/><stop offset="1" stop-color="#12B0B6"/></linearGradient></defs><path class="base"/><path class="luz"/></svg>
+      <div class="no"><i>1</i><div><h4>O problema</h4><p>${r.t}</p></div></div>
+      <div class="no"><i>2</i><div><h4>Onde a pessoa vê o conteúdo</h4><p>${r.c}</p></div></div>
+      <div class="no"><i>3</i><div><h4>Para qual página vai</h4><p><span class="pg" style="--c:${COR[r.p]}">${NOME[r.p]}</span></p></div></div>
+      <div class="no fim"><i>4</i><div><h4>O que a eProtege resolve</h4><p>${r.o}</p></div></div>
+      <span class="cad-nota">${i+1} de ${R.length}${parado?'':' · troca sozinho'}</span>`;
+    requestAnimationFrame(()=>{ linhas(); fluxo.classList.add('vivo'); });
+  }
+  function rodar(){ clearTimeout(timer); if(parado) return; timer=setTimeout(()=>{ mostrar((atual+1)%R.length); rodar(); },T); }
+  function parar(){ parado=true; clearTimeout(timer); lista.classList.add('parado'); }
+  bts.forEach((b,i)=>b.addEventListener('click',()=>{ parar(); mostrar(i); }));
+  lista.addEventListener('keydown',e=>{ const k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key]; if(!k) return; e.preventDefault(); parar(); const n=(atual+k+R.length)%R.length; mostrar(n); bts[n].focus(); });
+  addEventListener('resize',linhas);
+  // só começa a trocar quando a pessoa chega na parte
+  new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting){ rodar(); o.disconnect(); } },{threshold:.3}).observe(fluxo);
+  mostrar(0);
 })();
 </script>
 </body>
