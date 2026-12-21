@@ -41,6 +41,7 @@ s{color:#8a9bb0}
 .res b{font-size:22px;font-weight:800}
 .res b em{font-style:normal;color:var(--yellow)}
 .note{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:10px}
+.t1 td{padding:5px 6px}.t1 td.pl{vertical-align:top;padding-top:8px;border-right:1px solid var(--line)}
 .foot{grid-column:1/-1;background:var(--bg2);border-radius:12px;padding:14px 18px;font-size:13px;color:var(--muted);line-height:1.55}
 .foot b{color:var(--fg)}
 </style></head><body>
@@ -54,16 +55,21 @@ s{color:#8a9bb0}
   <h2>A BASE DE PREÇOS HOJE</h2>
 
   <div class="card">
-    <h3><span class="n">1</span>Planos (os documentos vêm dentro deles) <span class="tag fict">VALORES FICTÍCIOS</span></h3>
-    <div class="src">Valor da parcela mensal, conforme a atividade e o número de funcionários</div>
-    <table>
-      <tr><th rowspan="2">Plano</th><th colspan="4">Escritório, comércio ou serviços</th><th colspan="4">Obra, indústria, oficina ou saúde</th></tr>
-      <tr><th>2 a 5</th><th>6 a 10</th><th>11 a 15</th><th>16 a 20</th><th>2 a 5</th><th>6 a 10</th><th>11 a 15</th><th>16 a 20</th></tr>
-      <tr><td class="pl">Básico<small>PGR, PCMSO, exames e ASO, eSocial</small></td><td>89</td><td>129</td><td>159</td><td>189</td><td>109</td><td>159</td><td>199</td><td>239</td></tr>
-      <tr><td class="pl">Essencial<small>Básico + psicossocial NR 01, LTCAT, PPP</small></td><td>149</td><td>199</td><td>249</td><td>289</td><td>179</td><td>239</td><td>289</td><td>339</td></tr>
-      <tr><td class="pl">Consultoria<small>Essencial + técnico presencial</small></td><td colspan="8" style="color:var(--muted)">Sem preço na LP: proposta sob medida com a equipe</td></tr>
+    <h3><span class="n">1</span>Planos (os documentos vêm dentro deles) <span class="tag conf">PLANILHA DO AMAURI</span></h3>
+    <div class="src">Valor do ANO (R$), pelo grau de risco da NR 04 e pelo número de funcionários</div>
+    <table class="t1">
+      <tr><th>Plano</th><th>Funcionários</th><th>Grau 1</th><th>Grau 2</th><th>Grau 3</th><th>Grau 4</th></tr>
+<tr><td class="pl" rowspan="4">Básico<small>PGR, PCMSO, LTCAT ou ausência de risco, ASO, eSocial</small></td><td>1 a 5</td><td>1.317,17</td><td>1.435,75</td><td>2.536,80</td><td>2.790,89</td></tr>
+<tr><td>6 a 10</td><td>2.024,53</td><td>2.193,92</td><td>3.167,93</td><td>3.464,37</td></tr>
+<tr><td>11 a 15</td><td>3.036,80</td><td>3.290,89</td><td>3.799,06</td><td>4.137,85</td></tr>
+<tr><td>16 a 20</td><td>4.049,06</td><td>4.387,85</td><td>4.811,33</td><td>5.234,81</td></tr>
+<tr><td class="pl" rowspan="4">Essencial<small>Básico + psicossocial NR 01 + PPP</small></td><td>1 a 5</td><td>2.217,17</td><td>2.335,75</td><td>3.436,80</td><td>3.690,89</td></tr>
+<tr><td>6 a 10</td><td>3.274,53</td><td>3.443,92</td><td>4.417,93</td><td>4.714,37</td></tr>
+<tr><td>11 a 15</td><td>4.636,80</td><td>4.890,89</td><td>5.399,06</td><td>5.737,85</td></tr>
+<tr><td>16 a 20</td><td>6.049,06</td><td>6.387,85</td><td>6.811,33</td><td>7.234,81</td></tr>
+      <tr><td class="pl">Consultoria<small>Essencial + técnico presencial</small></td><td colspan="5" style="color:var(--muted);text-align:center">Sem preço na LP: proposta sob medida com a equipe</td></tr>
     </table>
-    <p class="note">Mais de 20 funcionários: não mostra preço, vai para proposta com a equipe.</p>
+    <p class="note">O grau vem do CNAE do CNPJ. Sem CNPJ, o cliente escolhe a atividade: escritório, comércio ou serviços usa o grau 2; obra, indústria, oficina ou saúde usa o grau 3. Mais de 20 funcionários: proposta com a equipe.</p>
   </div>
 
   <div class="card">
@@ -95,9 +101,9 @@ s{color:#8a9bb0}
 <section>
   <h2>COMO A LP CALCULA O VALOR FINAL</h2>
   <div class="flow">
-    <div class="step"><span class="n">1</span><div><b>Busca a parcela do plano</b><p>Na tabela 1, pelo plano escolhido, pela atividade e pela faixa de funcionários.</p></div></div>
+    <div class="step"><span class="n">1</span><div><b>Busca o valor do ano do plano</b><p>Na tabela 1, pelo plano escolhido, pelo grau de risco da empresa e pela faixa de funcionários.</p></div></div>
     <div class="arrow">▼</div>
-    <div class="step"><span class="n">2</span><div><b>Calcula o total do ano</b><p>Parcela vezes 12, mais o preço “por” de cada treinamento vezes a quantidade.</p><span class="formula">total = parcela × 12 + Σ (treinamento × qtd)</span></div></div>
+    <div class="step"><span class="n">2</span><div><b>Calcula o total do ano</b><p>Valor do ano do plano, mais o preço “por” de cada treinamento vezes a quantidade.</p><span class="formula">total = valor do ano + Σ (treinamento × qtd)</span></div></div>
     <div class="arrow">▼</div>
     <div class="step"><span class="n">3</span><div><b>Calcula a ativação (entrada)</b><p>5% do total do ano, com mínimo de R$ 100.</p><span class="formula">ativação = máx(5% do total, R$ 100)</span></div></div>
     <div class="arrow">▼</div>
@@ -107,18 +113,17 @@ s{color:#8a9bb0}
   </div>
 
   <div class="ex">
-    <h3>EXEMPLO: Essencial, escritório, 6 a 10 funcionários, 5 pessoas na Brigada</h3>
-    <div class="row"><span>Parcela do plano (tabela 1)</span><span>R$ 199</span></div>
-    <div class="row"><span>Plano no ano: 199 × 12</span><span>R$ 2.388</span></div>
-    <div class="row"><span>Brigada: 5 × R$ 90</span><span>R$ 450</span></div>
-    <div class="row"><span><b>Total do ano</b></span><span>R$ 2.838</span></div>
-    <div class="row"><span>5% do total (acima do mínimo de R$ 100)</span><span>R$ 142</span></div>
-    <div class="row"><span>Parcelas: (2.838 − 142) ÷ 12 = 224,66 → sem centavos</span><span>R$ 224</span></div>
-    <div class="row"><span>Ativação: 2.838 − (224 × 12)</span><span>R$ 150</span></div>
-    <div class="res"><small>O cliente vê na tela</small><b>Ativação R$ 150 + <em>12x de R$ 224</em></b></div>
+    <h3>EXEMPLO: Essencial, grau de risco 2, 6 a 10 funcionários, 5 pessoas na Brigada</h3>
+    <div class="row"><span>Valor do ano do plano (tabela 1)</span><span>R$ 3.443,92</span></div>
+    <div class="row"><span>Brigada: 5 × R$ 90</span><span>R$ 450,00</span></div>
+    <div class="row"><span><b>Total do ano</b></span><span>R$ 3.893,92</span></div>
+    <div class="row"><span>5% do total (acima do mínimo de R$ 100)</span><span>R$ 195</span></div>
+    <div class="row"><span>Parcelas: (3.893,92 − 195) ÷ 12 = 308,24 → sem centavos</span><span>R$ 308</span></div>
+    <div class="row"><span>Ativação: 3.893,92 − (308 × 12)</span><span>R$ 197,92</span></div>
+    <div class="res"><small>O cliente vê na tela</small><b>Ativação R$ 197,92 + <em>12x de R$ 308</em></b></div>
   </div>
 </section>
 
-<div class="foot"><b>O que precisamos da planilha do Amauri:</b> a LP não cobra documento por documento, ela cobra um <b>plano fechado</b> por atividade e faixa de funcionários (tabela 1). Se a planilha tiver preço por documento (PGR, PCMSO, LTCAT…), precisamos converter para essa tabela de parcelas ou mudar o cálculo. Para os treinamentos, basta o preço cheio (“de”) e o preço fechando junto (“por”) de cada um.</div>
+<div class="foot"><b>O que mudou com a planilha do Amauri:</b> o preço agora sai pelo <b>grau de risco (1 a 4)</b> e não mais por “menor ou maior risco”; a primeira faixa passou a ser <b>1 a 5 funcionários</b>; o <b>LTCAT (ou ausência de risco)</b> foi para o Básico, e o Essencial ficou Básico + psicossocial NR 01 + PPP. O total do ano é o valor da planilha; a ativação de 5% sai dele, e o resto vai em 12 parcelas.</div>
 </main>
 </body></html>
