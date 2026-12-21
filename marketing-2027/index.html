@@ -485,6 +485,173 @@
     .rota{padding:26px 22px}
     .caminho,.canais-linha{grid-template-columns:1fr}
   }
+
+  /* ===== v7: página mais curta, uma ideia por dobra ===== */
+  .v7-tag{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--turq);margin-bottom:14px}
+  .sub{margin-top:72px}
+
+  /* virada */
+  .cmp{margin-top:44px;border-top:3px solid var(--navy)}
+  .cmp-lin{display:grid;grid-template-columns:200px 1fr 1fr;border-bottom:1px solid var(--linha)}
+  .cmp-lin > *{padding:16px 20px;font-size:15.5px}
+  .cmp-lin > b{padding-left:0;color:var(--navy);font-size:14px;align-self:center}
+  .cmp-outra{background:var(--fundo);color:#7A8A9C}
+  .cmp-nos{background:var(--navy);color:#fff;font-weight:700;position:relative;padding-left:46px!important}
+  .cmp-nos::before{content:"✓";position:absolute;left:20px;top:16px;color:var(--amarelo);font-weight:900}
+  .cmp-cab > *{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+  .cmp-cab .cmp-nos{padding-left:20px!important}
+  .cmp-cab .cmp-nos::before{display:none}
+  .cmp-cab .cmp-nos img{height:26px;display:block}
+  .cmp-cab .cmp-outra{color:var(--cinza);align-self:stretch;display:flex;align-items:center}
+  .cmp-lin:not(.cmp-cab) .cmp-nos{border-top:1px solid rgba(255,255,255,.12)}
+  .assinatura{margin-top:40px;font-size:clamp(24px,3vw,36px);font-weight:900;line-height:1.15;color:var(--navy);letter-spacing:-.02em;max-width:820px;border-left:8px solid var(--amarelo);padding-left:22px}
+
+  /* portas */
+  .portas7{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+  .pt{display:flex;flex-direction:column;border:1px solid var(--linha);border-top:6px solid var(--c);padding:24px 22px 20px;text-decoration:none;color:var(--texto);background:#fff;transition:transform .15s,box-shadow .15s}
+  a.pt:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,27,74,.12)}
+  .pt-pub{font-size:12.5px;font-weight:700;color:var(--cinza);min-height:34px}
+  .pt b{font-size:26px;font-weight:900;color:var(--navy);line-height:1.05;letter-spacing:-.02em;margin-top:10px}
+  .pt p{font-size:14.5px;color:var(--cinza);margin-top:10px;flex:1}
+  .pt-st{margin-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800;color:#7A8A9C;text-transform:uppercase;letter-spacing:.04em}
+  .pt-st::before{content:"";width:8px;height:8px;border-radius:50%;background:#B8C4D2;margin-right:8px}
+  .pt-st.on{color:var(--verde)}
+  .pt-st.on::before{background:var(--verde)}
+  .pt-st i{margin-left:auto;font-style:normal;color:var(--navy);text-transform:none;letter-spacing:0;font-size:14px;border-bottom:2px solid var(--amarelo)}
+  .rotas7{margin-top:28px;border-top:3px solid var(--navy)}
+  .r7-cab,.r7{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;align-items:center}
+  .r7-cab{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--cinza);padding:12px 0}
+  .r7{padding:18px 0;border-top:1px solid var(--linha);position:relative}
+  .r7 h4{font-size:17px}
+  .r7 h4 + p{font-size:13.5px;color:var(--cinza);margin-top:3px}
+  .r7-can{display:flex;flex-wrap:wrap;gap:6px;position:relative}
+  .r7-can span{font-size:12.5px;font-weight:600;padding:4px 10px;background:var(--fundo);color:var(--navy)}
+  .r7-fim{display:flex;flex-direction:column;padding:12px 16px;background:var(--c);color:#fff;position:relative}
+  .r7-fim::before{content:"→";position:absolute;left:-24px;top:50%;transform:translateY(-50%);color:var(--c);font-weight:900;font-size:18px}
+  .r7-fim b{font-size:15px}
+  .r7-fim small{font-size:12.5px;opacity:.9}
+  .r7-fim.esc{color:var(--navy)}
+
+  /* pequena empresa */
+  .pq-cab{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end}
+  .conta7{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;margin-top:52px;padding-top:36px;border-top:6px solid var(--navy);align-items:start}
+  .conta7 > div > p{margin-top:12px;color:var(--cinza)}
+  .custo{margin-top:28px;padding:22px;background:var(--fundo);border-left:6px solid var(--amarelo)}
+  .custo b{display:block;font-size:34px;font-weight:900;color:var(--navy);line-height:1}
+  .custo span{display:block;font-size:14px;color:var(--cinza);margin-top:8px}
+  .funil7{display:flex;flex-direction:column;align-items:center}
+  .f7{width:var(--w);min-width:130px;background:var(--c);color:var(--t,#fff);padding:14px 18px;display:flex;align-items:baseline;justify-content:center;gap:10px}
+  .f7 b{font-size:32px;font-weight:900;line-height:1}
+  .f7 span{font-size:14px;font-weight:600}
+  .funil7 em{font-style:normal;font-size:13px;font-weight:700;color:var(--cinza);padding:6px 0}
+  .funil7 em::before{content:"↓ "}
+
+  /* como a campanha funciona */
+  .cf{background:var(--fundo)}
+  .split7{display:flex;height:58px;color:#fff;font-size:13.5px;margin-top:36px}
+  .split7 div{padding:9px 14px}
+  .split7 b{display:block;font-size:18px}
+  .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+  .passo{background:#fff;padding:28px 26px;border-top:6px solid var(--c)}
+  .ps-n{font-size:13px;font-weight:800;color:var(--c);text-transform:uppercase;letter-spacing:.05em}
+  .passo h3{font-size:28px;margin-top:6px}
+  .ps-v{display:block;font-size:40px;font-weight:900;color:var(--navy);line-height:1;margin-top:10px}
+  .passo > p{font-size:15px;color:var(--cinza);margin-top:14px}
+  .passo details{margin-top:18px;border-top:1px solid var(--linha);padding-top:12px}
+  .passo summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--navy);list-style:none}
+  .passo summary::-webkit-details-marker{display:none}
+  .passo summary::after{content:" +";color:var(--turq)}
+  .passo details[open] summary::after{content:" −"}
+  .ps-lista{list-style:none;margin-top:10px}
+  .ps-lista li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--linha);font-size:14.5px;font-weight:700;color:var(--navy)}
+  .ps-lista small{display:block;font-weight:500;color:var(--cinza);font-size:13px;margin-top:2px}
+  .ps-lista b{white-space:nowrap}
+  .ps-nota{font-size:13px;color:var(--cinza);margin-top:10px}
+  .dias90{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+  .d90{background:#fff;border-top:8px solid var(--c);padding:24px 22px;position:relative}
+  .d90:not(:last-child)::after{content:"";position:absolute;right:-13px;top:40px;width:0;height:0;border-left:10px solid var(--c);border-top:9px solid transparent;border-bottom:9px solid transparent;z-index:1}
+  .d90 i{display:block;font-style:normal;font-size:13px;font-weight:800;color:var(--cinza)}
+  .d90 b{display:block;font-size:30px;font-weight:900;color:var(--navy);letter-spacing:-.02em;margin:4px 0 14px}
+  .d90 p{font-size:14px;color:var(--texto);padding:10px 0;border-top:1px solid var(--linha)}
+  .d90 p span{display:block;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--turq);margin-bottom:2px}
+  .semanas{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:16px}
+  .semanas span{height:10px;background:var(--c)}
+
+  /* média e grande */
+  .gd{background:var(--navy);color:#fff;border-bottom:0}
+  .gd h2{color:#fff}
+  .gd .intro{color:#C9D6E8}
+  .gd .v7-tag{color:var(--amarelo)}
+  .oferta7{margin-top:36px;background:var(--amarelo);color:var(--navy);padding:26px 30px;display:flex;gap:24px;align-items:center}
+  .oferta7 span{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;border-right:2px solid var(--navy);padding-right:24px}
+  .oferta7 b{font-size:clamp(20px,2.4vw,28px);font-weight:900;line-height:1.2}
+  .jornada{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:44px;counter-reset:j}
+  .jornada li{border-top:2px solid rgba(255,255,255,.3);padding-top:18px;position:relative}
+  .jornada i{position:absolute;top:-17px;left:0;width:32px;height:32px;border-radius:50%;background:var(--turq);color:#fff;font-style:normal;font-weight:900;display:grid;place-items:center;font-size:15px}
+  .jornada b{display:block;font-size:22px;font-weight:900;margin-top:14px}
+  .jornada p{font-size:14.5px;color:#C9D6E8;margin-top:6px}
+  .gd-nums{display:grid;grid-template-columns:1fr 1fr 1.3fr;margin-top:48px;border-top:1px solid rgba(255,255,255,.3)}
+  .gd-nums div{padding:22px 20px 0 0;font-size:14px;color:#C9D6E8}
+  .gd-nums b{display:block;font-size:40px;font-weight:900;color:var(--amarelo);line-height:1.1}
+
+  /* feed */
+  .fx{display:grid;grid-template-columns:1fr 300px;gap:64px;margin-top:40px;align-items:start}
+  .motivos{list-style:none;counter-reset:m;margin-bottom:32px}
+  .motivos li{counter-increment:m;position:relative;padding:18px 0 18px 56px;border-bottom:1px solid var(--linha);font-size:15.5px;color:var(--cinza)}
+  .motivos li::before{content:counter(m);position:absolute;left:0;top:16px;font-size:40px;font-weight:900;color:var(--turq);line-height:1}
+  .quadros.tres .ficha div{padding:14px 12px;font-size:13px}
+  .quadros.tres .ficha b{font-size:15px;white-space:nowrap}
+  .cmp-cab .cmp-nos b{color:var(--amarelo);font-size:15px;letter-spacing:.02em;text-transform:none}
+  .motivos b{color:var(--navy);font-size:17px}
+  .fone-feed{position:sticky;top:24px}
+  .ritmo{margin-top:0}
+  .mv-tit{display:flex;align-items:center;gap:18px}
+  .mv-tit button{width:56px;height:56px;flex:none;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:24px;cursor:pointer;font-family:inherit}
+  .mv-tit button:hover:not(:disabled){background:#fff;color:var(--navy)}
+  .mv-tit button:disabled{opacity:.25;cursor:default}
+
+  /* quadros */
+  .quadros.tres{grid-template-columns:repeat(3,1fr)}
+  .quadro .cab .nome{font-size:30px}
+  .quadro.novo .cab{color:var(--navy)}
+  .tag-novo{display:inline-block;font-size:11px;font-weight:800;background:var(--navy);color:#fff;padding:2px 8px;margin-bottom:10px;letter-spacing:.05em}
+  .pautas.tres{grid-template-columns:repeat(3,1fr)}
+  .perguntas{margin-top:36px;background:var(--fundo);padding:28px 30px;display:grid;grid-template-columns:260px 1fr;gap:28px}
+  .perguntas ol{padding-left:22px;font-size:15px;color:var(--navy);font-weight:600}
+  .perguntas li{margin:4px 0}
+  .perguntas p{font-size:14px;color:var(--cinza);margin-top:8px}
+
+  /* eventos */
+  .ev7{list-style:none;margin-top:28px;border-top:3px solid var(--navy);columns:2;column-gap:48px}
+  .ev7 li{display:grid;grid-template-columns:150px 1fr auto;gap:14px;align-items:center;padding:14px 0 14px 16px;border-bottom:1px solid var(--linha);position:relative;break-inside:avoid}
+  .ev7 li::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:5px;background:var(--c)}
+  .e-q{font-size:13.5px;font-weight:700;color:var(--azul)}
+  .ev7 b{color:var(--navy);font-size:15.5px}
+  .ev7 a{font-size:13px;font-weight:800;color:var(--navy);text-decoration:none;border:1px solid var(--navy);padding:5px 12px}
+  .ev7 a:hover{background:var(--navy);color:#fff}
+  .e-sem{font-size:12.5px;color:var(--cinza)}
+
+  @media (max-width:900px){
+    .cmp-lin{grid-template-columns:1fr 1fr}
+    .cmp-lin > b{grid-column:1/-1;padding:14px 0 6px}
+    .cmp-cab > span:first-child{display:none}
+    .portas7,.passos,.dias90,.jornada,.gd-nums,.quadros.tres,.pautas.tres{grid-template-columns:1fr}
+    .portas7{grid-template-columns:1fr 1fr}
+    .r7-cab{display:none}
+    .r7{grid-template-columns:1fr;gap:10px}
+    .r7-fim::before{display:none}
+    .pq-cab,.conta7,.fx,.perguntas{grid-template-columns:1fr}
+    .fone-feed{position:static;justify-self:center}
+    .d90::after{display:none}
+    .oferta7{flex-direction:column;align-items:flex-start;gap:10px}
+    .oferta7 span{border:0;padding:0}
+    .jornada{gap:40px}
+    .ev7{columns:1}
+    .ev7 li{grid-template-columns:1fr auto}
+    .ev7 .e-q{grid-column:1/-1}
+    .mv-tit button{width:44px;height:44px}
+  }
+  @media (max-width:560px){ .portas7{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -494,16 +661,13 @@
     <div class="topo-bar">
       <img src="logo-horizontal-branco.svg" alt="eProtege Saúde e Segurança do Trabalho">
       <nav>
-        <a href="#diagnostico">Análise</a>
-        <a href="#virada">Comunicação</a>
-        <a href="#ano">O ano</a>
+        <a href="#virada">Virada</a>
+        <a href="#portas">Portas</a>
+        <a href="#campanhas">Campanhas</a>
         <a href="#posts">Feed</a>
         <a href="#lancamento">Lançamento</a>
         <a href="#quadros">Quadros</a>
         <a href="#eventos">Eventos</a>
-        <a href="#acao">Ação</a>
-        <a href="#midia">Orgânico e pago</a>
-        <a href="#metas">Metas</a>
       </nav>
     </div>
   </div>
@@ -521,211 +685,248 @@
   <div class="wrap">
     <div class="metas metas-v5">
       <div><b>1</b><span>grande lançamento: o eProtege Hub, ao vivo em 28/04, Dia Mundial da Segurança e Saúde no Trabalho</span></div>
-      <div><b>2</b><span>quadros fixos no YouTube, com pautas que geram discussão</span></div>
+      <div><b>3</b><span>quadros fixos no YouTube, com pautas que geram discussão</span></div>
       <div><b>15</b><span>posts por mês: 2 conteúdos por semana mais as datas do calendário</span></div>
-      <div><b>36</b><span>vídeos no YouTube em 2027: 2 RH Perguntou e 1 Visita Técnica por mês</span></div>
+      <div><b>48</b><span>vídeos no YouTube em 2027: 2 RH Perguntou, 1 Visita Técnica e 1 Quem Trabalha por mês</span></div>
     </div>
   </div>
   </div>
   <div class="xadrez" aria-hidden="true"></div>
 </header>
 
-<!-- 01 -->
-<section id="diagnostico">
+<!-- 01 virada -->
+<section id="virada" class="v7">
   <div class="wrap">
-    <h2>O que eu analisei antes de pensar em 2027</h2>
-    <p class="intro">O diagnóstico da Meta e o benchmark de concorrentes, feitos em novembro, são o ponto de partida. Eles mostram onde a verba se perdeu e onde existe espaço livre.</p>
-    <div class="diag">
-      <div>
-        <div class="big-num">
-          <div><b>R$ 9.603</b><span>investidos no Meta entre nov/2025 e mai/2026</span></div>
-          <div class="alerta"><b>0</b><span>leads do Meta que chegaram a negociação</span></div>
-          <div class="alerta"><b>146 de 151</b><span>leads vieram da Audience Network, clique sem intenção</span></div>
-          <div><b>192</b><span>leads do Google na planilha, com 7 em negociação</span></div>
-        </div>
-        <p class="fonte">Fonte: diagnóstico Meta eProtege (18/11/2026) e planilha de leads do comercial.</p>
+    <span class="v7-tag">A virada</span>
+    <h2>Medicina do trabalho, só que diferente.</h2>
+    <p class="intro">Todo mundo faz exame, PGR e PCMSO. A eProtege faz isso e ainda organiza o resto: atestados, documentos, terceiros e NR 01 no celular do RH.</p>
+
+    <div class="cmp" role="table" aria-label="Medicina do trabalho qualquer comparada com a eProtege">
+      <div class="cmp-lin cmp-cab" role="row">
+        <span role="columnheader"></span>
+        <span class="cmp-outra" role="columnheader">Uma medicina do trabalho qualquer</span>
+        <span class="cmp-nos" role="columnheader"><b>eProtege</b></span>
       </div>
-      <ul class="achados">
-        <li><em>1</em><span><b>O Meta em Curitiba está quase vazio.</b> Só a Hult anuncia, e fala de conveniência. Ninguém mostra preço nem proposta na hora.</span></li>
-        <li><em>2</em><span><b>A NR-01 psicossocial é o assunto do momento.</b> Apto, SESI e Sebraetec falam dela. A eProtege tem a entrega mais simplificada: pelo celular.</span></li>
-        <li><em>3</em><span><b>A Apto ocupa a busca orgânica, não a mídia.</b> Conteúdo em vídeo e Google são o caminho para disputar quem pesquisa.</span></li>
-        <li><em>4</em><span><b>Nossas provas são as maiores do mercado local:</b> mais de 25 anos, mais de 750 clínicas, mais de 5 mil clientes, ASO no mesmo dia. Falta aparecer.</span></li>
-        <li><em>5</em><span><b>Demanda real não basta.</b> Quem já procura exame é pouca gente e compara preço. A visibilidade cria a demanda potencial: o dono e o RH que ainda não sabem que precisam.</span></li>
-      </ul>
+      <div class="cmp-lin" role="row"><b role="rowheader">Quando aparece</b><span class="cmp-outra" role="cell">Só quando precisa de exame ou laudo</span><span class="cmp-nos" role="cell">O ano todo, no celular do RH</span></div>
+      <div class="cmp-lin" role="row"><b role="rowheader">Como é comparada</b><span class="cmp-outra" role="cell">Pelo preço do exame</span><span class="cmp-nos" role="cell">Pelo tempo que poupa</span></div>
+      <div class="cmp-lin" role="row"><b role="rowheader">Documentos</b><span class="cmp-outra" role="cell">Entrega o papel e some</span><span class="cmp-nos" role="cell">Guarda e avisa quando vence</span></div>
+      <div class="cmp-lin" role="row"><b role="rowheader">Atestados e terceiros</b><span class="cmp-outra" role="cell">Não é com ela</span><span class="cmp-nos" role="cell">Gestão pelo eProtege Hub</span></div>
+      <div class="cmp-lin" role="row"><b role="rowheader">NR 01 psicossocial</b><span class="cmp-outra" role="cell">Proposta e reunião</span><span class="cmp-nos" role="cell">Questionário e painel pelo celular</span></div>
+      <div class="cmp-lin" role="row"><b role="rowheader">Atendimento</b><span class="cmp-outra" role="cell">Agenda para a semana que vem</span><span class="cmp-nos" role="cell">ASO no mesmo dia, mais de 750 clínicas</span></div>
     </div>
+
+    <p class="assinatura">“Medicina do trabalho que cuida de quem trabalha com você.”</p>
   </div>
 </section>
 
-<!-- 02 -->
-<section id="virada">
+<!-- 02 portas e assuntos -->
+<section id="portas">
   <div class="wrap">
-    <h2>Como faríamos a nova comunicação</h2>
-    <p class="intro">A SST continua sendo a base e a prova. O que muda é a promessa: a eProtege não entrega só papéis obrigatórios, ela organiza a vida do colaborador dentro da empresa.</p>
+    <span class="v7-tag">As portas</span>
+    <h2>Todo conteúdo termina numa porta.</h2>
+    <p class="intro">Porta é a página onde o cliente faz alguma coisa: pede proposta, entra no sistema ou responde um questionário. Todo post, vídeo e anúncio leva para uma delas.</p>
 
-    <div class="virada">
-      <div class="antes">
-        <h3>Como somos vistos hoje</h3>
-        <p>Fornecedor que aparece quando precisa de admissional, PGR ou PCMSO. Comparado por preço com qualquer clínica.</p>
-        <p class="frase">"A clínica do exame."</p>
-      </div>
-      <div class="seta">→</div>
-      <div class="depois">
-        <h3>Como queremos ser lembrados</h3>
-        <p>Parceira do RH e do dono que cuida do colaborador da admissão ao desligamento: saúde, segurança, documentos, atestados, terceiros e bem estar, num lugar só.</p>
-        <p class="frase">"Cuidamos de quem trabalha com você."</p>
-      </div>
-    </div>
-
-    <h3 class="sub">Quatro portas de entrada</h3>
-    <p class="fonte" style="font-size:14.5px">Todo conteúdo termina numa página onde a pessoa faz alguma coisa. Não é só exame: são quatro frentes, cada uma com seu público.</p>
-    <div class="portas">
-      <a class="porta p-auto" href="https://immfernanda.github.io/appeprotege/autovenda/" target="_blank" rel="noopener" data-p="auto">
+    <div class="portas7">
+      <a class="pt" style="--c:var(--navy)" href="https://immfernanda.github.io/appeprotege/autovenda/" target="_blank" rel="noopener">
+        <span class="pt-pub">Para o dono de 2 a 20 funcionários</span>
         <b>Autovenda</b>
-        <p>O dono de 2 a 20 funcionários coloca o CNPJ, escolhe o plano e recebe a proposta sem reunião.</p>
-        <span class="st">No ar · abrir →</span>
+        <p>Coloca o CNPJ, escolhe o plano e recebe a proposta sem reunião.</p>
+        <span class="pt-st on">No ar <i>Abrir →</i></span>
       </a>
-      <a class="porta p-app" href="https://immfernanda.github.io/appeprotege/" target="_blank" rel="noopener" data-p="app">
-        <b>Sistema eProtege</b>
-        <p>O RH vê documentos, atestados, terceiros e exames no celular. É a porta do eProtege Hub.</p>
-        <span class="st">No ar · abrir →</span>
+      <a class="pt" style="--c:var(--azul)" href="https://immfernanda.github.io/appeprotege/" target="_blank" rel="noopener">
+        <span class="pt-pub">Para o RH de qualquer porte</span>
+        <b>eProtege Hub</b>
+        <p>Documentos, atestados, terceiros e exames no celular.</p>
+        <span class="pt-st on">No ar <i>Abrir →</i></span>
       </a>
-      <div class="porta p-psi" data-p="psi">
+      <div class="pt" style="--c:var(--turq)">
+        <span class="pt-pub">Para o RH que precisa cumprir a NR 01</span>
         <b>Psicossocial</b>
-        <p>A empresa aplica o questionário da NR-01 e recebe o painel de riscos da equipe.</p>
-        <span class="st">Página a criar</span>
+        <p>Aplica o questionário e recebe o painel de riscos da equipe.</p>
+        <span class="pt-st">Em breve</span>
       </div>
-      <div class="porta p-aep" data-p="aep">
+      <div class="pt" style="--c:var(--amarelo)">
+        <span class="pt-pub">Para indústria e escritório</span>
         <b>AEP</b>
-        <p>Avaliação Ergonômica Preliminar da NR-17: posto de trabalho, postura, peso e tela.</p>
-        <span class="st">Página a criar</span>
+        <p>Avaliação Ergonômica Preliminar da NR 17: posto, postura, peso e tela.</p>
+        <span class="pt-st">Em breve</span>
       </div>
     </div>
+    <p class="fonte"><b>Sem pagar, também leva às portas:</b> Reels do RH Perguntou, contador parceiro, Conecta PR e perfil do Google com avaliações.</p>
 
-    <h3 class="sub">Assuntos que levam a cada porta</h3>
-    <p class="fonte" style="font-size:14.5px">Cada assunto é uma conversa que acontece de verdade nas empresas. Clique para ver por onde ele passa e onde termina.</p>
-    <div class="rotas">
-      <div class="rotas-lista" id="rotasLista"></div>
-      <div class="rota" id="rota"></div>
-    </div>
-    <div class="canais-linha">
-      <p><b>YouTube</b> episódio completo dos quadros; quem pesquisa a dúvida acha o vídeo meses depois.</p>
-      <p><b>Instagram</b> datas do calendário, Reels com o trecho mais forte, eventos e stories.</p>
-      <p><b>LinkedIn</b> página da empresa e perfil do Amauri, para RH, SESMT e empresa grande.</p>
-      <p><b>Anúncio</b> Google para quem procura, Meta e LinkedIn para quem já viu. Sempre termina numa porta.</p>
-    </div>
-
-    <h3 class="sub">Pequenas e grandes: o caminho até a venda</h3>
-    <p class="fonte" style="font-size:14.5px">A comunicação é a mesma. O caminho até a venda é diferente.</p>
-    <div class="pp">
-      <div class="pp-cab">
-        <div>
-          <h3>Pequena empresa, de 2 a 20 funcionários</h3>
-          <p>Tudo leva à LP de autovenda. O dono coloca o CNPJ, escolhe o plano e recebe proposta e contrato no e-mail, sem reunião.</p>
-        </div>
-        <div class="pp-acao">
-          <a class="btn-lp" href="https://immfernanda.github.io/appeprotege/autovenda/" target="_blank" rel="noopener">Abrir a LP de autovenda →</a>
-          <span class="ok-txt">✓ No ar com tabela real, GTM, Pixel e GA4</span>
-        </div>
-      </div>
-
-      <div class="pp-bloco">
-        <h4>A conta para 10 contratos por mês</h4>
-        <div class="funil2">
-          <div class="f-lin"><b>420</b><div class="f-bar" style="width:100%;background:var(--navy)"></div><span>visitas na LP</span></div>
-          <div class="f-lin"><b>125</b><div class="f-bar" style="width:62%;background:var(--azul)"></div><span>começam o simulador · 30%</span></div>
-          <div class="f-lin"><b>25</b><div class="f-bar" style="width:34%;background:var(--turq)"></div><span>pedem contrato · 20%</span></div>
-          <div class="f-lin"><b>10</b><div class="f-bar" style="width:16%;background:var(--amarelo)"></div><span>assinam · 40%</span></div>
-        </div>
-        <p class="fonte">Taxas de partida. Na semana 2 viram os números reais.</p>
-      </div>
-
-      <div class="pp-bloco">
-        <h4>Como os R$ 1.500 por mês se dividem</h4>
-        <div class="split">
-          <div style="flex:60;background:var(--navy)"><b>R$ 900</b>Google Pesquisa</div>
-          <div style="flex:20;background:var(--azul)"><b>R$ 300</b>Meta</div>
-          <div style="flex:20;background:var(--turq)"><b>R$ 300</b>Remarketing</div>
-        </div>
-        <div class="split-txt">
-          <p style="flex:60">Quem já procura: exame admissional, medicina do trabalho, PGR e PCMSO, NR-01. Só Curitiba e região.</p>
-          <p style="flex:20">Quem ainda não sabe que precisa: NR-01, "contratou alguém?" e "sem reunião".</p>
-          <p style="flex:20">Quem visitou ou parou no meio do simulador.</p>
-        </div>
-      </div>
-
-      <div class="pp-bloco">
-        <h4>Os 90 dias</h4>
-        <div class="tempo">
-          <div><i>Semanas 1 e 2</i><b>Aprender</b>Sem mexer nos anúncios</div>
-          <div><i>Semanas 3 a 6</i><b>Corrigir</b>Cortar o que não traz pedido</div>
-          <div><i>Semanas 7 a 10</i><b>Escalar</b>Mais verba no que é mais barato</div>
-          <div><i>Semanas 11 e 12</i><b>Decidir</b>Fixar a verba e mirar 20 por mês</div>
-        </div>
-        <p class="fonte" style="font-size:14.5px;color:var(--texto)"><b>Sem pagar, também leva à LP:</b> Reels do RH Perguntou, contador parceiro, Conecta PR e perfil do Google com avaliações.</p>
-      </div>
-    </div>
-
-    <div class="pp pp-gde">
-      <div class="pp-cab">
-        <div>
-          <h3>Média e grande empresa, de 50 funcionários ou mais</h3>
-          <p>O anúncio marca a reunião. Aqui quem decide é um grupo (RH, SESMT, financeiro, diretoria). O anúncio não vende plano: oferece uma conversa.</p>
-        </div>
-        <div class="pp-oferta">Diagnóstico gratuito de SST e NR-01: 30 minutos com o engenheiro</div>
-      </div>
-
-      <div class="pp-bloco">
-        <h4>Três campanhas, cada uma com um papel</h4>
-        <table class="camp">
-          <thead><tr><th></th><th>Quem vê</th><th>O que vê</th><th>Para onde vai</th></tr></thead>
-          <tbody>
-            <tr><td><b>LinkedIn Ads</b><small>abrir porta</small></td><td>As 50 empresas-alvo da lista, e quem é RH, DP ou SESMT em empresas de 51 a 1.000 pessoas no Paraná</td><td>Visita Técnica numa indústria e o guia "NR-01 para empresas com mais de 50 pessoas"</td><td>Formulário dentro do LinkedIn</td></tr>
-            <tr><td><b>Google Pesquisa</b><small>pegar quem procura</small></td><td>Quem pesquisa gestão de terceiros, PCMSO para indústria, assessoria NR-01</td><td>Anúncio que fala em reunião, nunca em preço</td><td>LP de empresas grandes (a criar)</td></tr>
-            <tr><td><b>Remarketing</b><small>trazer de volta</small></td><td>Quem visitou a LP ou assistiu metade dos vídeos de indústria</td><td>Convite para o diagnóstico e para o café executivo</td><td>LP de empresas grandes</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="pp-bloco pp-nums">
-        <div><b>8</b>diagnósticos marcados por mês</div>
-        <div><b>15</b>empresas da lista em negociação até dezembro</div>
-        <div><b>R$ 1.000 a 1.500</b>de verba por mês para começar, a definir com o Amauri</div>
-      </div>
-      <p class="fonte" style="font-size:14.5px;color:#fff;opacity:.85"><b>Junto com o anúncio:</b> o comercial trabalha as 50 empresas uma a uma, o Amauri conecta com elas no LinkedIn, e elas são convidadas para os eventos e o café executivo.</p>
+    <h3 class="sub">Do assunto até a venda</h3>
+    <p class="intro" style="font-size:16px">A gente não posta sobre exame. Posta sobre o problema que o RH e o dono vivem, e mostra onde a eProtege resolve.</p>
+    <div class="rotas7" id="rotas7">
+      <div class="r7-cab"><span>Assunto</span><span>Onde aparece</span><span>Onde termina</span></div>
     </div>
   </div>
 </section>
 
-<!-- 03 -->
-<section id="ano" class="ano ano-v5">
+<!-- 03 pequena empresa -->
+<section id="campanhas">
   <div class="wrap">
-    <h2>Clique em um mês e veja o feed dele</h2>
-    <p class="intro">Os posts vêm direto do calendário de conteúdo 2027, com as mudanças feitas lá. Às terças entram os Reels dos quadros.</p>
+    <span class="v7-tag">Pequena empresa, de 2 a 20 funcionários</span>
+    <h2>10 contratos por mês pela autovenda.</h2>
+    <div class="pq-cab">
+      <p class="intro">Tudo leva à LP de autovenda. O dono coloca o CNPJ, escolhe o plano e recebe proposta e contrato no email, sem reunião.</p>
+      <div class="pp-acao">
+        <a class="btn-lp" href="https://immfernanda.github.io/appeprotege/autovenda/" target="_blank" rel="noopener">Abrir a LP de autovenda →</a>
+        <span class="ok-txt">✓ No ar com tabela real, GTM, Pixel e GA4</span>
+      </div>
+    </div>
 
-    <div class="meses" id="meses"></div>
-    <div class="faixas" id="faixas"></div>
-
-    <div class="mes-v5" id="painel"></div>
-    <div class="nav-mes"><button id="ant">← Mês anterior</button><button id="prox">Próximo mês →</button></div>
+    <div class="conta7">
+      <div>
+        <h3>A conta de trás para frente</h3>
+        <p>Quantas visitas precisamos para fechar 10 contratos. As taxas ainda são estimadas: viram números reais na semana 2, com os dados do GA4 e do GTM da autovenda.</p>
+        <div class="custo">
+          <b>até R$ 3,57</b>
+          <span>por visita. É a verba de R$ 1.500 dividida pelas 420 visitas. Se o clique sair mais caro, ou a verba sobe, ou a meta desce.</span>
+        </div>
+      </div>
+      <div class="funil7">
+        <div class="f7" style="--w:100%;--c:var(--navy)"><b>420</b><span>visitas na LP</span></div>
+        <em>30% começam o simulador</em>
+        <div class="f7" style="--w:62%;--c:var(--azul)"><b>125</b><span>simulam</span></div>
+        <em>20% pedem contrato</em>
+        <div class="f7" style="--w:36%;--c:var(--turq)"><b>25</b><span>pedem contrato</span></div>
+        <em>40% assinam</em>
+        <div class="f7" style="--w:20%;--c:var(--amarelo);--t:var(--navy)"><b>10</b><span>assinam</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- 06 -->
+<!-- 04 como a campanha funciona -->
+<section id="campanha" class="cf">
+  <div class="wrap">
+    <span class="v7-tag">Pequena empresa · R$ 1.500 por mês</span>
+    <h2>Como a campanha funciona.</h2>
+    <p class="intro">Três passos: a pessoa conhece a eProtege, considera, e volta para fechar. Cada passo tem um canal e uma parte da verba.</p>
+
+    <div class="split7">
+      <div style="flex:60;background:var(--navy)"><b>R$ 900</b>Google</div>
+      <div style="flex:20;background:var(--azul)"><b>R$ 300</b>Meta</div>
+      <div style="flex:20;background:var(--turq)"><b>R$ 300</b>Remarketing</div>
+    </div>
+
+    <div class="passos">
+      <article class="passo" style="--c:var(--navy)">
+        <span class="ps-n">1 · Conhecer</span>
+        <h3>Google</h3>
+        <b class="ps-v">R$ 900</b>
+        <p>É onde a gente aumenta a consciência da marca na hora certa: quando o dono ou o RH digita uma dúvida. Não só “exame admissional”, mas também “o que é NR 01” e “contratei meu primeiro funcionário”. Quem pesquisa isso ainda não sabe que precisa da eProtege, e passa a conhecer.</p>
+        <details>
+          <summary>Ver detalhes</summary>
+          <ul class="ps-lista">
+            <li><span>Quem já quer comprar<small>exame admissional Curitiba, medicina do trabalho perto de mim</small></span><b>R$ 500</b></li>
+            <li><span>Quem tem a dúvida<small>NR 01 o que é, PGR obrigatório, PCMSO pequena empresa</small></span><b>R$ 400</b></li>
+          </ul>
+          <p class="ps-nota">Só Curitiba e região.</p>
+        </details>
+      </article>
+      <article class="passo" style="--c:var(--azul)">
+        <span class="ps-n">2 · Considerar</span>
+        <h3>Meta</h3>
+        <b class="ps-v">R$ 300</b>
+        <p>No Instagram e no Facebook a pessoa não está procurando nada. Por isso o anúncio mostra a dor e a solução rápida, e sempre manda para a autovenda.</p>
+        <details>
+          <summary>Ver detalhes</summary>
+          <ul class="ps-lista">
+            <li><span>Vídeo (Reels)<small>Trecho do RH Perguntou ou “proposta em 2 minutos, sem reunião”</small></span><b>R$ 150</b></li>
+            <li><span>Carrossel<small>“Contratou alguém? O que você precisa ter”, em 5 telas</small></span><b>R$ 90</b></li>
+            <li><span>Post<small>Preço a partir de, ASO no mesmo dia</small></span><b>R$ 60</b></li>
+          </ul>
+          <p class="ps-nota">Audience Network desligado: no diagnóstico de novembro, 146 dos 151 leads do Meta vieram dele e nenhum virou negociação.</p>
+        </details>
+      </article>
+      <article class="passo" style="--c:var(--turq)">
+        <span class="ps-n">3 · Voltar</span>
+        <h3>Remarketing</h3>
+        <b class="ps-v">R$ 300</b>
+        <p>É o anúncio que só aparece para quem já teve contato com a eProtege. Quase ninguém fecha na primeira visita: entra, olha e sai. O remarketing lembra essa pessoa nos dias seguintes, no Google e no Instagram.</p>
+        <details>
+          <summary>Ver detalhes</summary>
+          <ul class="ps-lista">
+            <li><span>Parou no meio do simulador<small>“Sua proposta está quase pronta”</small></span><b>R$ 150</b></li>
+            <li><span>Visitou a LP<small>Depoimento de cliente e ASO no mesmo dia</small></span><b>R$ 100</b></li>
+            <li><span>Assistiu metade de um vídeo<small>O próximo episódio e o convite para a LP</small></span><b>R$ 50</b></li>
+          </ul>
+        </details>
+      </article>
+    </div>
+
+    <h3 class="sub">90 dias para a campanha aprender sozinha</h3>
+    <p class="intro" style="font-size:16px">Nas duas primeiras semanas a gente só observa. Depois corta, depois aumenta, e no fim decide.</p>
+    <div class="dias90">
+      <div class="d90" style="--c:var(--navy)">
+        <i>Semanas 1 e 2</i><b>Aprender</b>
+        <p><span>Fazer</span>Não mexer nos anúncios: o Google e o Meta estão aprendendo</p>
+        <p><span>Olhar</span>Custo por clique e quem começa o simulador</p>
+        <p><span>Passa quando</span>Tiver 14 dias de dados</p>
+      </div>
+      <div class="d90" style="--c:var(--azul)">
+        <i>Semanas 3 a 6</i><b>Corrigir</b>
+        <p><span>Fazer</span>Desligar palavra, público e criativo que não traz pedido</p>
+        <p><span>Olhar</span>Custo por pedido de contrato</p>
+        <p><span>Passa quando</span>Nada gastando 7 dias sem pedido</p>
+      </div>
+      <div class="d90" style="--c:var(--turq)">
+        <i>Semanas 7 a 10</i><b>Escalar</b>
+        <p><span>Fazer</span>Colocar mais verba no que traz pedido mais barato</p>
+        <p><span>Olhar</span>Contratos assinados por semana</p>
+        <p><span>Passa quando</span>O custo por contrato ficar estável</p>
+      </div>
+      <div class="d90" style="--c:var(--amarelo);--t:var(--navy)">
+        <i>Semanas 11 e 12</i><b>Decidir</b>
+        <p><span>Fazer</span>Fixar a verba do ano e mirar 20 contratos por mês</p>
+        <p><span>Olhar</span>Custo por contrato e retorno</p>
+        <p><span>Passa quando</span>Decidido com o Amauri</p>
+      </div>
+    </div>
+    <div class="semanas" aria-hidden="true"><span style="--c:var(--navy)"></span><span style="--c:var(--navy)"></span><span style="--c:var(--azul)"></span><span style="--c:var(--azul)"></span><span style="--c:var(--azul)"></span><span style="--c:var(--azul)"></span><span style="--c:var(--turq)"></span><span style="--c:var(--turq)"></span><span style="--c:var(--turq)"></span><span style="--c:var(--turq)"></span><span style="--c:var(--amarelo)"></span><span style="--c:var(--amarelo)"></span></div>
+  </div>
+</section>
+
+<!-- 05 média e grande -->
+<section id="grandes" class="gd">
+  <div class="wrap">
+    <span class="v7-tag">Média e grande empresa, 50 funcionários ou mais</span>
+    <h2>Na empresa grande, a venda começa numa conversa.</h2>
+    <p class="intro">Quem decide é um grupo: RH, SESMT, financeiro e diretoria. Por isso a gente escolhe 50 empresas do Paraná, aparece para elas em vários lugares e oferece uma conversa, não um plano.</p>
+
+    <div class="oferta7">
+      <span>A oferta</span>
+      <b>Diagnóstico gratuito de SST e NR 01: 30 minutos com o engenheiro.</b>
+    </div>
+
+    <ol class="jornada">
+      <li><i>1</i><b>Escolher</b><p>A lista das 50 empresas alvo, de 50 a 1.000 funcionários, no Paraná.</p></li>
+      <li><i>2</i><b>Aparecer</b><p>LinkedIn Ads para o RH, DP e SESMT dessas empresas, com a Visita Técnica e o guia “NR 01 para empresas com mais de 50 pessoas”. O Amauri se conecta com elas no LinkedIn.</p></li>
+      <li><i>3</i><b>Convidar</b><p>Quem pesquisou no Google ou viu o vídeo recebe o convite para o diagnóstico e para o Café com RH no remarketing.</p></li>
+      <li><i>4</i><b>Conversar</b><p>O comercial liga, faz o diagnóstico e leva a proposta.</p></li>
+    </ol>
+
+    <div class="gd-nums">
+      <div><b>8</b>diagnósticos marcados por mês</div>
+      <div><b>15 de 50</b>empresas da lista em negociação até dezembro</div>
+      <div><b>R$ 1.000 a 1.500</b>de verba por mês para começar, a definir com o Amauri</div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 feed -->
 <section id="posts">
   <div class="wrap">
-    <h2>O que eu pensei e como trazer</h2>
-    <p class="intro">O calendário diz o que acontece em cada mês. O feed é como isso chega no Instagram: dois conteúdos produzidos por semana, mais as datas do calendário. Somados, dão os 15 posts do mês.</p>
-
-    <h3 class="sub" style="margin-top:44px">Por que feed xadrez</h3>
-    <div class="porque">
-      <div><b>A grade é a vitrine</b><p>Quem chega no perfil vê 9 posts de uma vez antes de ler qualquer um. Alternar uma casa escura (data) com uma clara (conteúdo) faz a grade parecer organizada e reconhecível de longe.</p></div>
-      <div><b>Data não abafa conteúdo</b><p>Sem regra, o feed vira uma fila de artes de data comemorativa. No xadrez, toda data tem um conteúdo de verdade ao lado, e quem visita vê que a eProtege tem o que dizer.</p></div>
-      <div><b>Fica fácil de produzir</b><p>A arte de data segue um modelo e sai rápido, direto do calendário. O tempo da equipe vai para os 2 conteúdos da semana, que são o que traz cliente.</p></div>
-    </div>
-
-    <div class="grade-area">
-      <div class="grade" id="grade"></div>
+    <span class="v7-tag">O feed</span>
+    <h2>Trouxemos o feed xadrez por três motivos.</h2>
+    <div class="fx">
       <div>
+        <ol class="motivos">
+          <li><b>A grade é a vitrine.</b> Quem chega no perfil vê 9 posts de uma vez. Alternar casa escura (data) e casa clara (conteúdo) deixa a grade organizada e reconhecível de longe.</li>
+          <li><b>Data não abafa conteúdo.</b> Toda data comemorativa tem um conteúdo de verdade ao lado, e quem visita vê que a eProtege tem o que dizer.</li>
+          <li><b>Fica fácil de produzir.</b> A arte de data sai de um modelo, direto do calendário. O tempo da equipe vai para os 2 conteúdos da semana.</li>
+        </ol>
         <div class="conta">
           <div><b>9</b><span>conteúdos, 2 por semana</span></div>
           <em>+</em>
@@ -733,17 +934,31 @@
           <em>=</em>
           <div><b>15</b><span>posts no mês</span></div>
         </div>
-        <div class="tipos" id="tipos"></div>
         <div class="ritmo">
-          <div><b>Terça</b>conteúdo 1: Reel do quadro</div>
-          <div><b>Quinta</b>conteúdo 2: evento, participação ou produto</div>
+          <div><b>Terça</b>Reel do quadro</div>
+          <div><b>Quinta</b>evento, participação ou produto</div>
           <div><b>No dia da data</b>arte do calendário</div>
         </div>
         <p class="fonte">Stories todo dia útil (enquete, caixinha de pergunta, bastidor) não entram na conta dos 15. No LinkedIn da empresa vão os mesmos posts, adaptados; no LinkedIn pessoal do Amauri, 2 por semana.</p>
       </div>
+      <div class="fone fone-feed" aria-label="Feed da eProtege em xadrez">
+        <div class="tela">
+          <div class="ig-top"><img src="simbolo.png" alt=""><div><b>eprotege</b><span>Saúde e Segurança do Trabalho</span></div></div>
+          <div class="ig-grid"><div class="ig-rolo"></div></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
+
+<section id="ano" class="ano ano-v5">
+  <div class="wrap">
+    <h2>O feed de cada mês</h2>
+    <p class="intro">Os posts vêm direto do calendário de conteúdo 2027, com as mudanças feitas lá. Use as setas para trocar de mês.</p>
+    <div class="mes-v5" id="painel"></div>
+  </div>
+</section>
+
 
 <!-- 04 -->
 <section id="lancamento">
@@ -815,10 +1030,10 @@
 <!-- 05 -->
 <section id="quadros">
   <div class="wrap">
-    <h2>Dois quadros fixos no YouTube, com dia certo</h2>
+    <h2>Três quadros fixos no YouTube, com dia certo</h2>
     <p class="intro">Nada de tema genérico. Cada pauta é uma situação que acontece de verdade nas empresas e que divide opinião.</p>
 
-    <div class="quadros">
+    <div class="quadros tres">
       <div class="quadro">
         <div class="cab" style="background:var(--azul)">
           <div class="nome">RH Perguntou</div>
@@ -841,9 +1056,31 @@
           <div><b>1 Reel</b>no Instagram e LinkedIn</div>
         </div>
       </div>
+      <div class="quadro novo">
+        <div class="cab" style="background:var(--amarelo)">
+          <span class="tag-novo">NOVO · IDEIA DA BRENDA</span>
+          <div class="nome">Quem Trabalha</div>
+          <p>Uma conversa com um colaborador de uma empresa cliente, contando como a eProtege aparece na rotina dele. Quem diz que a eProtege cuida de gente é a própria pessoa cuidada.</p>
+        </div>
+        <div class="ficha">
+          <div><b>Mensal</b>2ª quinta do mês</div>
+          <div><b>5 a 8 min</b>no YouTube</div>
+          <div><b>1 Reel</b>e 1 post com a frase dele</div>
+        </div>
+      </div>
     </div>
 
-    <div class="pautas">
+    <div class="perguntas">
+      <div><h3>Quem Trabalha: quatro perguntas fixas</h3><p>Entrevista curta, no local de trabalho. O colaborador assina a autorização de imagem, o RH aprova antes de sair e nenhum dado de saúde pessoal aparece no vídeo.</p></div>
+      <ol>
+        <li>O que você faz aqui e há quanto tempo?</li>
+        <li>Quando foi a última vez que a eProtege apareceu no seu dia?</li>
+        <li>O que mudou para você depois disso?</li>
+        <li>O que você diria para o dono de outra empresa?</li>
+      </ol>
+    </div>
+
+    <div class="pautas tres">
       <div>
         <h3>Pautas do RH Perguntou</h3>
         <div class="pauta-lista" id="pautas-rh"></div>
@@ -851,6 +1088,10 @@
       <div>
         <h3>Pautas do Visita Técnica</h3>
         <div class="pauta-lista" id="pautas-vt"></div>
+      </div>
+      <div>
+        <h3>Pautas do Quem Trabalha</h3>
+        <div class="pauta-lista" id="pautas-qt"></div>
       </div>
     </div>
 
@@ -860,166 +1101,35 @@
       <div><b>1 a 2</b>Reels no Instagram e no LinkedIn</div>
       <div><b>1</b>público de remarketing para o anúncio</div>
     </div>
-    <p class="fonte">Sem Shorts. Gravação em lote: um dia por mês grava os dois RH Perguntou e prepara a Visita Técnica. Rosto fixo nos quadros cria reconhecimento: sugerido uma pessoa da equipe técnica e o Amauri como convidado.</p>
+    <p class="fonte">Sem Shorts. Gravação em lote: um dia por mês grava os dois RH Perguntou; o Quem Trabalha é gravado no mesmo dia e na mesma empresa da Visita Técnica, sem criar mais um dia de produção. Rosto fixo nos quadros cria reconhecimento: sugerido uma pessoa da equipe técnica e o Amauri como convidado.</p>
   </div>
 </section>
 
-<!-- 07 -->
+<!-- 09 eventos -->
 <section id="eventos">
   <div class="wrap">
-    <h2>Eventos de 2027: onde estar e por que</h2>
-    <p class="intro">Cada evento tem uma função: trazer pequena empresa, abrir porta em empresa grande ou gerar conteúdo. Estande só onde o público é exatamente RH ou SST.</p>
+    <span class="v7-tag">Eventos</span>
+    <h2>Onde a eProtege vai estar em 2027.</h2>
     <div class="niveis">
-      <span><i style="background:var(--navy)"></i><b>Estande</b> com quiz e sorteio, como no CONPAREST 2026</span>
-      <span><i style="background:var(--turq)"></i><b>Visita ou palestra</b> para relacionamento e conteúdo</span>
+      <span><i style="background:var(--navy)"></i><b>Estande</b></span>
+      <span><i style="background:var(--turq)"></i><b>Visita ou palestra</b></span>
       <span><i style="background:var(--amarelo)"></i><b>Próprio</b>, organizado pela eProtege</span>
     </div>
-    <table class="ev">
-      <thead><tr><th style="width:16%">Quando</th><th style="width:22%">Evento</th><th>Por que é importante estar lá</th><th style="width:22%">Como</th></tr></thead>
-      <tbody>
-        <tr><td>Mar, jun, set, nov</td><td class="nome"><span class="nivel" style="background:var(--amarelo)"></span>Café com RH eProtege<small>Curitiba</small></td><td>É o evento que a eProtege controla: 20 a 30 pessoas, tema prático, clientes levando convidados. Relacionamento que nenhuma feira dá, e cada edição vira episódio e post.</td><td>Na sede ou num café parceiro. O de abril é o lançamento.</td></tr>
-        <tr><td>28/04</td><td class="nome"><span class="nivel" style="background:var(--amarelo)"></span>Lançamento eProtege Hub<small>Online e Curitiba</small></td><td>Dia Mundial da SST: a imprensa e as empresas já estão falando do assunto. A data empresta importância ao lançamento.</td><td>Live no YouTube às 10h e café com RH à tarde.</td></tr>
-        <tr><td>Abril e outubro</td><td class="nome"><span class="nivel" style="background:var(--turq)"></span>SIPATs nos clientes<small>Nas empresas</small></td><td>É o único momento em que a eProtege fala direto com o colaborador de cada cliente, e não só com o RH. Fortalece a renovação e aparece para quem decide.</td><td>Oferecer palestra pronta (assédio, saúde mental, NR-01) em março e setembro.</td></tr>
-        <tr><td>A partir de 09/07<span class="ok">Data divulgada</span></td><td class="nome"><span class="nivel" style="background:var(--turq)"></span>Conecta PR 2027<small>Sebrae-PR, Curitiba</small></td><td>Reúne o público da autovenda: donos de pequenas empresas do Paraná. É também a porta para o credenciamento como executora do Sebraetec.</td><td>Visita e contato com o Sebrae-PR. Palestra se houver chamada.</td></tr>
-        <tr><td>10 a 12/08<span class="ok">Data confirmada</span></td><td class="nome"><span class="nivel" style="background:var(--turq)"></span>CONARH 2027<small>ABRH Brasil, São Paulo Expo</small></td><td>Maior congresso de RH do país, cerca de 40 mil pessoas em 2026. É onde estão os RHs de empresa grande e os fornecedores que eles comparam. Conhecer de perto o que vendem os concorrentes de software de gestão de pessoas.</td><td>Visita de 1 dia com LinkedIn ao vivo e agenda marcada antes com 5 empresas da lista.</td></tr>
-        <tr><td>24 a 26/08<span class="ok">Data confirmada</span></td><td class="nome"><span class="nivel" style="background:var(--turq)"></span>Expo Proteção 2027<small>São Paulo Expo, entrada gratuita</small></td><td>Maior feira de SST do ano, a cada dois anos. Em 2027 não tem FISP (ela é bienal e volta em 2028), então a Expo Proteção concentra todo o SESMT de empresa grande.</td><td>Visita com gravação de Reels e conversa com fornecedores. Sem estande.</td></tr>
-        <tr><td>20 a 22/10<span class="ok">Anunciado pela APES</span></td><td class="nome"><span class="nivel" style="background:var(--navy)"></span>2º CONPAREST<small>APES, Curitiba</small></td><td>Engenheiros de segurança do Paraná, quem indica e decide SST nas indústrias. A eProtege já esteve em 2026 e tem a ponte com a Brenda.</td><td>Estande 2x2 reaproveitando o banner, com quiz novo do Hub.</td></tr>
-        <tr><td>Outubro<span class="confirmar">Data a confirmar</span></td><td class="nome"><span class="nivel" style="background:var(--navy)"></span>CONPARH 2027<small>ABRH-PR, Curitiba</small></td><td>Maior congresso de gestão de pessoas do Paraná. O público principal da virada: RH de média e grande empresa. Foi em 22 e 23/10 em 2025 e em 28 e 29/10 em 2026.</td><td>Estande ou palestra sobre NR-01 psicossocial.</td></tr>
-        <tr><td>Novembro<span class="confirmar">Data a confirmar</span></td><td class="nome"><span class="nivel" style="background:var(--turq)"></span>RH Conexões 2027<small>Curitiba</small></td><td>Evento de RH local, menor e mais próximo. Bom para fechar o ano com palestra e manter a eProtege na conversa do RH.</td><td>Propor palestra ao organizador em agosto.</td></tr>
-        <tr><td>Ano todo</td><td class="nome"><span class="nivel" style="background:var(--turq)"></span>CEASA e sindicatos<small>Curitiba</small></td><td>Mais de 5 mil clientes em Curitiba e no CEASA. A parceria com o Sindaruc (cursos) abre empresas de um setor inteiro de uma vez.</td><td>Ação de exame e orientação no local, gravada para o Visita Técnica.</td></tr>
-      </tbody>
-    </table>
-    <p class="fonte">Fontes, consultadas em 09/12/2026: <a href="https://conarh.org.br/saude/" target="_blank">CONARH</a>, <a href="https://expoprotecao.com.br/" target="_blank">Expo Proteção</a>, <a href="https://conparest.com.br/" target="_blank">CONPAREST</a> (data de 2027 publicada pela APES no LinkedIn), <a href="https://www.em.com.br/mundo-corporativo/2026/10/7515265-19-conparh-debate-as-pessoas-e-o-futuro-do-trabalho.html" target="_blank">CONPARH 2026</a>, <a href="https://sebraepr.com.br/?p=511839" target="_blank">Conecta PR 2027</a>, <a href="https://rolebom.com/en/curitiba/events/rh-conexoes-2027" target="_blank">RH Conexões 2027</a>, <a href="https://www.ntradeshows.com/fisp-feira-internacional-de-seguranca-e-protecao-0" target="_blank">FISP</a>.</p>
-  </div>
-</section>
-
-<!-- 08 -->
-<section id="acao">
-  <div class="wrap">
-    <h2>Uma ação que leva a eProtege até o colaborador dos clientes</h2>
-    <p class="intro">Três caminhos para escolher. A ação tem que provar a virada (a eProtege cuida de gente, não só de papel) e dar motivo para o RH e o dono falarem da gente.</p>
-    <div class="opcoes">
-      <div class="opcao rec">
-        <div class="letra">A · Recomendada</div>
-        <h3>Copa eProtege</h3>
-        <p>Campeonato de futebol society entre as empresas clientes. Cada empresa monta seu time; antes de cada rodada, a equipe de enfermagem afere pressão e dá uma orientação rápida.</p>
-        <ul>
-          <li><b>Julho:</b> inscrições pelo RH dos clientes</li>
-          <li><b>Agosto:</b> fase de grupos aos sábados</li>
-          <li><b>Setembro:</b> final no mês da valorização da vida</li>
-        </ul>
-        <p>O RH organiza, o dono vai torcer, o colaborador veste a camisa. Dá para convidar empresas grandes que ainda não são clientes: é um jeito leve de abrir porta.</p>
-        <p class="tipo-acao">Esporte e saúde · custo: campo, arbitragem, troféu e camisetas</p>
-      </div>
-      <div class="opcao">
-        <div class="letra">B</div>
-        <h3>Doação que salva</h3>
-        <p>No Junho Vermelho, um dia de doação de sangue com colaboradores das empresas clientes no hemocentro. A eProtege organiza a agenda e o transporte.</p>
-        <p>Custo quase zero e muito conteúdo humano. Pode acontecer junto com a Copa, como ação de apoio.</p>
-        <p class="tipo-acao" style="color:var(--cinza)">Saúde · custo baixo</p>
-      </div>
-      <div class="opcao">
-        <div class="letra">C</div>
-        <h3>Liderança que cuida</h3>
-        <p>Três encontros gratuitos para líderes de empresas clientes: saúde mental, assédio e conversa difícil. Reaproveita a palestra de assédio e liga direto com a NR-01.</p>
-        <p>Atrai gestor de empresa grande e gera lead qualificado para o Hub.</p>
-        <p class="tipo-acao" style="color:var(--cinza)">Desenvolvimento · custo: espaço e café</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 09 -->
-<section id="midia">
-  <div class="wrap">
-    <h2>Orgânico e pago: o que é cada um e como um puxa o outro</h2>
-    <p class="intro">A visibilidade cresce quando os dois trabalham juntos. O orgânico faz as pessoas confiarem na eProtege. O pago faz mais gente certa ver.</p>
-
-    <div class="op">
-      <div class="org">
-        <div class="rot">Mídia orgânica</div>
-        <h3>O que a gente publica sem pagar para aparecer</h3>
-        <p class="def">Aparece para quem já segue, para quem pesquisa e para quem recebe de alguém.</p>
-        <dl>
-          <dt>O que é</dt><dd>Posts do calendário, quadros no YouTube, LinkedIn da empresa e do Amauri, eventos, perfil do Google com avaliações, indicação de contadores</dd>
-          <dt>Custa</dt><dd>Tempo da equipe</dd>
-          <dt>Velocidade</dt><dd>Lenta no começo, mas acumula: o vídeo de hoje continua sendo achado no ano que vem</dd>
-          <dt>Mede</dt><dd>Alcance, seguidores, inscritos, busca pela marca no Google</dd>
-        </dl>
-      </div>
-      <div class="pago">
-        <div class="rot">Mídia paga</div>
-        <h3>Anúncio: a gente paga para a plataforma mostrar</h3>
-        <p class="def">Aparece para quem a gente escolhe: quem pesquisa, quem assistiu, quem é RH no Paraná.</p>
-        <dl>
-          <dt>O que é</dt><dd>Google Pesquisa, Meta (Instagram e Facebook), remarketing, LinkedIn Ads</dd>
-          <dt>Custa</dt><dd>Verba mensal</dd>
-          <dt>Velocidade</dt><dd>Imediata, mas para no dia em que a verba para</dd>
-          <dt>Mede</dt><dd>Custo por lead, leads no CRM, contratos fechados</dd>
-        </dl>
-      </div>
-    </div>
-
-    <h3 class="sub" style="margin-top:48px">Como um puxa o outro</h3>
-    <div class="fluxo">
-      <div><div class="n">1</div><span class="tp o">Orgânico</span><p>A pessoa vê um episódio do RH Perguntou ou um post do calendário e reconhece o problema.</p></div>
-      <div><div class="n">2</div><span class="tp p">Pago</span><p>Quem assistiu metade do vídeo recebe o anúncio do Hub ou da autovenda (remarketing).</p></div>
-      <div><div class="n">3</div><span class="tp p">Pago</span><p>Quando precisa, ela pesquisa no Google e encontra a eProtege no topo.</p></div>
-      <div><div class="n">4</div><span class="tp c">CRM</span><p>Vira lead no CRM com a origem marcada, e o comercial sabe o que funcionou.</p></div>
-    </div>
-
-    <h3 class="sub" style="margin-top:48px">Como a verba paga se divide</h3>
-    <div class="verba" style="grid-template-columns:3fr 1fr 1fr 2fr">
-      <div style="background:var(--navy)">Google Pesquisa<small>autovenda e B2B</small></div>
-      <div style="background:var(--azul)">Meta<small>Reels e ângulos</small></div>
-      <div style="background:var(--turq)">Remarketing<small>quem viu e visitou</small></div>
-      <div style="background:var(--cinza)">LinkedIn Ads<small>empresas grandes da lista</small></div>
-    </div>
-    <p class="fonte">Pequenas: R$ 1.500 por mês da campanha da autovenda (60% Google, 20% Meta, 20% remarketing). Grandes: LinkedIn e Google B2B, verba a definir. Detalhe de cada campanha em Como faríamos a nova comunicação.</p>
-    <ul class="achados" style="margin-top:20px">
-      <li><em>✓</em><span>No Meta, só feed, stories e reels de Facebook e Instagram. Nada de Audience Network, que trouxe 146 dos 151 leads sem intenção.</span></li>
-      <li><em>✓</em><span>Todo anúncio de vídeo tem um passo seguinte: quem assistiu metade recebe o anúncio da autovenda ou do Hub.</span></li>
-      <li><em>✓</em><span>No mínimo 4 semanas sem mexer na estrutura da campanha.</span></li>
-      <li><em>✓</em><span>Todo lead entra no CRM com origem e status, para saber o que virou venda.</span></li>
+    <ul class="ev7">
+      <li style="--c:var(--amarelo)"><span class="e-q">Mar, jun, set, nov</span><b>Café com RH eProtege</b><a href="https://www.instagram.com/eprotege/" target="_blank" rel="noopener">Instagram</a></li>
+      <li style="--c:var(--amarelo)"><span class="e-q">28/04</span><b>Lançamento eProtege Hub</b><a href="https://www.instagram.com/eprotege/" target="_blank" rel="noopener">Instagram</a></li>
+      <li style="--c:var(--turq)"><span class="e-q">Abril e outubro</span><b>SIPATs nos clientes</b><span class="e-sem">Nas empresas</span></li>
+      <li style="--c:var(--turq)"><span class="e-q">A partir de 09/07</span><b>Conecta PR 2027</b><a href="https://sebraepr.com.br/?p=511839" target="_blank" rel="noopener">Site</a></li>
+      <li style="--c:var(--turq)"><span class="e-q">10 a 12/08</span><b>CONARH 2027</b><a href="https://conarh.org.br/saude/" target="_blank" rel="noopener">Site</a></li>
+      <li style="--c:var(--turq)"><span class="e-q">24 a 26/08</span><b>Expo Proteção 2027</b><a href="https://expoprotecao.com.br/" target="_blank" rel="noopener">Site</a></li>
+      <li style="--c:var(--navy)"><span class="e-q">20 a 22/10</span><b>2º CONPAREST</b><a href="https://conparest.com.br/" target="_blank" rel="noopener">Site</a></li>
+      <li style="--c:var(--navy)"><span class="e-q">Outubro</span><b>CONPARH 2027</b><span class="e-sem">Data a confirmar</span></li>
+      <li style="--c:var(--turq)"><span class="e-q">Novembro</span><b>RH Conexões 2027</b><a href="https://rolebom.com/en/curitiba/events/rh-conexoes-2027" target="_blank" rel="noopener">Site</a></li>
+      <li style="--c:var(--turq)"><span class="e-q">Ano todo</span><b>CEASA e sindicatos</b><span class="e-sem">Curitiba</span></li>
     </ul>
   </div>
 </section>
 
-<!-- 10 -->
-<section id="metas">
-  <div class="wrap">
-    <h2>Como vamos saber se deu certo</h2>
-    <p class="intro">Os números de partida são tirados em janeiro. As metas abaixo são hipóteses para começar e ajustar no balanço de julho.</p>
-    <table class="kpis">
-      <thead><tr><th>Indicador</th><th>Onde medir</th><th>Meta 2027</th><th>Revisão</th></tr></thead>
-      <tbody>
-        <tr><td>Alcance mensal no Instagram</td><td>Meta Business Suite</td><td class="meta">3 vezes o de janeiro</td><td>Mensal</td></tr>
-        <tr><td>Inscritos no YouTube</td><td>YouTube Studio</td><td class="meta">1.000 até dezembro</td><td>Mensal</td></tr>
-        <tr><td>Vídeos publicados</td><td>Canal</td><td class="meta">36 (3 por mês)</td><td>Mensal</td></tr>
-        <tr><td>Posts publicados</td><td>Calendário 2027</td><td class="meta">180 (15 por mês)</td><td>Semanal</td></tr>
-        <tr><td>Busca pela marca eProtege</td><td>Google Search Console</td><td class="meta">2 vezes a de janeiro</td><td>Trimestral</td></tr>
-        <tr><td>Lista de acesso antecipado do Hub</td><td>Planilha do lançamento</td><td class="meta">200 empresas até 28/04</td><td>Semanal em mar e abr</td></tr>
-        <tr><td>Leads com origem e status</td><td>CRM</td><td class="meta">100%</td><td>Semanal</td></tr>
-        <tr><td>Empresas grandes da lista em conversa</td><td>CRM</td><td class="meta">15 de 50 até dezembro</td><td>Mensal</td></tr>
-        <tr><td>Contratos pela autovenda</td><td>Planilha da autovenda</td><td class="meta">10 por mês</td><td>Mensal</td></tr>
-      </tbody>
-    </table>
-
-    <div class="decisoes">
-      <h3>Para decidir com o Amauri e a Brenda em dezembro e janeiro</h3>
-      <ul id="decisoes">
-        <li><input type="checkbox"><span>Nome final e escopo do lançamento de abril (eProtege Hub)</span></li>
-        <li><input type="checkbox"><span>Assinatura da campanha de 2027</span></li>
-        <li><input type="checkbox"><span>Quem é o rosto dos quadros e o dia de gravação</span></li>
-        <li><input type="checkbox"><span>Verba anual de mídia e de eventos</span></li>
-        <li><input type="checkbox"><span>Quais eventos terão estande</span></li>
-        <li><input type="checkbox"><span>Ação com colaborador: Copa, doação ou liderança</span></li>
-        <li><input type="checkbox"><span>Lista das 50 empresas grandes alvo</span></li>
-        <li><input type="checkbox"><span>Credenciamento no Sebraetec</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
 
 <footer>
   <div class="wrap">
@@ -1070,6 +1180,20 @@ const VT = [
 function pautaHTML(x){ return `<div class="pauta${x.piloto?' piloto':''}"><div class="q">${x.mes}</div><div><b>${x.t}${x.piloto?'<span class="tag-piloto">PILOTO</span>':''}</b><p>${x.p}</p></div></div>`; }
 document.getElementById('pautas-rh').innerHTML = RH.map(pautaHTML).join('');
 document.getElementById('pautas-vt').innerHTML = VT.map(pautaHTML).join('');
+const QT = [
+  {mes:"Mar", t:"Fez o ASO de manhã e começou a trabalhar à tarde", p:"O primeiro emprego de carteira assinada, contado por quem entrou no mesmo dia."},
+  {mes:"Abr", t:"O RH que usa o Hub, pelo olhar da equipe", p:"O que mudou para quem entrega atestado e documento depois do lançamento."},
+  {mes:"Mai", t:"Voltei do afastamento e fui bem recebido", p:"O exame de retorno e a conversa com o RH, por quem passou por isso."},
+  {mes:"Jun", t:"Trocaram minha cadeira e minha dor sumiu", p:"Depois da AEP: o operador conta o antes e o depois do posto de trabalho."},
+  {mes:"Jul", t:"A SIPAT que eu lembro até hoje", p:"O que ficou de uma palestra sobre saúde mental, contado por quem assistiu."},
+  {mes:"Ago", t:"Terceirizado também é gente da casa", p:"O colaborador de uma terceirizada fala de como é tratado dentro do cliente."},
+  {mes:"Set", t:"Vesti a camisa: o time da empresa na Copa", p:"Bastidores com quem jogou e aferiu a pressão antes da partida."},
+  {mes:"Out", t:"Trinta anos na mesma indústria", p:"O colaborador mais antigo conta como a segurança mudou ao longo do tempo."},
+  {mes:"Nov", t:"Quem trabalha de madrugada no CEASA", p:"Sono, carga e frio, por quem vive isso todo dia."},
+  {mes:"Dez", t:"O que eu desejo para o ano que vem", p:"Episódio de fim de ano com colaboradores de vários clientes."}
+];
+document.getElementById('pautas-qt').innerHTML = QT.map(pautaHTML).join('');
+const QD = k => k==="rh"||k==="vt"||k==="qt";
 const rhDo = m => RH.filter(x=>x.mes===m && !x.piloto).map(x=>"RH Perguntou: "+x.t);
 const vtDo = m => VT.filter(x=>x.mes===m).map(x=>"Visita Técnica: "+x.t);
 
@@ -1171,18 +1295,8 @@ const FAIXAS = [
   {de:9,ate:11,txt:"Eventos e colheita",cor:C.cinza}
 ];
 
-const mesesEl = document.getElementById('meses');
 const painel = document.getElementById('painel');
 let atual = 0;
-
-MESES.forEach((x,i)=>{
-  const b = document.createElement('button');
-  b.className='mes';
-  b.innerHTML = `<b>${x.m}</b><i>${i===3?'Lançamento':''}</i><span class="barra" style="background:${x.corCamp}"></span>`;
-  b.onclick=()=>mostrar(i);
-  mesesEl.appendChild(b);
-});
-document.getElementById('faixas').innerHTML = FAIXAS.map(f=>`<div class="faixa" style="grid-column:${f.de+1}/${f.ate+2};background:${f.cor}">${f.txt}</div>`).join('');
 
 function lista(arr){
   return arr.length ? '<ul>'+arr.map(t=> t.startsWith('✓') ? `<li class="feito">${t.slice(1)}</li>` : `<li>${t}</li>`).join('')+'</ul>'
@@ -1200,6 +1314,7 @@ const ESQ = { // cores das artes por categoria do calendário
   data:{bg:C.azul,fg:"#fff",d:C.amarelo,c1:C.navy,logo:"branco"},
   pronta:{bg:"#fff",fg:C.navy,d:C.azul,c1:C.azul,logo:"cor"},
   rh:{bg:"#fff",fg:C.navy,d:C.azul,c1:C.azul,logo:"cor"},
+  qt:{bg:C.amarelo,fg:C.navy,d:C.navy,c1:C.navy,logo:"cor"},
   vt:{bg:C.navy,fg:"#fff",d:C.turq2,c1:C.turq,logo:"branco"}
 };
 // artes já prontas no Canva (baixadas em artes/): entram no começo do feed
@@ -1208,7 +1323,7 @@ const PRONTAS = [
   {date:"2026-12-31", k:"pronta", title:"Feliz Ano Novo (versão improvisada)", idea:"\"ps: nosso marketing tá de férias e tivemos que improvisar\". Post leve de fim de ano.", img:"artes/ano-novo-1.jpg"}
 ];
 const ARTE_DO_DIA = {"2027-01-01":"artes/ano-novo-2.jpg"}; // arte pronta para uma data do calendário
-const NOME_CAT = {pronta:"Arte pronta no Canva",feriado:"Feriado nacional",facultativo:"Ponto facultativo",sst:"Saúde e Segurança do Trabalho",saude:"Saúde",data:"Comemorativa e comercial",rh:"Reel do RH Perguntou",vt:"Reel do Visita Técnica"};
+const NOME_CAT = {pronta:"Arte pronta no Canva",feriado:"Feriado nacional",facultativo:"Ponto facultativo",sst:"Saúde e Segurança do Trabalho",saude:"Saúde",data:"Comemorativa e comercial",rh:"Reel do RH Perguntou",vt:"Reel do Visita Técnica",qt:"Reel do Quem Trabalha"};
 const DIAS = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
 const pad = n => String(n).padStart(2,"0");
 const esc = t => String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -1223,10 +1338,10 @@ function arte(p){
   const tam = Math.min(n<14?14:n<24?11.5:n<38?9.4:n<56?7.8:6.6, 112/palavra); // cqw: cabe a palavra mais longa
   const logo = e.logo==="branco" ? "logo-horizontal-branco.svg" : "logo-horizontal.svg";
   const estilo = `--bg:${e.bg};--c1:${e.c1};background:${e.bg};color:${e.fg}`;
-  if (p.k==="rh"||p.k==="vt") return `<div class="arte" style="${estilo}">
+  if (QD(p.k)) return `<div class="arte" style="${estilo}">
       <span class="a-play"></span>${p.k==="rh"?`<span class="a-q" style="color:${e.c1}">?</span>`:""}
       <div class="a-tit" style="font-size:${Math.min(tam,9.4)}cqw;margin-top:30cqw;text-transform:none">${esc(tit)}</div>
-      <div class="a-prog" style="color:${e.d}">${p.k==="rh"?"RH Perguntou":"Visita Técnica"} · episódio no YouTube</div>
+      <div class="a-prog" style="color:${e.d}">${{rh:"RH Perguntou",vt:"Visita Técnica",qt:"Quem Trabalha"}[p.k]} · episódio no YouTube</div>
       <div class="a-pe"><span class="a-xad"></span><img class="a-logo" src="${logo}" alt=""></div></div>`;
   return `<div class="arte" style="${estilo}">
       <div class="a-data" style="color:${e.d}">${pad(d.getDate())}.${pad(d.getMonth()+1)}</div>
@@ -1236,6 +1351,7 @@ function arte(p){
 
 // terças do mês (para os Reels dos quadros)
 function tercas(m){ const r=[]; for(let d=1;d<=31;d++){ const x=new Date(2027,m,d); if(x.getMonth()!==m)break; if(x.getDay()===2) r.push(`2027-${pad(m+1)}-${pad(d)}`);} return r; }
+function quintas(m){ const r=[]; for(let d=1;d<=31;d++){ const x=new Date(2027,m,d); if(x.getMonth()!==m)break; if(x.getDay()===4) r.push(`2027-${pad(m+1)}-${pad(d)}`);} return r; }
 function feedDoMes(i){
   const m = MESES[i].m, ter = tercas(i);
   const cal = (i===0?PRONTAS:[]).concat(POSTS.filter(p=>p.date.startsWith("2027")&&dt(p.date).getMonth()===i).map(p=>Object.assign({k:p.cat in ESQ?p.cat:"data",img:ARTE_DO_DIA[p.date]},p)));
@@ -1245,40 +1361,35 @@ function feedDoMes(i){
   const q = [];
   rh.forEach((x,k)=>q.push({k:"rh",date:ter[k===0?1:3]||ter[ter.length-1],title:x.t,idea:x.p}));
   vt.forEach(x=>q.push({k:"vt",date:ter[2]||ter[ter.length-1],title:x.t,idea:x.p}));
+  QT.filter(x=>x.mes===m).forEach(x=>q.push({k:"qt",date:quintas(i)[1],title:x.t,idea:x.p}));
   return cal.concat(q).sort((a,b)=>a.date.localeCompare(b.date));
 }
 
 let feed=[], sel=0;
 function mostrar(i){
   atual = i;
-  [...mesesEl.children].forEach((b,j)=>b.classList.toggle('ativo', j===i));
   const x = MESES[i];
   if (!POSTS) { painel.innerHTML = `<div class="aviso-cal">${erroCal?"Não consegui ler o calendário de conteúdo. Abra esta página pelo endereço publicado.":"Carregando os posts do calendário…"}</div>`; return; }
   feed = feedDoMes(i); sel = 0;
-  const nCal = feed.filter(p=>p.k!=="rh"&&p.k!=="vt").length, nQ = feed.length-nCal;
+  const nCal = feed.filter(p=>!QD(p.k)).length, nQ = feed.length-nCal;
   painel.innerHTML = `
     <div class="mv-cab">
-      <div><div class="mv-nome">${x.nome}</div><div class="mv-camp">${x.camp}<span>${x.tema}</span></div></div>
+      <div><div class="mv-tit"><button id="mAnt" aria-label="Mês anterior" ${i===0?"disabled":""}>←</button><div class="mv-nome">${x.nome}</div><button id="mProx" aria-label="Próximo mês" ${i===MESES.length-1?"disabled":""}>→</button></div><div class="mv-camp">${x.camp}<span>${x.tema}</span></div></div>
       <div class="mv-conta"><div><b>${nCal}</b><span>datas do calendário</span></div><div><b>${nQ}</b><span>Reels dos quadros</span></div></div>
     </div>
     <div class="mv-corpo">
       <div class="carrossel">
         <div class="car-trilho" id="trilho">${feed.map((p,k)=>{const d=dt(p.date);return `<button class="car-item" data-k="${k}" aria-pressed="${k===0}">
-          ${arte(p)}<span class="ci-leg"><b>${DIAS[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}</b> · ${p.k==="rh"||p.k==="vt"?"Reel":"Data"}</span></button>`}).join("")}</div>
+          ${arte(p)}<span class="ci-leg"><b>${DIAS[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}</b> · ${QD(p.k)?"Reel":"Data"}</span></button>`}).join("")}</div>
         <div class="car-nav"><button id="carAnt" aria-label="Post anterior">←</button><button id="carProx" aria-label="Próximo post">→</button><span id="carConta"></span></div>
       </div>
       <div class="detalhe" id="detalhe"></div>
     </div>
-    <div class="mv-fase"><div>Fase do ano<b>${x.fase}</b></div><div>Marco do mês<b>${x.marco}</b></div></div>
-    <div class="mv-blocos">
-      <div class="bloco"><h4>Lançamento e produto</h4>${lista(x.lanc)}</div>
-      <div class="bloco"><h4>Quadros no YouTube</h4>${lista(x.quadros)}</div>
-      <div class="bloco"><h4>Mídia</h4>${lista(x.midia)}</div>
-      <div class="bloco"><h4>Eventos</h4>${lista(x.eventos)}</div>
-      <div class="bloco"><h4>Ação com colaborador</h4>${lista(x.acao)}</div>
-    </div>`;
+`;
   const tr = document.getElementById('trilho');
   tr.querySelectorAll('.car-item').forEach(b=>b.onclick=()=>escolher(+b.dataset.k));
+  document.getElementById('mAnt').onclick=()=>mostrar(Math.max(0,i-1));
+  document.getElementById('mProx').onclick=()=>mostrar(Math.min(MESES.length-1,i+1));
   document.getElementById('carAnt').onclick=()=>escolher(Math.max(0,sel-1),true);
   document.getElementById('carProx').onclick=()=>escolher(Math.min(feed.length-1,sel+1),true);
   escolher(0);
@@ -1288,7 +1399,7 @@ function escolher(k,rolar){
   const tr = document.getElementById('trilho');
   tr.querySelectorAll('.car-item').forEach((b,j)=>b.setAttribute('aria-pressed', j===k));
   if (rolar) tr.children[k].scrollIntoView({behavior:"smooth",block:"nearest",inline:"start"});
-  const d = dt(p.date), e = ESQ[p.k], q = p.k==="rh"||p.k==="vt";
+  const d = dt(p.date), e = ESQ[p.k], q = QD(p.k);
   document.getElementById('carConta').textContent = `${k+1} de ${feed.length}`;
   document.getElementById('detalhe').innerHTML = `
     <div class="d-quando">${DIAS[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}${d.getFullYear()!==2027?"/"+d.getFullYear():""}${q?" · dia sugerido":""}</div>
@@ -1321,53 +1432,15 @@ async function carregarCalendario(){
 function montarFone(){
   const todos = MESES.flatMap((_,i)=>feedDoMes(i)).slice(0,30);
   const h = todos.map(arte).join("");
-  document.getElementById('rolo').innerHTML = h + h; // duas vezes para rolar sem emenda
+  document.querySelectorAll('.ig-rolo').forEach(r=>r.innerHTML = h + h); // duas vezes para rolar sem emenda
 }
 carregarCalendario().then(l=>{ POSTS=l; montarFone(); mostrar(atual); }).catch(err=>{ console.error(err); erroCal=true; mostrar(atual); });
 
 mostrar(new Date().getFullYear()===2027 ? new Date().getMonth() : 0);
 
-/* grade de 15 posts: 9 conteúdos + 6 datas, em xadrez */
-const TIPOS = [
-  {k:"data", nome:"Datas do calendário", qt:6, cor:C.navy, txt:"#fff", desc:"Arte chapada na cor da marca, casa escura do xadrez. Só datas ligadas a SST, saúde e trabalho, direto do calendário 2027."},
-  {k:"reel", nome:"Reels dos quadros", qt:4, cor:C.turq, txt:"#fff", desc:"Trecho de 30 a 60 segundos do RH Perguntou ou do Visita Técnica, com chamada para o episódio completo no YouTube."},
-  {k:"evento", nome:"Carrossel de eventos e participação", qt:3, cor:C.amarelo, txt:C.navy, desc:"Único carrossel do feed: Café com RH na sede, SIPAT num cliente, estande, Copa. Fotos reais da equipe e de quem participou."},
-  {k:"oferta", nome:"Produto e oferta", qt:2, cor:"#E8EEF5", txt:C.navy, desc:"Hub, autovenda ou condição do mês. No máximo dois, para não virar vitrine."}
-];
-const ORDEM = ["data","reel","data","evento","data","reel","data","oferta","data","reel","data","evento","oferta","reel","evento"];
-const grade = document.getElementById('grade');
-ORDEM.forEach((k,i)=>{
-  const t = TIPOS.find(x=>x.k===k);
-  const el = document.createElement('button');
-  el.className='casa'; el.dataset.k=k;
-  el.style.background=t.cor; el.style.color=t.txt;
-  el.innerHTML=`<span class="n">${String(i+1).padStart(2,'0')}</span><span>${t.nome}</span>`;
-  el.onclick=()=>filtrar(k);
-  grade.appendChild(el);
-});
-let filtro=null;
-function filtrar(k){
-  filtro = filtro===k ? null : k;
-  [...grade.children].forEach(c=>c.classList.toggle('dim', filtro && c.dataset.k!==filtro));
-  [...document.querySelectorAll('.tipo')].forEach(t=>t.style.opacity = (!filtro||t.dataset.k===filtro)?1:.4);
-}
-document.getElementById('tipos').innerHTML = TIPOS.map(t=>`
-  <div class="tipo" data-k="${t.k}" onclick="filtrar('${t.k}')">
-    <span class="cor" style="background:${t.cor};${t.k==='oferta'?'border:1px solid #C9D3DE':''}"></span>
-    <span class="qt">${t.qt}</span>
-    <div><h4>${t.nome}</h4><p>${t.desc}</p></div>
-  </div>`).join('');
-
-/* decisões salvas no navegador */
-const dec = document.querySelectorAll('#decisoes input');
-const salvo = JSON.parse(localStorage.getItem('mkt2027-dec-v2')||'[]');
-dec.forEach((c,i)=>{ c.checked=!!salvo[i]; c.parentElement.classList.toggle('ok',c.checked);
-  c.onchange=()=>{ c.parentElement.classList.toggle('ok',c.checked); localStorage.setItem('mkt2027-dec-v2', JSON.stringify([...dec].map(x=>x.checked))); };
-});
 </script>
 <script>
 (function(){
-  const PORTAS={auto:['Autovenda','p-auto'],app:['Sistema eProtege','p-app'],psi:['Psicossocial','p-psi'],aep:['AEP','p-aep']};
   const COR={auto:'var(--navy)',app:'var(--azul)',psi:'var(--turq)',aep:'var(--amarelo)'};
   const R=[
     {t:'O WhatsApp do RH',d:'Pedido, atestado, reclamação e print, tudo misturado num celular. Quem responde, o que vira prova, como organizar.',c:['Episódio do RH Perguntou no YouTube','Reel no Instagram','Post no LinkedIn'],p:'app',o:'Documentos e atestados num lugar só, no Hub'},
@@ -1378,20 +1451,14 @@ dec.forEach((c,i)=>{ c.checked=!!salvo[i]; c.parentElement.classList.toggle('ok'
     {t:'Dor nas costas e posto de trabalho',d:'Cadeira, tela, peso, ritmo. A NR-17 pede a AEP e a maioria das empresas nem sabe o que é.',c:['Visita Técnica','Reel no Instagram','LinkedIn'],p:'aep',o:'Avaliação Ergonômica Preliminar'},
     {t:'O dono sem tempo',d:'O que é obrigatório de verdade para quem tem 2 a 20 funcionários, e quanto custa não ter.',c:['Reel no Instagram','Anúncio no Meta e no Google'],p:'auto',o:'Proposta pela LP, sem reunião'}
   ];
-  const lista=document.getElementById('rotasLista'), rota=document.getElementById('rota');
-  if(!lista) return;
-  lista.innerHTML=R.map((r,k)=>`<button data-k="${k}" aria-pressed="${k===0}"><i style="background:${COR[r.p]}"></i>${r.t}</button>`).join('');
-  function mostra(k){
-    const r=R[k], P=PORTAS[r.p];
-    lista.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));
-    rota.innerHTML=`<h4>${r.t}</h4><p>${r.d}</p>
-      <div class="caminho">
-        <div><h5>Onde aparece</h5><ul>${r.c.map(x=>`<li>${x}</li>`).join('')}</ul></div>
-        <div class="fim ${P[1]}"><h5>Onde termina</h5><b>${P[0]}</b><span>${r.o}</span></div>
-      </div>`;
-  }
-  lista.addEventListener('click',e=>{const b=e.target.closest('button');if(b)mostra(+b.dataset.k)});
-  mostra(0);
+  const el=document.getElementById('rotas7');
+  if(!el) return;
+  const nome={auto:'Autovenda',app:'eProtege Hub',psi:'Psicossocial',aep:'AEP'};
+  el.insertAdjacentHTML('beforeend', R.map(r=>`<div class="r7">
+      <div><h4>${r.t}</h4><p>${r.d}</p></div>
+      <div class="r7-can">${r.c.map(c=>`<span>${c}</span>`).join('')}</div>
+      <div class="r7-fim${r.p==='aep'?' esc':''}" style="--c:${COR[r.p]}"><b>${nome[r.p]}</b><small>${r.o}</small></div>
+    </div>`).join(''));
 })();
 </script>
 </body>
