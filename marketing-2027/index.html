@@ -849,6 +849,24 @@
   .gd-nums div:last-child b{font-size:clamp(40px,4vw,56px)}
   .btn-print{background:var(--navy);color:#fff}
   .btn-print:hover{background:var(--azul)}
+  /* v9: fundo próprio da eProtege (xadrez da marca bem leve) e títulos que explicam */
+  body{background:#E8EEF6}
+  .shapes::before{content:"";position:absolute;inset:0;z-index:2;background:conic-gradient(rgba(0,27,74,.045) 25%,transparent 0 50%,rgba(0,27,74,.045) 0 75%,transparent 0) 0 0/112px 112px}
+  .shapes::after{z-index:1;background:rgba(232,238,246,.15)}
+  .shapes i{opacity:.6}
+  h2,h2.gig,.ano-v5 h2{font-size:clamp(40px,5vw,70px);line-height:.95}
+  .tit-bloco{font-size:clamp(30px,3vw,44px)}
+  .assinatura small{display:block;font-family:"Archivo",Arial,sans-serif;font-stretch:100%;font-weight:500;font-size:18px;letter-spacing:0;line-height:1.5;margin-top:18px;color:var(--navy)}
+  .quadros.dois{grid-template-columns:1fr 1fr}
+  .fases h3{font-size:24px;line-height:1.08}
+  .fases .destaque h3{color:#fff}
+  .d90 b{font-size:clamp(26px,2.4vw,34px);line-height:1}
+  .jornada b{font-size:24px;line-height:1.05}
+  .passo h3{font-size:22px;line-height:1.1;align-items:flex-start}
+  .passo h3::before{margin-top:5px}
+  .r7 h4{font-size:21px;line-height:1.15}
+  .produto h3{font-size:26px}
+  @media (max-width:900px){.quadros.dois{grid-template-columns:1fr}}
   @media (max-width:900px){
     .portas7{grid-template-columns:1fr}
     .hero .w1,.hero .w2{font-size:clamp(64px,18vw,120px)}
@@ -891,9 +909,9 @@
   <div class="wrap">
     <div class="metas metas-v5">
       <div><b>1</b><span>grande lançamento: o eProtege Hub, ao vivo em 28/04, Dia Mundial da Segurança e Saúde no Trabalho</span></div>
-      <div><b>3</b><span>quadros fixos no YouTube, com pautas que geram discussão</span></div>
+      <div><b>2</b><span>programas fixos no YouTube: RH Perguntou e Quem Trabalha</span></div>
       <div><b>15</b><span>posts por mês: 2 conteúdos por semana mais as datas do calendário</span></div>
-      <div><b>48</b><span>vídeos no YouTube em 2027: 2 RH Perguntou, 1 Visita Técnica e 1 Quem Trabalha por mês</span></div>
+      <div><b>36</b><span>vídeos no YouTube em 2027: 2 RH Perguntou e 1 Quem Trabalha por mês</span></div>
     </div>
   </div>
   </div>
@@ -903,7 +921,7 @@
 <!-- 01 virada -->
 <section id="virada">
   <div class="wrap">
-    <h2 class="gig">Medicina do trabalho, só que diferente.</h2>
+    <h2 class="gig">Hoje a eProtege é lembrada só pelo exame. Em 2027, vai ser lembrada por cuidar do RH o ano todo.</h2>
     <p class="intro">Todo mundo faz exame, PGR e PCMSO. A eProtege faz isso e ainda organiza o resto: atestados, documentos, terceiros e NR 01 no celular do RH.</p>
 
     <div class="cmp">
@@ -916,13 +934,13 @@
       <div class="cmp-lin"><b>Atendimento</b><span class="cmp-outra">Agenda para a semana que vem</span><span class="cmp-nos">ASO no mesmo dia, mais de 750 clínicas</span></div>
     </div>
   </div>
-  <div class="assinatura"><div class="wrap">Medicina do trabalho que <em>cuida</em> de quem trabalha com você.</div></div>
+  <div class="assinatura"><div class="wrap">Medicina do trabalho que <em>cuida</em> de quem trabalha com você.<small>Essa frase assina todo post, vídeo e anúncio de 2027.</small></div></div>
 </section>
 
 <!-- 02 portas e assuntos -->
 <section id="portas">
   <div class="wrap">
-    <h2 class="gig">Todo conteúdo termina numa porta.</h2>
+    <h2 class="gig">Todo post, vídeo e anúncio leva o cliente para uma destas 4 páginas.</h2>
     <p class="intro">Porta é a página onde o cliente faz alguma coisa: pede proposta, entra no sistema ou responde um questionário.</p>
 
     <div class="portas7">
@@ -949,7 +967,7 @@
     </div>
     <p class="fonte"><b>Sem pagar, também leva às portas:</b> Reels do RH Perguntou, contador parceiro, Conecta PR e perfil do Google com avaliações.</p>
 
-    <h3 class="tit-bloco">Do assunto até a venda</h3>
+    <h3 class="tit-bloco">Qual problema do cliente leva para qual página</h3>
     <p class="intro" style="font-size:16px">A gente não posta sobre exame. Posta sobre o problema que o RH e o dono vivem, e mostra onde a eProtege resolve.</p>
     <div class="rotas7" id="rotas7"></div>
   </div>
@@ -958,7 +976,7 @@
 <!-- 03 pequena empresa -->
 <section id="campanhas">
   <div class="wrap">
-    <h2 class="gig">Pequena empresa: 10 contratos por mês pela autovenda.</h2>
+    <h2 class="gig">Empresas de 2 a 20 funcionários: 10 contratos por mês, sem reunião.</h2>
     <div class="pq-cab">
       <p class="intro">De 2 a 20 funcionários. Tudo leva à LP de autovenda: o dono coloca o CNPJ, escolhe o plano e recebe proposta e contrato no email, sem reunião.</p>
       <div class="pp-acao">
@@ -967,7 +985,7 @@
       </div>
     </div>
 
-    <h3 class="tit-bloco">A conta de trás para frente</h3>
+    <h3 class="tit-bloco">Quantas visitas a página precisa para fechar 10 contratos</h3>
     <div class="conta7">
       <div class="funil7">
         <div class="f7" style="--w:100%;--c:var(--navy)"><b>420</b><span>visitas na LP</span></div>
@@ -990,7 +1008,7 @@
 <!-- 04 como a campanha funciona -->
 <section id="campanha" class="cf">
   <div class="wrap">
-    <h2 class="gig">Como a campanha funciona.</h2>
+    <h2 class="gig">Para onde vão os R$ 1.500 de anúncio por mês.</h2>
     <p class="intro">R$ 1.500 por mês em três passos: a pessoa conhece a eProtege, considera, e volta para fechar.</p>
 
     <div class="split7">
@@ -1001,7 +1019,7 @@
 
     <div class="passos">
       <article class="passo" style="--c:var(--navy)">
-        <h3><em style="color:var(--navy)">1</em> Conhecer no Google</h3>
+        <h3><em style="color:var(--navy)">1</em> Google: aparecer para quem pesquisa a dúvida</h3>
         <b class="ps-v">R$ 900</b>
         <p>É onde a gente aumenta a consciência da marca na hora certa: quando o dono ou o RH digita uma dúvida. Não só “exame admissional”, mas também “o que é NR 01” e “contratei meu primeiro funcionário”. Quem pesquisa isso ainda não sabe que precisa da eProtege, e passa a conhecer.</p>
         <details>
@@ -1014,7 +1032,7 @@
         </details>
       </article>
       <article class="passo" style="--c:var(--azul)">
-        <h3><em style="color:var(--azul)">2</em> Considerar no Meta</h3>
+        <h3><em style="color:var(--azul)">2</em> Instagram e Facebook: mostrar o problema e a solução</h3>
         <b class="ps-v">R$ 300</b>
         <p>No Instagram e no Facebook a pessoa não está procurando nada. Por isso o anúncio mostra a dor e a solução rápida, e sempre manda para a autovenda.</p>
         <details>
@@ -1028,7 +1046,7 @@
         </details>
       </article>
       <article class="passo" style="--c:var(--turq)">
-        <h3><em style="color:var(--turq)">3</em> Voltar pelo remarketing</h3>
+        <h3><em style="color:var(--turq)">3</em> Remarketing: lembrar quem já visitou e não fechou</h3>
         <b class="ps-v">R$ 300</b>
         <p>É o anúncio que só aparece para quem já teve contato com a eProtege. Quase ninguém fecha na primeira visita: entra, olha e sai. O remarketing lembra essa pessoa nos dias seguintes, no Google e no Instagram.</p>
         <details>
@@ -1042,23 +1060,23 @@
       </article>
     </div>
 
-    <h3 class="tit-bloco">90 dias para a campanha aprender sozinha</h3>
+    <h3 class="tit-bloco">O que fazer com os anúncios nos primeiros 90 dias</h3>
     <p class="intro" style="font-size:16px">Nas duas primeiras semanas a gente só observa. Depois corta, depois aumenta, e no fim decide.</p>
     <div class="semanas" aria-hidden="true"><span style="flex:2;background:var(--navy)"></span><span style="flex:4;background:var(--azul)"></span><span style="flex:4;background:var(--turq)"></span><span style="flex:2;background:var(--amarelo)"></span></div>
     <div class="dias90">
-      <div class="d90" style="flex:2;--c:var(--navy)"><i>Semanas 1 e 2</i><b>Aprender</b>
+      <div class="d90" style="flex:2;--c:var(--navy)"><i>Semanas 1 e 2</i><b>Só observar</b>
         <p><strong>Fazer:</strong> não mexer nos anúncios, o Google e o Meta estão aprendendo.</p>
         <p><strong>Olhar:</strong> custo por clique e quem começa o simulador.</p>
         <p><strong>Passa quando:</strong> tiver 14 dias de dados.</p></div>
-      <div class="d90" style="flex:4;--c:var(--azul)"><i>Semanas 3 a 6</i><b>Corrigir</b>
+      <div class="d90" style="flex:4;--c:var(--azul)"><i>Semanas 3 a 6</i><b>Cortar o que não vende</b>
         <p><strong>Fazer:</strong> desligar palavra, público e criativo que não traz pedido.</p>
         <p><strong>Olhar:</strong> custo por pedido de contrato.</p>
         <p><strong>Passa quando:</strong> nada gastando 7 dias sem pedido.</p></div>
-      <div class="d90" style="flex:4;--c:var(--turq)"><i>Semanas 7 a 10</i><b>Escalar</b>
+      <div class="d90" style="flex:4;--c:var(--turq)"><i>Semanas 7 a 10</i><b>Pôr verba no que vende</b>
         <p><strong>Fazer:</strong> colocar mais verba no que traz pedido mais barato.</p>
         <p><strong>Olhar:</strong> contratos assinados por semana.</p>
         <p><strong>Passa quando:</strong> o custo por contrato ficar estável.</p></div>
-      <div class="d90" style="flex:2;--c:var(--amarelo)"><i>Semanas 11 e 12</i><b>Decidir</b>
+      <div class="d90" style="flex:2;--c:var(--amarelo)"><i>Semanas 11 e 12</i><b>Fixar a verba do ano</b>
         <p><strong>Fazer:</strong> fixar a verba do ano e mirar 20 contratos por mês.</p>
         <p><strong>Olhar:</strong> custo por contrato e retorno.</p></div>
     </div>
@@ -1068,16 +1086,16 @@
 <!-- 05 média e grande -->
 <section id="grandes" class="gd">
   <div class="wrap">
-    <h2 class="gig">Empresa grande: a venda começa numa conversa.</h2>
+    <h2 class="gig">Empresas com mais de 50 funcionários: marcar 8 diagnósticos gratuitos por mês.</h2>
     <p class="intro">De 50 funcionários para cima, quem decide é um grupo: RH, SESMT, financeiro e diretoria. Por isso a gente escolhe 50 empresas do Paraná, aparece para elas em vários lugares e oferece uma conversa, não um plano.</p>
   </div>
   <div class="wrap oferta7"><div>Diagnóstico gratuito de SST e NR 01: 30 minutos com o engenheiro.<small>É a única oferta para empresa grande. Tudo o que vem abaixo serve para essas 50 empresas aceitarem a conversa.</small></div></div>
   <div class="wrap">
     <ol class="jornada">
-      <li><i>1</i><b>Escolher</b><p>A lista das 50 empresas alvo, de 50 a 1.000 funcionários, no Paraná.</p></li>
-      <li><i>2</i><b>Aparecer</b><p>LinkedIn Ads para o RH, DP e SESMT dessas empresas, com a Visita Técnica e o guia “NR 01 para empresas com mais de 50 pessoas”. O Amauri se conecta com elas no LinkedIn.</p></li>
-      <li><i>3</i><b>Convidar</b><p>Quem pesquisou no Google ou viu o vídeo recebe o convite para o diagnóstico e para o Café com RH no remarketing.</p></li>
-      <li><i>4</i><b>Conversar</b><p>O comercial liga, faz o diagnóstico e leva a proposta.</p></li>
+      <li><i>1</i><b>Escolher 50 empresas</b><p>A lista das 50 empresas alvo, de 50 a 1.000 funcionários, no Paraná.</p></li>
+      <li><i>2</i><b>Aparecer no LinkedIn delas</b><p>LinkedIn Ads para o RH, DP e SESMT dessas empresas, com o Quem Trabalha e o guia “NR 01 para empresas com mais de 50 pessoas”. O Amauri se conecta com elas no LinkedIn.</p></li>
+      <li><i>3</i><b>Convidar para o diagnóstico</b><p>Quem pesquisou no Google ou viu o vídeo recebe o convite para o diagnóstico e para o Café com RH no remarketing.</p></li>
+      <li><i>4</i><b>Ligar e levar a proposta</b><p>O comercial liga, faz o diagnóstico e leva a proposta.</p></li>
     </ol>
 
     <div class="gd-nums">
@@ -1091,7 +1109,7 @@
 <!-- 06 feed -->
 <section id="posts">
   <div class="wrap">
-    <h2 class="gig">Trouxemos o feed xadrez por três motivos.</h2>
+    <h2 class="gig">Por que o Instagram vai alternar post de data e post de conteúdo.</h2>
     <div class="fx">
       <div>
         <ol class="motivos">
@@ -1125,7 +1143,7 @@
 
 <section id="ano" class="ano ano-v5">
   <div class="wrap">
-    <h2>O feed de cada mês</h2>
+    <h2>Os posts do Instagram de 2027, mês a mês.</h2>
     <p class="intro">Os posts vêm direto do calendário de conteúdo 2027, com as mudanças feitas lá. Use as setas para trocar de mês.</p>
     <div class="mes-v5" id="painel"></div>
   </div>
@@ -1135,13 +1153,12 @@
 <!-- 04 -->
 <section id="lancamento">
   <div class="wrap">
-    <h2>eProtege Hub: a gestão do colaborador num lugar só, lançada em 28 de abril</h2>
+    <h2>28 de abril: lançamento do eProtege Hub, o sistema onde o RH guarda documentos, atestados e terceiros.</h2>
     <p class="intro">O lançamento é a prova concreta da virada. Não adianta dizer que cuidamos do colaborador se não houver um produto para mostrar. A data é o Dia Mundial da Segurança e Saúde no Trabalho, no auge do Abril Verde.</p>
 
     <div class="fases">
       <div>
-        <div class="q">Fevereiro</div>
-        <h3>Aquecer a dor</h3>
+        <h3>Fevereiro: falar dos problemas que o Hub resolve</h3>
         <ul>
           <li>Série "Isso acontece na sua empresa?": WhatsApp do RH sem controle, ASO vencido, terceiro sem documento</li>
           <li>Enquetes nos stories para medir qual dor pega mais</li>
@@ -1149,8 +1166,7 @@
         </ul>
       </div>
       <div>
-        <div class="q">Março</div>
-        <h3>Revelar aos poucos</h3>
+        <h3>Março: mostrar o Hub aos poucos e abrir a lista de espera</h3>
         <ul>
           <li>Lista de acesso antecipado (página simples, nome, empresa, funcionários)</li>
           <li>Bastidores: a equipe testando, telas borradas, contagem regressiva</li>
@@ -1158,8 +1174,7 @@
         </ul>
       </div>
       <div class="destaque">
-        <div class="q">28 de abril</div>
-        <h3>Lançar</h3>
+        <h3>28 de abril: lançar ao vivo no YouTube</h3>
         <ul>
           <li>Live de demonstração no YouTube com o Amauri e a equipe técnica</li>
           <li>Café com RH presencial para clientes e convidados</li>
@@ -1168,11 +1183,10 @@
         </ul>
       </div>
       <div>
-        <div class="q">Maio e junho</div>
-        <h3>Sustentar</h3>
+        <h3>Maio e junho: mostrar clientes usando o Hub</h3>
         <ul>
           <li>Demonstração ao vivo toda quinzena, 20 minutos</li>
-          <li>Primeiros casos de clientes contados no Visita Técnica</li>
+          <li>Primeiros clientes contando como usam, no Quem Trabalha</li>
           <li>Dia do Profissional de RH (03/06) como segundo pico</li>
           <li>Balanço do semestre em julho</li>
         </ul>
@@ -1181,7 +1195,7 @@
 
     <div class="produto">
       <div>
-        <h3>O que se lança</h3>
+        <h3>O que o cliente recebe no eProtege Hub</h3>
         <p>O Portal do Cliente reunido sob um nome só, <b>eProtege Hub</b>, com o que já existe e o que fecha a promessa de gestão do colaborador:</p>
         <ul>
           <li>Documentos de SST guardados e com vencimento</li>
@@ -1192,7 +1206,7 @@
         </ul>
       </div>
       <div>
-        <h3>Por que esse e não outro</h3>
+        <h3>Por que lançar o Hub e não outro produto</h3>
         <p>É o que nenhum concorrente de Curitiba tem para mostrar. Hult vende conveniência, Apto vende diagnóstico, SESI vende preço de associado. Um produto que o RH usa todo dia muda a conversa de preço de exame para valor de gestão, e segura o cliente por mais tempo.</p>
       </div>
     </div>
@@ -1202,10 +1216,10 @@
 <!-- 05 -->
 <section id="quadros">
   <div class="wrap">
-    <h2>Três quadros fixos no YouTube, com dia certo</h2>
-    <p class="intro">Nada de tema genérico. Cada pauta é uma situação que acontece de verdade nas empresas e que divide opinião.</p>
+    <h2>Dois programas fixos no YouTube: RH Perguntou e Quem Trabalha.</h2>
+    <p class="intro">Cada episódio responde uma situação real que o RH ou o dono da empresa vive, com o título igual ao que as pessoas pesquisam.</p>
 
-    <div class="quadros tres">
+    <div class="quadros dois">
       <div class="quadro">
         <div class="cab" style="--c:var(--azul)">
           <div class="nome">RH Perguntou</div>
@@ -1215,17 +1229,6 @@
           <div><b>Quinzenal</b>terças, 1ª e 3ª do mês</div>
           <div><b>6 a 10 min</b>no YouTube</div>
           <div><b>2 Reels</b>no Instagram e LinkedIn</div>
-        </div>
-      </div>
-      <div class="quadro">
-        <div class="cab" style="--c:var(--turq)">
-          <div class="nome">Visita Técnica</div>
-          <p>A equipe vai até uma empresa cliente e mostra o risco que ninguém vê. O colaborador é o protagonista, o dono ou o RH conta o resultado.</p>
-        </div>
-        <div class="ficha">
-          <div><b>Mensal</b>última quinta do mês</div>
-          <div><b>8 a 12 min</b>no YouTube</div>
-          <div><b>1 Reel</b>no Instagram e LinkedIn</div>
         </div>
       </div>
       <div class="quadro novo">
@@ -1241,7 +1244,7 @@
       </div>
     </div>
 
-    <h3 class="tit-bloco">Quem Trabalha: quatro perguntas fixas</h3>
+    <h3 class="tit-bloco">As 4 perguntas que todo colaborador responde no Quem Trabalha</h3>
     <div class="perguntas">
       <div><p>Entrevista curta, no local de trabalho. O colaborador assina a autorização de imagem, o RH aprova antes de sair e nenhum dado de saúde pessoal aparece no vídeo.</p></div>
       <ol>
@@ -1252,35 +1255,20 @@
       </ol>
     </div>
 
-    <div class="pautas tres">
-      <div>
-        <h3>Pautas do RH Perguntou</h3>
-        <div class="pauta-lista" id="pautas-rh"></div>
-      </div>
-      <div>
-        <h3>Pautas do Visita Técnica</h3>
-        <div class="pauta-lista" id="pautas-vt"></div>
-      </div>
-      <div>
-        <h3>Pautas do Quem Trabalha</h3>
-        <div class="pauta-lista" id="pautas-qt"></div>
-      </div>
-    </div>
-
     <div class="multiplica">
       <div>1 gravação vira</div>
       <div><b>1</b>episódio no YouTube</div>
       <div><b>1 a 2</b>Reels no Instagram e no LinkedIn</div>
       <div><b>1</b>público de remarketing para o anúncio</div>
     </div>
-    <p class="fonte">Sem Shorts. Gravação em lote: um dia por mês grava os dois RH Perguntou; o Quem Trabalha é gravado no mesmo dia e na mesma empresa da Visita Técnica, sem criar mais um dia de produção. Rosto fixo nos quadros cria reconhecimento: sugerido uma pessoa da equipe técnica e o Amauri como convidado.</p>
+    <p class="fonte">Sem Shorts. Gravação em lote: um dia por mês grava os dois RH Perguntou. O Quem Trabalha é gravado numa ida por mês a uma empresa cliente. Rosto fixo nos quadros cria reconhecimento: sugerido uma pessoa da equipe técnica e o Amauri como convidado.</p>
   </div>
 </section>
 
 <!-- 09 eventos -->
 <section id="eventos">
   <div class="wrap">
-    <h2 class="gig">Onde a eProtege vai estar em 2027.</h2>
+    <h2 class="gig">Feiras, congressos e encontros em que a eProtege vai estar em 2027.</h2>
     <div class="niveis">
       <span><i style="background:var(--navy)"></i><b>Estande</b></span>
       <span><i style="background:var(--turq)"></i><b>Visita ou palestra</b></span>
@@ -1349,8 +1337,6 @@ const VT = [
   {mes:"Dez", t:"Restaurante na alta temporada", p:"Cozinha quente, faca, piso molhado e horas extras de fim de ano."}
 ];
 function pautaHTML(x){ return `<div class="pauta${x.piloto?' piloto':''}"><div class="q">${x.mes}</div><div><b>${x.t}${x.piloto?'<span class="tag-piloto">(piloto)</span>':''}</b><p>${x.p}</p></div></div>`; }
-document.getElementById('pautas-rh').innerHTML = RH.map(pautaHTML).join('');
-document.getElementById('pautas-vt').innerHTML = VT.map(pautaHTML).join('');
 const QT = [
   {mes:"Mar", t:"Fez o ASO de manhã e começou a trabalhar à tarde", p:"O primeiro emprego de carteira assinada, contado por quem entrou no mesmo dia."},
   {mes:"Abr", t:"O RH que usa o Hub, pelo olhar da equipe", p:"O que mudou para quem entrega atestado e documento depois do lançamento."},
@@ -1363,10 +1349,9 @@ const QT = [
   {mes:"Nov", t:"Quem trabalha de madrugada no CEASA", p:"Sono, carga e frio, por quem vive isso todo dia."},
   {mes:"Dez", t:"O que eu desejo para o ano que vem", p:"Episódio de fim de ano com colaboradores de vários clientes."}
 ];
-document.getElementById('pautas-qt').innerHTML = QT.map(pautaHTML).join('');
 const QD = k => k==="rh"||k==="vt"||k==="qt";
 const rhDo = m => RH.filter(x=>x.mes===m && !x.piloto).map(x=>"RH Perguntou: "+x.t);
-const vtDo = m => VT.filter(x=>x.mes===m).map(x=>"Visita Técnica: "+x.t);
+const vtDo = m => [];
 
 /* itens começando com "✓" aparecem como feitos */
 const MESES = [
@@ -1528,7 +1513,7 @@ function feedDoMes(i){
   const cal = (i===0?PRONTAS:[]).concat(POSTS.filter(p=>p.date.startsWith("2027")&&dt(p.date).getMonth()===i).map(p=>Object.assign({k:p.cat in ESQ?p.cat:"data",img:ARTE_DO_DIA[p.date]},p)));
   let rh = RH.filter(x=>x.mes===m && !x.piloto);
   if (m==="Fev") rh = RH.filter(x=>x.piloto).slice(0,2); // estreia com 2 pilotos gravados em janeiro
-  const vt = VT.filter(x=>x.mes===m);
+  const vt = [];
   const q = [];
   rh.forEach((x,k)=>q.push({k:"rh",date:ter[k===0?1:3]||ter[ter.length-1],title:x.t,idea:x.p}));
   vt.forEach(x=>q.push({k:"vt",date:ter[2]||ter[ter.length-1],title:x.t,idea:x.p}));
@@ -1614,13 +1599,13 @@ mostrar(new Date().getFullYear()===2027 ? new Date().getMonth() : 0);
 (function(){
   const COR={auto:'var(--navy)',app:'var(--azul)',psi:'var(--turq)',aep:'var(--amarelo)'};
   const R=[
-    {t:'O WhatsApp do RH',d:'Pedido, atestado, reclamação e print, tudo misturado num celular. Quem responde, o que vira prova, como organizar.',c:['Episódio do RH Perguntou no YouTube','Reel no Instagram','Post no LinkedIn'],p:'app',o:'Documentos e atestados num lugar só, no Hub'},
-    {t:'Afastamento e retorno',d:'INSS, estabilidade, quem volta sem condição, quem some. Onde o RH mais erra e mais perde processo.',c:['Episódios do RH Perguntou','LinkedIn do Amauri'],p:'app',o:'Atestados e exame de retorno controlados no sistema'},
-    {t:'Terceiros dentro de casa',d:'A terceirizada se acidenta na sua empresa e a conta vem para você. Responsabilidade solidária sem juridiquês.',c:['Visita Técnica numa indústria','LinkedIn','Anúncio para empresa grande'],p:'app',o:'Gestão de Terceiros no Hub'},
-    {t:'Saúde mental e NR-01',d:'Burnout como doença do trabalho, gestor que adoece a equipe, o que a lei passou a exigir.',c:['YouTube e Reel','Anúncio no Google e no Meta','Palestra de SIPAT'],p:'psi',o:'Questionário e painel de riscos psicossociais'},
-    {t:'Liderança e assédio',d:'Onde termina a cobrança e começa o assédio. O dia seguinte à denúncia.',c:['RH Perguntou de agosto','Palestra nas SIPATs','LinkedIn'],p:'psi',o:'Psicossocial, Canal de Denúncias e palestra'},
-    {t:'Dor nas costas e posto de trabalho',d:'Cadeira, tela, peso, ritmo. A NR-17 pede a AEP e a maioria das empresas nem sabe o que é.',c:['Visita Técnica','Reel no Instagram','LinkedIn'],p:'aep',o:'Avaliação Ergonômica Preliminar'},
-    {t:'O dono sem tempo',d:'O que é obrigatório de verdade para quem tem 2 a 20 funcionários, e quanto custa não ter.',c:['Reel no Instagram','Anúncio no Meta e no Google'],p:'auto',o:'Proposta pela LP, sem reunião'}
+    {t:'O RH recebe atestado, pedido e reclamação pelo WhatsApp e perde o controle',d:'Pedido, atestado, reclamação e print, tudo misturado num celular. Quem responde, o que vira prova, como organizar.',c:['Episódio do RH Perguntou no YouTube','Reel no Instagram','Post no LinkedIn'],p:'app',o:'Documentos e atestados num lugar só, no Hub'},
+    {t:'O funcionário se afasta pelo INSS e o RH não sabe o que fazer na volta',d:'INSS, estabilidade, quem volta sem condição, quem some. Onde o RH mais erra e mais perde processo.',c:['Episódios do RH Perguntou','LinkedIn do Amauri'],p:'app',o:'Atestados e exame de retorno controlados no sistema'},
+    {t:'A terceirizada se acidenta dentro da empresa e a conta fica com o cliente',d:'A terceirizada se acidenta na sua empresa e a conta vem para você. Responsabilidade solidária sem juridiquês.',c:['Quem Trabalha numa indústria','LinkedIn','Anúncio para empresa grande'],p:'app',o:'Gestão de Terceiros no Hub'},
+    {t:'A NR 01 passou a cobrar saúde mental e a empresa não sabe por onde começar',d:'Burnout como doença do trabalho, gestor que adoece a equipe, o que a lei passou a exigir.',c:['YouTube e Reel','Anúncio no Google e no Meta','Palestra de SIPAT'],p:'psi',o:'Questionário e painel de riscos psicossociais'},
+    {t:'O gestor cobra demais, vira assédio e o RH só descobre na denúncia',d:'Onde termina a cobrança e começa o assédio. O dia seguinte à denúncia.',c:['RH Perguntou de agosto','Palestra nas SIPATs','LinkedIn'],p:'psi',o:'Psicossocial, Canal de Denúncias e palestra'},
+    {t:'O funcionário tem dor nas costas e a empresa não tem a AEP que a NR 17 pede',d:'Cadeira, tela, peso, ritmo. A NR-17 pede a AEP e a maioria das empresas nem sabe o que é.',c:['Reel no Instagram','LinkedIn','Anúncio no Google'],p:'aep',o:'Avaliação Ergonômica Preliminar'},
+    {t:'O dono de empresa pequena não sabe o que é obrigatório e não tem tempo para reunião',d:'O que é obrigatório de verdade para quem tem 2 a 20 funcionários, e quanto custa não ter.',c:['Reel no Instagram','Anúncio no Meta e no Google'],p:'auto',o:'Proposta pela LP, sem reunião'}
   ];
   const el=document.getElementById('rotas7');
   if(!el) return;
