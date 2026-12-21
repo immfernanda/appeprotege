@@ -486,125 +486,107 @@
     .caminho,.canais-linha{grid-template-columns:1fr}
   }
 
-  /* ===== v7: página mais curta, uma ideia por dobra ===== */
-  .v7-tag{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--turq);margin-bottom:14px}
-  .sub{margin-top:72px}
+  /* ===== v7: tipografia grande, blocos chapados, linhas finas. Sem rótulo em cima de título, sem caixa alta espaçada, sem pílula, sem bolinha ===== */
+  h2.gig{font-size:clamp(38px,5.4vw,72px);font-weight:900;line-height:.98;letter-spacing:-.035em;max-width:1000px}
+  .tit-bloco{font-size:clamp(24px,2.6vw,32px);font-weight:900;letter-spacing:-.02em;color:var(--navy);margin-top:80px}
+  .num-gig{display:block;font-size:clamp(56px,7vw,96px);font-weight:900;line-height:.9;letter-spacing:-.04em;color:var(--navy);margin-top:28px}
 
   /* virada */
-  .cmp{margin-top:44px;border-top:3px solid var(--navy)}
-  .cmp-lin{display:grid;grid-template-columns:200px 1fr 1fr;border-bottom:1px solid var(--linha)}
-  .cmp-lin > *{padding:16px 20px;font-size:15.5px}
-  .cmp-lin > b{padding-left:0;color:var(--navy);font-size:14px;align-self:center}
-  .cmp-outra{background:var(--fundo);color:#7A8A9C}
-  .cmp-nos{background:var(--navy);color:#fff;font-weight:700;position:relative;padding-left:46px!important}
-  .cmp-nos::before{content:"✓";position:absolute;left:20px;top:16px;color:var(--amarelo);font-weight:900}
-  .cmp-cab > *{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
-  .cmp-cab .cmp-nos{padding-left:20px!important}
-  .cmp-cab .cmp-nos::before{display:none}
-  .cmp-cab .cmp-nos img{height:26px;display:block}
-  .cmp-cab .cmp-outra{color:var(--cinza);align-self:stretch;display:flex;align-items:center}
-  .cmp-lin:not(.cmp-cab) .cmp-nos{border-top:1px solid rgba(255,255,255,.12)}
-  .assinatura{margin-top:40px;font-size:clamp(24px,3vw,36px);font-weight:900;line-height:1.15;color:var(--navy);letter-spacing:-.02em;max-width:820px;border-left:8px solid var(--amarelo);padding-left:22px}
+  #virada{padding-bottom:0}
+  .cmp{margin-top:48px}
+  .cmp-lin{display:grid;grid-template-columns:210px 1fr 1.2fr;gap:32px;border-top:1px solid var(--linha);padding:18px 0;align-items:baseline}
+  .cmp-lin > b{font-size:14px;color:var(--cinza);font-weight:600}
+  .cmp-outra{font-size:16px;color:#8696A8}
+  .cmp-nos{font-size:20px;font-weight:800;color:var(--navy);line-height:1.25}
+  .cmp-cab{border-top:3px solid var(--navy);padding-top:16px}
+  .cmp-cab .cmp-outra{font-size:16px;font-weight:700;color:#8696A8}
+  .cmp-cab .cmp-nos{font-size:24px;font-weight:900;color:var(--azul)}
+  .assinatura{background:var(--amarelo);color:var(--navy);margin-top:72px;padding:56px 0}
+  .assinatura .wrap{font-size:clamp(32px,4.6vw,62px);font-weight:900;line-height:1;letter-spacing:-.035em}
 
   /* portas */
-  .portas7{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
-  .pt{display:flex;flex-direction:column;border:1px solid var(--linha);border-top:6px solid var(--c);padding:24px 22px 20px;text-decoration:none;color:var(--texto);background:#fff;transition:transform .15s,box-shadow .15s}
-  a.pt:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,27,74,.12)}
-  .pt-pub{font-size:12.5px;font-weight:700;color:var(--cinza);min-height:34px}
-  .pt b{font-size:26px;font-weight:900;color:var(--navy);line-height:1.05;letter-spacing:-.02em;margin-top:10px}
-  .pt p{font-size:14.5px;color:var(--cinza);margin-top:10px;flex:1}
-  .pt-st{margin-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800;color:#7A8A9C;text-transform:uppercase;letter-spacing:.04em}
-  .pt-st::before{content:"";width:8px;height:8px;border-radius:50%;background:#B8C4D2;margin-right:8px}
-  .pt-st.on{color:var(--verde)}
-  .pt-st.on::before{background:var(--verde)}
-  .pt-st i{margin-left:auto;font-style:normal;color:var(--navy);text-transform:none;letter-spacing:0;font-size:14px;border-bottom:2px solid var(--amarelo)}
-  .rotas7{margin-top:28px;border-top:3px solid var(--navy)}
-  .r7-cab,.r7{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;align-items:center}
-  .r7-cab{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--cinza);padding:12px 0}
-  .r7{padding:18px 0;border-top:1px solid var(--linha);position:relative}
-  .r7 h4{font-size:17px}
-  .r7 h4 + p{font-size:13.5px;color:var(--cinza);margin-top:3px}
-  .r7-can{display:flex;flex-wrap:wrap;gap:6px;position:relative}
-  .r7-can span{font-size:12.5px;font-weight:600;padding:4px 10px;background:var(--fundo);color:var(--navy)}
-  .r7-fim{display:flex;flex-direction:column;padding:12px 16px;background:var(--c);color:#fff;position:relative}
-  .r7-fim::before{content:"→";position:absolute;left:-24px;top:50%;transform:translateY(-50%);color:var(--c);font-weight:900;font-size:18px}
-  .r7-fim b{font-size:15px}
-  .r7-fim small{font-size:12.5px;opacity:.9}
-  .r7-fim.esc{color:var(--navy)}
+  .portas7{margin-top:44px;border-top:3px solid var(--navy)}
+  .pt{display:grid;grid-template-columns:330px 1fr 190px;gap:32px;align-items:center;padding:26px 0 26px 30px;border-bottom:1px solid var(--linha);text-decoration:none;color:var(--texto);position:relative}
+  .pt::before{content:"";position:absolute;left:0;top:26px;bottom:26px;width:12px;background:var(--c)}
+  .pt b{font-size:clamp(30px,3.4vw,44px);font-weight:900;color:var(--navy);line-height:1;letter-spacing:-.03em}
+  .pt p{font-size:16px;color:var(--cinza)}
+  .pt-st{font-size:15px;font-weight:700;color:#8696A8;text-align:right}
+  .pt-st.on{color:var(--navy);text-decoration:underline;text-decoration-color:var(--amarelo);text-decoration-thickness:3px;text-underline-offset:5px}
+  a.pt:hover b{color:var(--azul)}
+  .rotas7{margin-top:32px;border-top:3px solid var(--navy)}
+  .r7{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--linha)}
+  .r7 h4{font-size:20px;font-weight:800;letter-spacing:-.01em}
+  .r7 h4 + p{font-size:14px;color:var(--cinza);margin-top:4px}
+  .r7-can{font-size:14.5px;color:var(--texto)}
+  .r7-fim b{display:block;font-size:20px;font-weight:900;color:var(--c);letter-spacing:-.01em}
+  .r7-fim b::before{content:"→ "}
+  .r7-fim small{font-size:13.5px;color:var(--cinza)}
+  .r7-fim.esc b{color:#B98900}
 
   /* pequena empresa */
   .pq-cab{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end}
-  .conta7{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;margin-top:52px;padding-top:36px;border-top:6px solid var(--navy);align-items:start}
-  .conta7 > div > p{margin-top:12px;color:var(--cinza)}
-  .custo{margin-top:28px;padding:22px;background:var(--fundo);border-left:6px solid var(--amarelo)}
-  .custo b{display:block;font-size:34px;font-weight:900;color:var(--navy);line-height:1}
-  .custo span{display:block;font-size:14px;color:var(--cinza);margin-top:8px}
-  .funil7{display:flex;flex-direction:column;align-items:center}
-  .f7{width:var(--w);min-width:130px;background:var(--c);color:var(--t,#fff);padding:14px 18px;display:flex;align-items:baseline;justify-content:center;gap:10px}
-  .f7 b{font-size:32px;font-weight:900;line-height:1}
-  .f7 span{font-size:14px;font-weight:600}
-  .funil7 em{font-style:normal;font-size:13px;font-weight:700;color:var(--cinza);padding:6px 0}
-  .funil7 em::before{content:"↓ "}
+  .conta7{display:grid;grid-template-columns:1.3fr 1fr;gap:64px;margin-top:28px;align-items:center}
+  .conta-txt p{color:var(--cinza);font-size:16px}
+  .conta-txt p + .num-gig{margin-top:32px}
+  .conta-txt .num-gig + p{margin-top:8px}
+  .funil7{display:flex;flex-direction:column;align-items:flex-start}
+  .f7{width:var(--w);min-width:230px;white-space:nowrap;background:var(--c);color:var(--t,#fff);padding:16px 20px;display:flex;align-items:baseline;gap:12px}
+  .f7 b{font-size:40px;font-weight:900;line-height:1;letter-spacing:-.03em}
+  .f7 span{font-size:15px;font-weight:600}
+  .funil7 em{font-style:normal;font-size:14px;font-weight:600;color:var(--cinza);padding:8px 0 8px 20px}
 
   /* como a campanha funciona */
   .cf{background:var(--fundo)}
-  .split7{display:flex;height:58px;color:#fff;font-size:13.5px;margin-top:36px}
-  .split7 div{padding:9px 14px}
-  .split7 b{display:block;font-size:18px}
-  .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
-  .passo{background:#fff;padding:28px 26px;border-top:6px solid var(--c)}
-  .ps-n{font-size:13px;font-weight:800;color:var(--c);text-transform:uppercase;letter-spacing:.05em}
-  .passo h3{font-size:28px;margin-top:6px}
-  .ps-v{display:block;font-size:40px;font-weight:900;color:var(--navy);line-height:1;margin-top:10px}
-  .passo > p{font-size:15px;color:var(--cinza);margin-top:14px}
-  .passo details{margin-top:18px;border-top:1px solid var(--linha);padding-top:12px}
-  .passo summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--navy);list-style:none}
+  .split7{display:flex;height:64px;color:#fff;font-size:14px;margin-top:40px}
+  .split7 div{padding:10px 16px}
+  .split7 b{display:block;font-size:20px}
+  .passos{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px}
+  .passo{padding:0 32px}
+  .passo:first-child{padding-left:0}
+  .passo + .passo{border-left:1px solid #C9D3DE}
+  .passo h3{font-size:22px;font-weight:800}
+  .passo h3 em{font-style:normal;font-weight:900;margin-right:4px}
+  .ps-v{display:block;font-size:clamp(48px,5vw,68px);font-weight:900;color:var(--navy);line-height:1;letter-spacing:-.04em;margin-top:12px}
+  .passo > p{font-size:15.5px;color:var(--cinza);margin-top:16px}
+  .passo details{margin-top:20px;border-top:1px solid #C9D3DE;padding-top:14px}
+  .passo summary{cursor:pointer;font-weight:800;font-size:15px;color:var(--navy);list-style:none;text-decoration:underline;text-decoration-color:var(--amarelo);text-decoration-thickness:3px;text-underline-offset:5px}
   .passo summary::-webkit-details-marker{display:none}
-  .passo summary::after{content:" +";color:var(--turq)}
-  .passo details[open] summary::after{content:" −"}
-  .ps-lista{list-style:none;margin-top:10px}
-  .ps-lista li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--linha);font-size:14.5px;font-weight:700;color:var(--navy)}
-  .ps-lista small{display:block;font-weight:500;color:var(--cinza);font-size:13px;margin-top:2px}
+  .ps-lista{list-style:none;margin-top:12px}
+  .ps-lista li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #C9D3DE;font-size:15px;font-weight:700;color:var(--navy)}
+  .ps-lista small{display:block;font-weight:500;color:var(--cinza);font-size:13.5px;margin-top:2px}
   .ps-lista b{white-space:nowrap}
-  .ps-nota{font-size:13px;color:var(--cinza);margin-top:10px}
-  .dias90{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
-  .d90{background:#fff;border-top:8px solid var(--c);padding:24px 22px;position:relative}
-  .d90:not(:last-child)::after{content:"";position:absolute;right:-13px;top:40px;width:0;height:0;border-left:10px solid var(--c);border-top:9px solid transparent;border-bottom:9px solid transparent;z-index:1}
-  .d90 i{display:block;font-style:normal;font-size:13px;font-weight:800;color:var(--cinza)}
-  .d90 b{display:block;font-size:30px;font-weight:900;color:var(--navy);letter-spacing:-.02em;margin:4px 0 14px}
-  .d90 p{font-size:14px;color:var(--texto);padding:10px 0;border-top:1px solid var(--linha)}
-  .d90 p span{display:block;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--turq);margin-bottom:2px}
-  .semanas{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:16px}
-  .semanas span{height:10px;background:var(--c)}
+  .ps-nota{font-size:13.5px;color:var(--cinza);margin-top:10px}
+  .semanas{display:flex;height:14px;margin-top:36px;gap:4px}
+  .dias90{display:flex;gap:4px}
+  .d90{padding:20px 24px 0 0}
+  .d90 i{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--cinza)}
+  .d90 b{display:block;font-size:clamp(28px,3vw,40px);font-weight:900;color:var(--navy);letter-spacing:-.03em;line-height:1;margin:6px 0 16px}
+  .d90 p{font-size:14.5px;color:var(--texto);padding:8px 0;border-top:1px solid #C9D3DE}
+  .d90 strong{color:var(--navy)}
 
   /* média e grande */
   .gd{background:var(--navy);color:#fff;border-bottom:0}
   .gd h2{color:#fff}
   .gd .intro{color:#C9D6E8}
-  .gd .v7-tag{color:var(--amarelo)}
-  .oferta7{margin-top:36px;background:var(--amarelo);color:var(--navy);padding:26px 30px;display:flex;gap:24px;align-items:center}
-  .oferta7 span{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;border-right:2px solid var(--navy);padding-right:24px}
-  .oferta7 b{font-size:clamp(20px,2.4vw,28px);font-weight:900;line-height:1.2}
-  .jornada{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:44px;counter-reset:j}
-  .jornada li{border-top:2px solid rgba(255,255,255,.3);padding-top:18px;position:relative}
-  .jornada i{position:absolute;top:-17px;left:0;width:32px;height:32px;border-radius:50%;background:var(--turq);color:#fff;font-style:normal;font-weight:900;display:grid;place-items:center;font-size:15px}
-  .jornada b{display:block;font-size:22px;font-weight:900;margin-top:14px}
-  .jornada p{font-size:14.5px;color:#C9D6E8;margin-top:6px}
-  .gd-nums{display:grid;grid-template-columns:1fr 1fr 1.3fr;margin-top:48px;border-top:1px solid rgba(255,255,255,.3)}
-  .gd-nums div{padding:22px 20px 0 0;font-size:14px;color:#C9D6E8}
-  .gd-nums b{display:block;font-size:40px;font-weight:900;color:var(--amarelo);line-height:1.1}
+  .oferta7{background:var(--amarelo);color:var(--navy);margin-top:48px;padding:48px 0}
+  .oferta7 .wrap{font-size:clamp(28px,3.8vw,52px);font-weight:900;line-height:1.02;letter-spacing:-.03em;max-width:1160px}
+  .jornada{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px}
+  .jornada li{padding:0 28px;border-left:1px solid rgba(255,255,255,.25)}
+  .jornada li:first-child{padding-left:0;border-left:0}
+  .jornada i{display:block;font-style:normal;font-size:64px;font-weight:900;line-height:.9;color:var(--turq2);letter-spacing:-.04em}
+  .jornada b{display:block;font-size:24px;font-weight:900;margin-top:12px}
+  .jornada p{font-size:15px;color:#C9D6E8;margin-top:8px}
+  .gd-nums{display:grid;grid-template-columns:1fr 1fr 1.3fr;margin-top:56px;border-top:1px solid rgba(255,255,255,.3)}
+  .gd-nums div{padding:24px 20px 0 0;font-size:14.5px;color:#C9D6E8}
+  .gd-nums b{display:block;font-size:clamp(36px,4vw,52px);font-weight:900;color:var(--amarelo);line-height:1.05;letter-spacing:-.03em}
 
   /* feed */
-  .fx{display:grid;grid-template-columns:1fr 300px;gap:64px;margin-top:40px;align-items:start}
-  .motivos{list-style:none;counter-reset:m;margin-bottom:32px}
-  .motivos li{counter-increment:m;position:relative;padding:18px 0 18px 56px;border-bottom:1px solid var(--linha);font-size:15.5px;color:var(--cinza)}
-  .motivos li::before{content:counter(m);position:absolute;left:0;top:16px;font-size:40px;font-weight:900;color:var(--turq);line-height:1}
-  .quadros.tres .ficha div{padding:14px 12px;font-size:13px}
-  .quadros.tres .ficha b{font-size:15px;white-space:nowrap}
-  .cmp-cab .cmp-nos b{color:var(--amarelo);font-size:15px;letter-spacing:.02em;text-transform:none}
-  .motivos b{color:var(--navy);font-size:17px}
+  .fx{display:grid;grid-template-columns:1fr 300px;gap:64px;margin-top:44px;align-items:start}
+  .motivos{list-style:none;counter-reset:m;margin-bottom:32px;border-top:3px solid var(--navy)}
+  .motivos li{counter-increment:m;position:relative;padding:20px 0 20px 64px;border-bottom:1px solid var(--linha);font-size:16px;color:var(--cinza)}
+  .motivos li::before{content:counter(m);position:absolute;left:0;top:14px;font-size:48px;font-weight:900;color:var(--turq);line-height:1;letter-spacing:-.04em}
+  .motivos b{color:var(--navy);font-size:18px}
   .fone-feed{position:sticky;top:24px}
-  .ritmo{margin-top:0}
   .mv-tit{display:flex;align-items:center;gap:18px}
   .mv-tit button{width:56px;height:56px;flex:none;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:24px;cursor:pointer;font-family:inherit}
   .mv-tit button:hover:not(:disabled){background:#fff;color:var(--navy)}
@@ -614,44 +596,47 @@
   .quadros.tres{grid-template-columns:repeat(3,1fr)}
   .quadro .cab .nome{font-size:30px}
   .quadro.novo .cab{color:var(--navy)}
-  .tag-novo{display:inline-block;font-size:11px;font-weight:800;background:var(--navy);color:#fff;padding:2px 8px;margin-bottom:10px;letter-spacing:.05em}
+  .quadros.tres .ficha div{padding:14px 12px;font-size:13px}
+  .quadros.tres .ficha b{font-size:15px;white-space:nowrap}
   .pautas.tres{grid-template-columns:repeat(3,1fr)}
-  .perguntas{margin-top:36px;background:var(--fundo);padding:28px 30px;display:grid;grid-template-columns:260px 1fr;gap:28px}
-  .perguntas ol{padding-left:22px;font-size:15px;color:var(--navy);font-weight:600}
-  .perguntas li{margin:4px 0}
-  .perguntas p{font-size:14px;color:var(--cinza);margin-top:8px}
+  .perguntas{margin-top:20px;display:grid;grid-template-columns:300px 1fr;gap:40px;border-top:3px solid var(--navy);padding-top:20px}
+  .perguntas ol{padding-left:24px;font-size:18px;color:var(--navy);font-weight:700}
+  .perguntas li{margin:4px 0 10px}
+  .perguntas p{font-size:15px;color:var(--cinza)}
 
   /* eventos */
-  .ev7{list-style:none;margin-top:28px;border-top:3px solid var(--navy);columns:2;column-gap:48px}
-  .ev7 li{display:grid;grid-template-columns:150px 1fr auto;gap:14px;align-items:center;padding:14px 0 14px 16px;border-bottom:1px solid var(--linha);position:relative;break-inside:avoid}
-  .ev7 li::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:5px;background:var(--c)}
-  .e-q{font-size:13.5px;font-weight:700;color:var(--azul)}
-  .ev7 b{color:var(--navy);font-size:15.5px}
-  .ev7 a{font-size:13px;font-weight:800;color:var(--navy);text-decoration:none;border:1px solid var(--navy);padding:5px 12px}
-  .ev7 a:hover{background:var(--navy);color:#fff}
-  .e-sem{font-size:12.5px;color:var(--cinza)}
+  .ev7{list-style:none;margin-top:28px;border-top:3px solid var(--navy);columns:2;column-gap:56px}
+  .ev7 li{display:grid;grid-template-columns:150px 1fr auto;gap:14px;align-items:baseline;padding:16px 0 16px 18px;border-bottom:1px solid var(--linha);position:relative;break-inside:avoid}
+  .ev7 li::before{content:"";position:absolute;left:0;top:20px;width:8px;height:8px;background:var(--c)}
+  .e-q{font-size:14px;font-weight:700;color:var(--azul)}
+  .ev7 b{color:var(--navy);font-size:17px;font-weight:800}
+  .ev7 a{font-size:14px;font-weight:800;color:var(--navy);text-decoration:underline;text-decoration-color:var(--amarelo);text-decoration-thickness:3px;text-underline-offset:5px;white-space:nowrap}
+  .e-sem{font-size:13.5px;color:var(--cinza)}
 
   @media (max-width:900px){
-    .cmp-lin{grid-template-columns:1fr 1fr}
-    .cmp-lin > b{grid-column:1/-1;padding:14px 0 6px}
+    .cmp-lin{grid-template-columns:1fr 1fr;gap:6px 20px}
+    .cmp-lin > b{grid-column:1/-1}
     .cmp-cab > span:first-child{display:none}
-    .portas7,.passos,.dias90,.jornada,.gd-nums,.quadros.tres,.pautas.tres{grid-template-columns:1fr}
-    .portas7{grid-template-columns:1fr 1fr}
-    .r7-cab{display:none}
-    .r7{grid-template-columns:1fr;gap:10px}
-    .r7-fim::before{display:none}
+    .pt{grid-template-columns:1fr;gap:8px;padding-left:26px}
+    .pt-st{text-align:left}
+    .r7{grid-template-columns:1fr;gap:8px}
     .pq-cab,.conta7,.fx,.perguntas{grid-template-columns:1fr}
+    .conta7{gap:32px}
+    .passos,.jornada,.gd-nums,.quadros.tres,.pautas.tres{grid-template-columns:1fr}
+    .passo,.passo:first-child{padding:28px 0;border-left:0!important;border-top:1px solid #C9D3DE}
+    .jornada li,.jornada li:first-child{padding:24px 0;border-left:0;border-top:1px solid rgba(255,255,255,.25)}
+    .semanas{display:none}
+    .dias90{flex-direction:column}
+    .d90{border-top:8px solid var(--navy);padding-top:16px;margin-top:16px}
     .fone-feed{position:static;justify-self:center}
-    .d90::after{display:none}
-    .oferta7{flex-direction:column;align-items:flex-start;gap:10px}
-    .oferta7 span{border:0;padding:0}
-    .jornada{gap:40px}
     .ev7{columns:1}
     .ev7 li{grid-template-columns:1fr auto}
     .ev7 .e-q{grid-column:1/-1}
     .mv-tit button{width:44px;height:44px}
+    .split7{flex-direction:column;height:auto}
+    .split7 div{flex:none!important}
   }
-  @media (max-width:560px){ .portas7{grid-template-columns:1fr} }
+  .tag-piloto{background:none;color:#B98900;font-size:13px;font-weight:800;padding:0;margin-left:6px;vertical-align:0}
 </style>
 </head>
 <body>
@@ -695,95 +680,74 @@
 </header>
 
 <!-- 01 virada -->
-<section id="virada" class="v7">
+<section id="virada">
   <div class="wrap">
-    <span class="v7-tag">A virada</span>
-    <h2>Medicina do trabalho, só que diferente.</h2>
+    <h2 class="gig">Medicina do trabalho, só que diferente.</h2>
     <p class="intro">Todo mundo faz exame, PGR e PCMSO. A eProtege faz isso e ainda organiza o resto: atestados, documentos, terceiros e NR 01 no celular do RH.</p>
 
-    <div class="cmp" role="table" aria-label="Medicina do trabalho qualquer comparada com a eProtege">
-      <div class="cmp-lin cmp-cab" role="row">
-        <span role="columnheader"></span>
-        <span class="cmp-outra" role="columnheader">Uma medicina do trabalho qualquer</span>
-        <span class="cmp-nos" role="columnheader"><b>eProtege</b></span>
-      </div>
-      <div class="cmp-lin" role="row"><b role="rowheader">Quando aparece</b><span class="cmp-outra" role="cell">Só quando precisa de exame ou laudo</span><span class="cmp-nos" role="cell">O ano todo, no celular do RH</span></div>
-      <div class="cmp-lin" role="row"><b role="rowheader">Como é comparada</b><span class="cmp-outra" role="cell">Pelo preço do exame</span><span class="cmp-nos" role="cell">Pelo tempo que poupa</span></div>
-      <div class="cmp-lin" role="row"><b role="rowheader">Documentos</b><span class="cmp-outra" role="cell">Entrega o papel e some</span><span class="cmp-nos" role="cell">Guarda e avisa quando vence</span></div>
-      <div class="cmp-lin" role="row"><b role="rowheader">Atestados e terceiros</b><span class="cmp-outra" role="cell">Não é com ela</span><span class="cmp-nos" role="cell">Gestão pelo eProtege Hub</span></div>
-      <div class="cmp-lin" role="row"><b role="rowheader">NR 01 psicossocial</b><span class="cmp-outra" role="cell">Proposta e reunião</span><span class="cmp-nos" role="cell">Questionário e painel pelo celular</span></div>
-      <div class="cmp-lin" role="row"><b role="rowheader">Atendimento</b><span class="cmp-outra" role="cell">Agenda para a semana que vem</span><span class="cmp-nos" role="cell">ASO no mesmo dia, mais de 750 clínicas</span></div>
+    <div class="cmp">
+      <div class="cmp-lin cmp-cab"><span></span><span class="cmp-outra">Uma medicina do trabalho qualquer</span><span class="cmp-nos">eProtege</span></div>
+      <div class="cmp-lin"><b>Quando aparece</b><span class="cmp-outra">Só quando precisa de exame ou laudo</span><span class="cmp-nos">O ano todo, no celular do RH</span></div>
+      <div class="cmp-lin"><b>Como é comparada</b><span class="cmp-outra">Pelo preço do exame</span><span class="cmp-nos">Pelo tempo que poupa</span></div>
+      <div class="cmp-lin"><b>Documentos</b><span class="cmp-outra">Entrega o papel e some</span><span class="cmp-nos">Guarda e avisa quando vence</span></div>
+      <div class="cmp-lin"><b>Atestados e terceiros</b><span class="cmp-outra">Não é com ela</span><span class="cmp-nos">Gestão pelo eProtege Hub</span></div>
+      <div class="cmp-lin"><b>NR 01 psicossocial</b><span class="cmp-outra">Proposta e reunião</span><span class="cmp-nos">Questionário e painel pelo celular</span></div>
+      <div class="cmp-lin"><b>Atendimento</b><span class="cmp-outra">Agenda para a semana que vem</span><span class="cmp-nos">ASO no mesmo dia, mais de 750 clínicas</span></div>
     </div>
-
-    <p class="assinatura">“Medicina do trabalho que cuida de quem trabalha com você.”</p>
   </div>
+  <div class="assinatura"><div class="wrap">Medicina do trabalho que cuida de quem trabalha com você.</div></div>
 </section>
 
 <!-- 02 portas e assuntos -->
 <section id="portas">
   <div class="wrap">
-    <span class="v7-tag">As portas</span>
-    <h2>Todo conteúdo termina numa porta.</h2>
-    <p class="intro">Porta é a página onde o cliente faz alguma coisa: pede proposta, entra no sistema ou responde um questionário. Todo post, vídeo e anúncio leva para uma delas.</p>
+    <h2 class="gig">Todo conteúdo termina numa porta.</h2>
+    <p class="intro">Porta é a página onde o cliente faz alguma coisa: pede proposta, entra no sistema ou responde um questionário.</p>
 
     <div class="portas7">
       <a class="pt" style="--c:var(--navy)" href="https://immfernanda.github.io/appeprotege/autovenda/" target="_blank" rel="noopener">
-        <span class="pt-pub">Para o dono de 2 a 20 funcionários</span>
         <b>Autovenda</b>
-        <p>Coloca o CNPJ, escolhe o plano e recebe a proposta sem reunião.</p>
-        <span class="pt-st on">No ar <i>Abrir →</i></span>
+        <p>O dono de 2 a 20 funcionários coloca o CNPJ e recebe a proposta sem reunião.</p>
+        <span class="pt-st on">No ar · abrir →</span>
       </a>
       <a class="pt" style="--c:var(--azul)" href="https://immfernanda.github.io/appeprotege/" target="_blank" rel="noopener">
-        <span class="pt-pub">Para o RH de qualquer porte</span>
         <b>eProtege Hub</b>
-        <p>Documentos, atestados, terceiros e exames no celular.</p>
-        <span class="pt-st on">No ar <i>Abrir →</i></span>
+        <p>O RH vê documentos, atestados, terceiros e exames no celular.</p>
+        <span class="pt-st on">No ar · abrir →</span>
       </a>
       <div class="pt" style="--c:var(--turq)">
-        <span class="pt-pub">Para o RH que precisa cumprir a NR 01</span>
         <b>Psicossocial</b>
-        <p>Aplica o questionário e recebe o painel de riscos da equipe.</p>
-        <span class="pt-st">Em breve</span>
+        <p>A empresa aplica o questionário da NR 01 e recebe o painel de riscos.</p>
+        <span class="pt-st">Página a criar</span>
       </div>
       <div class="pt" style="--c:var(--amarelo)">
-        <span class="pt-pub">Para indústria e escritório</span>
         <b>AEP</b>
         <p>Avaliação Ergonômica Preliminar da NR 17: posto, postura, peso e tela.</p>
-        <span class="pt-st">Em breve</span>
+        <span class="pt-st">Página a criar</span>
       </div>
     </div>
     <p class="fonte"><b>Sem pagar, também leva às portas:</b> Reels do RH Perguntou, contador parceiro, Conecta PR e perfil do Google com avaliações.</p>
 
-    <h3 class="sub">Do assunto até a venda</h3>
+    <h3 class="tit-bloco">Do assunto até a venda</h3>
     <p class="intro" style="font-size:16px">A gente não posta sobre exame. Posta sobre o problema que o RH e o dono vivem, e mostra onde a eProtege resolve.</p>
-    <div class="rotas7" id="rotas7">
-      <div class="r7-cab"><span>Assunto</span><span>Onde aparece</span><span>Onde termina</span></div>
-    </div>
+    <div class="rotas7" id="rotas7"></div>
   </div>
 </section>
 
 <!-- 03 pequena empresa -->
 <section id="campanhas">
   <div class="wrap">
-    <span class="v7-tag">Pequena empresa, de 2 a 20 funcionários</span>
-    <h2>10 contratos por mês pela autovenda.</h2>
+    <h2 class="gig">Pequena empresa: 10 contratos por mês pela autovenda.</h2>
     <div class="pq-cab">
-      <p class="intro">Tudo leva à LP de autovenda. O dono coloca o CNPJ, escolhe o plano e recebe proposta e contrato no email, sem reunião.</p>
+      <p class="intro">De 2 a 20 funcionários. Tudo leva à LP de autovenda: o dono coloca o CNPJ, escolhe o plano e recebe proposta e contrato no email, sem reunião.</p>
       <div class="pp-acao">
         <a class="btn-lp" href="https://immfernanda.github.io/appeprotege/autovenda/" target="_blank" rel="noopener">Abrir a LP de autovenda →</a>
         <span class="ok-txt">✓ No ar com tabela real, GTM, Pixel e GA4</span>
       </div>
     </div>
 
+    <h3 class="tit-bloco">A conta de trás para frente</h3>
     <div class="conta7">
-      <div>
-        <h3>A conta de trás para frente</h3>
-        <p>Quantas visitas precisamos para fechar 10 contratos. As taxas ainda são estimadas: viram números reais na semana 2, com os dados do GA4 e do GTM da autovenda.</p>
-        <div class="custo">
-          <b>até R$ 3,57</b>
-          <span>por visita. É a verba de R$ 1.500 dividida pelas 420 visitas. Se o clique sair mais caro, ou a verba sobe, ou a meta desce.</span>
-        </div>
-      </div>
       <div class="funil7">
         <div class="f7" style="--w:100%;--c:var(--navy)"><b>420</b><span>visitas na LP</span></div>
         <em>30% começam o simulador</em>
@@ -791,7 +755,12 @@
         <em>20% pedem contrato</em>
         <div class="f7" style="--w:36%;--c:var(--turq)"><b>25</b><span>pedem contrato</span></div>
         <em>40% assinam</em>
-        <div class="f7" style="--w:20%;--c:var(--amarelo);--t:var(--navy)"><b>10</b><span>assinam</span></div>
+        <div class="f7" style="--w:18%;--c:var(--amarelo);--t:var(--navy)"><b>10</b><span>assinam</span></div>
+      </div>
+      <div class="conta-txt">
+        <p>Começa pela meta de 10 contratos e volta até as visitas. As taxas ainda são estimadas: viram números reais na semana 2, com os dados do GA4 e do GTM da autovenda.</p>
+        <b class="num-gig">R$ 3,57</b>
+        <p>é o máximo que cada visita pode custar: R$ 1.500 de verba divididos por 420 visitas. Se o clique sair mais caro, ou a verba sobe, ou a meta desce.</p>
       </div>
     </div>
   </div>
@@ -800,9 +769,8 @@
 <!-- 04 como a campanha funciona -->
 <section id="campanha" class="cf">
   <div class="wrap">
-    <span class="v7-tag">Pequena empresa · R$ 1.500 por mês</span>
-    <h2>Como a campanha funciona.</h2>
-    <p class="intro">Três passos: a pessoa conhece a eProtege, considera, e volta para fechar. Cada passo tem um canal e uma parte da verba.</p>
+    <h2 class="gig">Como a campanha funciona.</h2>
+    <p class="intro">R$ 1.500 por mês em três passos: a pessoa conhece a eProtege, considera, e volta para fechar.</p>
 
     <div class="split7">
       <div style="flex:60;background:var(--navy)"><b>R$ 900</b>Google</div>
@@ -811,13 +779,12 @@
     </div>
 
     <div class="passos">
-      <article class="passo" style="--c:var(--navy)">
-        <span class="ps-n">1 · Conhecer</span>
-        <h3>Google</h3>
+      <article class="passo">
+        <h3><em style="color:var(--navy)">1</em> Conhecer no Google</h3>
         <b class="ps-v">R$ 900</b>
         <p>É onde a gente aumenta a consciência da marca na hora certa: quando o dono ou o RH digita uma dúvida. Não só “exame admissional”, mas também “o que é NR 01” e “contratei meu primeiro funcionário”. Quem pesquisa isso ainda não sabe que precisa da eProtege, e passa a conhecer.</p>
         <details>
-          <summary>Ver detalhes</summary>
+          <summary>Ver como a verba se divide</summary>
           <ul class="ps-lista">
             <li><span>Quem já quer comprar<small>exame admissional Curitiba, medicina do trabalho perto de mim</small></span><b>R$ 500</b></li>
             <li><span>Quem tem a dúvida<small>NR 01 o que é, PGR obrigatório, PCMSO pequena empresa</small></span><b>R$ 400</b></li>
@@ -825,13 +792,12 @@
           <p class="ps-nota">Só Curitiba e região.</p>
         </details>
       </article>
-      <article class="passo" style="--c:var(--azul)">
-        <span class="ps-n">2 · Considerar</span>
-        <h3>Meta</h3>
+      <article class="passo">
+        <h3><em style="color:var(--azul)">2</em> Considerar no Meta</h3>
         <b class="ps-v">R$ 300</b>
         <p>No Instagram e no Facebook a pessoa não está procurando nada. Por isso o anúncio mostra a dor e a solução rápida, e sempre manda para a autovenda.</p>
         <details>
-          <summary>Ver detalhes</summary>
+          <summary>Ver como a verba se divide</summary>
           <ul class="ps-lista">
             <li><span>Vídeo (Reels)<small>Trecho do RH Perguntou ou “proposta em 2 minutos, sem reunião”</small></span><b>R$ 150</b></li>
             <li><span>Carrossel<small>“Contratou alguém? O que você precisa ter”, em 5 telas</small></span><b>R$ 90</b></li>
@@ -840,13 +806,12 @@
           <p class="ps-nota">Audience Network desligado: no diagnóstico de novembro, 146 dos 151 leads do Meta vieram dele e nenhum virou negociação.</p>
         </details>
       </article>
-      <article class="passo" style="--c:var(--turq)">
-        <span class="ps-n">3 · Voltar</span>
-        <h3>Remarketing</h3>
+      <article class="passo">
+        <h3><em style="color:var(--turq)">3</em> Voltar pelo remarketing</h3>
         <b class="ps-v">R$ 300</b>
         <p>É o anúncio que só aparece para quem já teve contato com a eProtege. Quase ninguém fecha na primeira visita: entra, olha e sai. O remarketing lembra essa pessoa nos dias seguintes, no Google e no Instagram.</p>
         <details>
-          <summary>Ver detalhes</summary>
+          <summary>Ver como a verba se divide</summary>
           <ul class="ps-lista">
             <li><span>Parou no meio do simulador<small>“Sua proposta está quase pronta”</small></span><b>R$ 150</b></li>
             <li><span>Visitou a LP<small>Depoimento de cliente e ASO no mesmo dia</small></span><b>R$ 100</b></li>
@@ -856,50 +821,37 @@
       </article>
     </div>
 
-    <h3 class="sub">90 dias para a campanha aprender sozinha</h3>
+    <h3 class="tit-bloco">90 dias para a campanha aprender sozinha</h3>
     <p class="intro" style="font-size:16px">Nas duas primeiras semanas a gente só observa. Depois corta, depois aumenta, e no fim decide.</p>
+    <div class="semanas" aria-hidden="true"><span style="flex:2;background:var(--navy)"></span><span style="flex:4;background:var(--azul)"></span><span style="flex:4;background:var(--turq)"></span><span style="flex:2;background:var(--amarelo)"></span></div>
     <div class="dias90">
-      <div class="d90" style="--c:var(--navy)">
-        <i>Semanas 1 e 2</i><b>Aprender</b>
-        <p><span>Fazer</span>Não mexer nos anúncios: o Google e o Meta estão aprendendo</p>
-        <p><span>Olhar</span>Custo por clique e quem começa o simulador</p>
-        <p><span>Passa quando</span>Tiver 14 dias de dados</p>
-      </div>
-      <div class="d90" style="--c:var(--azul)">
-        <i>Semanas 3 a 6</i><b>Corrigir</b>
-        <p><span>Fazer</span>Desligar palavra, público e criativo que não traz pedido</p>
-        <p><span>Olhar</span>Custo por pedido de contrato</p>
-        <p><span>Passa quando</span>Nada gastando 7 dias sem pedido</p>
-      </div>
-      <div class="d90" style="--c:var(--turq)">
-        <i>Semanas 7 a 10</i><b>Escalar</b>
-        <p><span>Fazer</span>Colocar mais verba no que traz pedido mais barato</p>
-        <p><span>Olhar</span>Contratos assinados por semana</p>
-        <p><span>Passa quando</span>O custo por contrato ficar estável</p>
-      </div>
-      <div class="d90" style="--c:var(--amarelo);--t:var(--navy)">
-        <i>Semanas 11 e 12</i><b>Decidir</b>
-        <p><span>Fazer</span>Fixar a verba do ano e mirar 20 contratos por mês</p>
-        <p><span>Olhar</span>Custo por contrato e retorno</p>
-        <p><span>Passa quando</span>Decidido com o Amauri</p>
-      </div>
+      <div class="d90" style="flex:2"><i>Semanas 1 e 2</i><b>Aprender</b>
+        <p><strong>Fazer:</strong> não mexer nos anúncios, o Google e o Meta estão aprendendo.</p>
+        <p><strong>Olhar:</strong> custo por clique e quem começa o simulador.</p>
+        <p><strong>Passa quando:</strong> tiver 14 dias de dados.</p></div>
+      <div class="d90" style="flex:4"><i>Semanas 3 a 6</i><b>Corrigir</b>
+        <p><strong>Fazer:</strong> desligar palavra, público e criativo que não traz pedido.</p>
+        <p><strong>Olhar:</strong> custo por pedido de contrato.</p>
+        <p><strong>Passa quando:</strong> nada gastando 7 dias sem pedido.</p></div>
+      <div class="d90" style="flex:4"><i>Semanas 7 a 10</i><b>Escalar</b>
+        <p><strong>Fazer:</strong> colocar mais verba no que traz pedido mais barato.</p>
+        <p><strong>Olhar:</strong> contratos assinados por semana.</p>
+        <p><strong>Passa quando:</strong> o custo por contrato ficar estável.</p></div>
+      <div class="d90" style="flex:2"><i>Semanas 11 e 12</i><b>Decidir</b>
+        <p><strong>Fazer:</strong> fixar a verba do ano e mirar 20 contratos por mês.</p>
+        <p><strong>Olhar:</strong> custo por contrato e retorno.</p></div>
     </div>
-    <div class="semanas" aria-hidden="true"><span style="--c:var(--navy)"></span><span style="--c:var(--navy)"></span><span style="--c:var(--azul)"></span><span style="--c:var(--azul)"></span><span style="--c:var(--azul)"></span><span style="--c:var(--azul)"></span><span style="--c:var(--turq)"></span><span style="--c:var(--turq)"></span><span style="--c:var(--turq)"></span><span style="--c:var(--turq)"></span><span style="--c:var(--amarelo)"></span><span style="--c:var(--amarelo)"></span></div>
   </div>
 </section>
 
 <!-- 05 média e grande -->
 <section id="grandes" class="gd">
   <div class="wrap">
-    <span class="v7-tag">Média e grande empresa, 50 funcionários ou mais</span>
-    <h2>Na empresa grande, a venda começa numa conversa.</h2>
-    <p class="intro">Quem decide é um grupo: RH, SESMT, financeiro e diretoria. Por isso a gente escolhe 50 empresas do Paraná, aparece para elas em vários lugares e oferece uma conversa, não um plano.</p>
-
-    <div class="oferta7">
-      <span>A oferta</span>
-      <b>Diagnóstico gratuito de SST e NR 01: 30 minutos com o engenheiro.</b>
-    </div>
-
+    <h2 class="gig">Empresa grande: a venda começa numa conversa.</h2>
+    <p class="intro">De 50 funcionários para cima, quem decide é um grupo: RH, SESMT, financeiro e diretoria. Por isso a gente escolhe 50 empresas do Paraná, aparece para elas em vários lugares e oferece uma conversa, não um plano.</p>
+  </div>
+  <div class="oferta7"><div class="wrap">Diagnóstico gratuito de SST e NR 01: 30 minutos com o engenheiro.</div></div>
+  <div class="wrap">
     <ol class="jornada">
       <li><i>1</i><b>Escolher</b><p>A lista das 50 empresas alvo, de 50 a 1.000 funcionários, no Paraná.</p></li>
       <li><i>2</i><b>Aparecer</b><p>LinkedIn Ads para o RH, DP e SESMT dessas empresas, com a Visita Técnica e o guia “NR 01 para empresas com mais de 50 pessoas”. O Amauri se conecta com elas no LinkedIn.</p></li>
@@ -918,8 +870,7 @@
 <!-- 06 feed -->
 <section id="posts">
   <div class="wrap">
-    <span class="v7-tag">O feed</span>
-    <h2>Trouxemos o feed xadrez por três motivos.</h2>
+    <h2 class="gig">Trouxemos o feed xadrez por três motivos.</h2>
     <div class="fx">
       <div>
         <ol class="motivos">
@@ -1058,9 +1009,8 @@
       </div>
       <div class="quadro novo">
         <div class="cab" style="background:var(--amarelo)">
-          <span class="tag-novo">NOVO · IDEIA DA BRENDA</span>
           <div class="nome">Quem Trabalha</div>
-          <p>Uma conversa com um colaborador de uma empresa cliente, contando como a eProtege aparece na rotina dele. Quem diz que a eProtege cuida de gente é a própria pessoa cuidada.</p>
+          <p>Uma conversa com um colaborador de uma empresa cliente, contando como a eProtege aparece na rotina dele. Quem diz que a eProtege cuida de gente é a própria pessoa cuidada. Ideia da Brenda.</p>
         </div>
         <div class="ficha">
           <div><b>Mensal</b>2ª quinta do mês</div>
@@ -1070,8 +1020,9 @@
       </div>
     </div>
 
+    <h3 class="tit-bloco">Quem Trabalha: quatro perguntas fixas</h3>
     <div class="perguntas">
-      <div><h3>Quem Trabalha: quatro perguntas fixas</h3><p>Entrevista curta, no local de trabalho. O colaborador assina a autorização de imagem, o RH aprova antes de sair e nenhum dado de saúde pessoal aparece no vídeo.</p></div>
+      <div><p>Entrevista curta, no local de trabalho. O colaborador assina a autorização de imagem, o RH aprova antes de sair e nenhum dado de saúde pessoal aparece no vídeo.</p></div>
       <ol>
         <li>O que você faz aqui e há quanto tempo?</li>
         <li>Quando foi a última vez que a eProtege apareceu no seu dia?</li>
@@ -1108,23 +1059,22 @@
 <!-- 09 eventos -->
 <section id="eventos">
   <div class="wrap">
-    <span class="v7-tag">Eventos</span>
-    <h2>Onde a eProtege vai estar em 2027.</h2>
+    <h2 class="gig">Onde a eProtege vai estar em 2027.</h2>
     <div class="niveis">
       <span><i style="background:var(--navy)"></i><b>Estande</b></span>
       <span><i style="background:var(--turq)"></i><b>Visita ou palestra</b></span>
       <span><i style="background:var(--amarelo)"></i><b>Próprio</b>, organizado pela eProtege</span>
     </div>
     <ul class="ev7">
-      <li style="--c:var(--amarelo)"><span class="e-q">Mar, jun, set, nov</span><b>Café com RH eProtege</b><a href="https://www.instagram.com/eprotege/" target="_blank" rel="noopener">Instagram</a></li>
-      <li style="--c:var(--amarelo)"><span class="e-q">28/04</span><b>Lançamento eProtege Hub</b><a href="https://www.instagram.com/eprotege/" target="_blank" rel="noopener">Instagram</a></li>
+      <li style="--c:var(--amarelo)"><span class="e-q">Mar, jun, set, nov</span><b>Café com RH eProtege</b><a href="https://www.instagram.com/eprotege/" target="_blank" rel="noopener">Instagram →</a></li>
+      <li style="--c:var(--amarelo)"><span class="e-q">28/04</span><b>Lançamento eProtege Hub</b><a href="https://www.instagram.com/eprotege/" target="_blank" rel="noopener">Instagram →</a></li>
       <li style="--c:var(--turq)"><span class="e-q">Abril e outubro</span><b>SIPATs nos clientes</b><span class="e-sem">Nas empresas</span></li>
-      <li style="--c:var(--turq)"><span class="e-q">A partir de 09/07</span><b>Conecta PR 2027</b><a href="https://sebraepr.com.br/?p=511839" target="_blank" rel="noopener">Site</a></li>
-      <li style="--c:var(--turq)"><span class="e-q">10 a 12/08</span><b>CONARH 2027</b><a href="https://conarh.org.br/saude/" target="_blank" rel="noopener">Site</a></li>
-      <li style="--c:var(--turq)"><span class="e-q">24 a 26/08</span><b>Expo Proteção 2027</b><a href="https://expoprotecao.com.br/" target="_blank" rel="noopener">Site</a></li>
-      <li style="--c:var(--navy)"><span class="e-q">20 a 22/10</span><b>2º CONPAREST</b><a href="https://conparest.com.br/" target="_blank" rel="noopener">Site</a></li>
+      <li style="--c:var(--turq)"><span class="e-q">A partir de 09/07</span><b>Conecta PR 2027</b><a href="https://sebraepr.com.br/?p=511839" target="_blank" rel="noopener">Site →</a></li>
+      <li style="--c:var(--turq)"><span class="e-q">10 a 12/08</span><b>CONARH 2027</b><a href="https://conarh.org.br/saude/" target="_blank" rel="noopener">Site →</a></li>
+      <li style="--c:var(--turq)"><span class="e-q">24 a 26/08</span><b>Expo Proteção 2027</b><a href="https://expoprotecao.com.br/" target="_blank" rel="noopener">Site →</a></li>
+      <li style="--c:var(--navy)"><span class="e-q">20 a 22/10</span><b>2º CONPAREST</b><a href="https://conparest.com.br/" target="_blank" rel="noopener">Site →</a></li>
       <li style="--c:var(--navy)"><span class="e-q">Outubro</span><b>CONPARH 2027</b><span class="e-sem">Data a confirmar</span></li>
-      <li style="--c:var(--turq)"><span class="e-q">Novembro</span><b>RH Conexões 2027</b><a href="https://rolebom.com/en/curitiba/events/rh-conexoes-2027" target="_blank" rel="noopener">Site</a></li>
+      <li style="--c:var(--turq)"><span class="e-q">Novembro</span><b>RH Conexões 2027</b><a href="https://rolebom.com/en/curitiba/events/rh-conexoes-2027" target="_blank" rel="noopener">Site →</a></li>
       <li style="--c:var(--turq)"><span class="e-q">Ano todo</span><b>CEASA e sindicatos</b><span class="e-sem">Curitiba</span></li>
     </ul>
   </div>
@@ -1177,7 +1127,7 @@ const VT = [
   {mes:"Nov", t:"CEASA de madrugada", p:"Quem trabalha enquanto a cidade dorme: sono, carga e frio."},
   {mes:"Dez", t:"Restaurante na alta temporada", p:"Cozinha quente, faca, piso molhado e horas extras de fim de ano."}
 ];
-function pautaHTML(x){ return `<div class="pauta${x.piloto?' piloto':''}"><div class="q">${x.mes}</div><div><b>${x.t}${x.piloto?'<span class="tag-piloto">PILOTO</span>':''}</b><p>${x.p}</p></div></div>`; }
+function pautaHTML(x){ return `<div class="pauta${x.piloto?' piloto':''}"><div class="q">${x.mes}</div><div><b>${x.t}${x.piloto?'<span class="tag-piloto">(piloto)</span>':''}</b><p>${x.p}</p></div></div>`; }
 document.getElementById('pautas-rh').innerHTML = RH.map(pautaHTML).join('');
 document.getElementById('pautas-vt').innerHTML = VT.map(pautaHTML).join('');
 const QT = [
@@ -1456,7 +1406,7 @@ mostrar(new Date().getFullYear()===2027 ? new Date().getMonth() : 0);
   const nome={auto:'Autovenda',app:'eProtege Hub',psi:'Psicossocial',aep:'AEP'};
   el.insertAdjacentHTML('beforeend', R.map(r=>`<div class="r7">
       <div><h4>${r.t}</h4><p>${r.d}</p></div>
-      <div class="r7-can">${r.c.map(c=>`<span>${c}</span>`).join('')}</div>
+      <div class="r7-can">${r.c.join(' · ')}</div>
       <div class="r7-fim${r.p==='aep'?' esc':''}" style="--c:${COR[r.p]}"><b>${nome[r.p]}</b><small>${r.o}</small></div>
     </div>`).join(''));
 })();
