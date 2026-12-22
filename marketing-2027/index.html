@@ -944,6 +944,15 @@
   .tm p{font-size:14.5px;color:var(--navy);margin-top:8px}
   .tm.ok:first-child{border-color:rgba(40,100,176,.45);box-shadow:0 0 0 3px rgba(40,100,176,.1),0 18px 40px rgba(40,100,176,.15)}
   @media (max-width:900px){.temas{grid-template-columns:1fr}}
+  /* ===== zoom da arte ===== */
+  .temas .tm.ab{border:1.5px solid rgba(40,100,176,.45)}
+  #zoom{position:fixed;inset:0;z-index:999;display:none;align-items:center;justify-content:center;background:rgba(0,27,74,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:zoom-out}
+  #zoom.on{display:flex;animation:zIn .2s ease}
+  #zoom .z-box{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,27,74,.45);cursor:default}
+  #zoom .z-box > .arte{position:absolute;top:0;left:0;transform-origin:0 0;border-radius:0}
+  #zoom .z-fechar{position:absolute;top:18px;right:22px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#001B4A;font-size:26px;line-height:1;cursor:pointer}
+  @keyframes zIn{from{opacity:0}to{opacity:1}}
+  .car-item .arte{cursor:zoom-in}
   /* ===== cadência: problema, onde vê, página, o que resolve ===== */
   .cad{display:grid;grid-template-columns:360px 1fr;gap:20px;margin-top:32px;align-items:start}
   .cad-lista{padding:10px;display:flex;flex-direction:column;gap:4px}
@@ -1103,8 +1112,8 @@
 
     <div class="portas7">
       <a class="pt" style="--c:#001B4A" href="https://immfernanda.github.io/appeprotege/autovenda/" target="_blank" rel="noopener">
-        <b>Autovenda</b>
-        <p>O dono de 2 a 20 funcionários coloca o CNPJ e recebe a proposta sem reunião.</p>
+        <b>eProtege Simplifica</b>
+        <p>A autovenda: o dono de 1 a 20 funcionários coloca o CNPJ e recebe a proposta sem reunião.</p>
         <span class="pt-st on">No ar · abrir →</span>
       </a>
       <a class="pt" style="--c:var(--azul)" href="https://immfernanda.github.io/appeprotege/" target="_blank" rel="noopener">
@@ -1134,9 +1143,9 @@
 <!-- 03 pequena empresa -->
 <section id="campanhas">
   <div class="wrap">
-    <h2 class="gig">Empresas de 2 a 20 funcionários: 10 contratos por mês, sem reunião.</h2>
+    <h2 class="gig">Empresas de 1 a 20 funcionários: eProtege Simplifica, 10 contratos por mês, sem reunião.</h2>
     <div class="pq-cab">
-      <p class="intro">De 2 a 20 funcionários. Tudo leva à LP de autovenda: o dono coloca o CNPJ, escolhe o plano e recebe proposta e contrato no email, sem reunião.</p>
+      <p class="intro">De 1 a 20 funcionários. Tudo leva à LP de autovenda, que passa a se chamar eProtege Simplifica: o dono coloca o CNPJ, escolhe o plano e recebe proposta e contrato no email, sem reunião. O preço é mais baixo porque não tem visita técnica: o dono manda as fotos que a gente pede, e a visita só acontece se ele não conseguir. A Simplifica terá marca e cores próprias (laranja ou vermelho), separadas do azul da eProtege, e o site novo manda as empresas desse porte para ela.</p>
       <div class="pp-acao">
         <a class="btn-lp" href="https://immfernanda.github.io/appeprotege/autovenda/" target="_blank" rel="noopener">Abrir a LP de autovenda →</a>
         <span class="ok-txt">✓ No ar com tabela real, GTM, Pixel e GA4</span>
@@ -1165,6 +1174,7 @@
   <div class="wrap">
     <h2 class="gig">Como vamos usar os R$ 3.500 por mês: primeiro entregar valor, depois vender.</h2>
     <p class="intro">A princípio, R$ 2.000 no Meta e R$ 1.500 no Google. Quem nunca ouviu falar da eProtege não compra no primeiro anúncio, então o Meta começa mostrando vídeo útil para quem ainda não conhece, gravado só para o anúncio (não são os vídeos do YouTube). Depois de 2 semanas, fala só com quem assistiu e leva para a página de autovenda. O Google aparece para quem tem a dúvida e para quem já está procurando exame.</p>
+    <p class="fonte" style="margin-top:-8px"><b>Quando liga:</b> os vídeos são gravados em 5 de janeiro e ficam prontos, com legenda, até o dia 10. As campanhas ligam em 11 de janeiro, quando as empresas voltam a procurar medicina do trabalho. <b>Medição pronta:</b> GA4 e GTM já instalados na LP de autovenda (visualização, rolagem, simulador e pedido).</p>
 
     <div class="split7">
       <div style="flex:1100;background:#001B4A"><span class="lg" title="Meta"><svg viewBox="0 0 40 26" aria-hidden="true"><path d="M7 13c0-5 3-8 6.5-8C18 5 21 11 23.5 15s4 6 6.5 6c2.8 0 4-2.6 4-6.5S32.5 5 29.5 5C26 5 23 10 20 13s-4 8-7.5 8C9 21 7 18 7 13z" fill="none" stroke="#0081FB" stroke-width="3.4" stroke-linejoin="round"/></svg></span><b>R$ 1.100</b>Meta: entregar valor</div>
@@ -1178,7 +1188,7 @@
         <h3><em>1</em> Meta para público frio: entregar valor com vídeo</h3><span class="lg" title="Meta"><svg viewBox="0 0 40 26" aria-hidden="true"><path d="M7 13c0-5 3-8 6.5-8C18 5 21 11 23.5 15s4 6 6.5 6c2.8 0 4-2.6 4-6.5S32.5 5 29.5 5C26 5 23 10 20 13s-4 8-7.5 8C9 21 7 18 7 13z" fill="none" stroke="#0081FB" stroke-width="3.4" stroke-linejoin="round"/></svg></span>
         <b class="ps-v">R$ 1.100</b>
         <p class="ps-dia">R$ 37 por dia · liga no dia 1</p>
-        <p>Vídeos curtos gravados só para o anúncio, cada um sobre uma dor, para quem não conhece a eProtege. Não pede nada: só ensina. Quem assiste até o fim vira o público da campanha 2.</p>
+        <p>Vídeos curtos gravados só para o anúncio, entre eles um de 1 minuto e meio com a Brenda, cada um sobre uma dor, para quem não conhece a eProtege. Não pede nada: só ensina. Quem assiste até o fim vira o público da campanha 2.</p>
         <details>
           <summary>Ver público e criativos</summary>
           <ul class="ps-lista">
@@ -1212,13 +1222,14 @@
         <h3><em>3</em> Remarketing de quem entrou na página e não fechou</h3><span class="lg" title="Meta"><svg viewBox="0 0 40 26" aria-hidden="true"><path d="M7 13c0-5 3-8 6.5-8C18 5 21 11 23.5 15s4 6 6.5 6c2.8 0 4-2.6 4-6.5S32.5 5 29.5 5C26 5 23 10 20 13s-4 8-7.5 8C9 21 7 18 7 13z" fill="none" stroke="#0081FB" stroke-width="3.4" stroke-linejoin="round"/></svg></span>
         <b class="ps-v">R$ 300</b>
         <p class="ps-dia">R$ 10 por dia · liga na semana 3</p>
-        <p>Quase ninguém fecha na primeira visita. Quem entrou na autovenda e saiu, ou parou no meio do simulador, vê nos dias seguintes um lembrete para terminar.</p>
+        <p>Quase ninguém fecha na primeira visita. Quem entrou na autovenda e saiu, parou no meio do simulador ou desistiu do contrato no meio, vê nos dias seguintes um lembrete para terminar.</p>
         <details>
           <summary>Ver público e criativos</summary>
           <ul class="ps-lista">
-            <li><span>Parou no meio do simulador<small>Últimos 14 dias. Criativo: “Sua proposta está quase pronta”</small></span><b>R$ 200</b></li>
-            <li><span>Visitou a página e não simulou<small>Últimos 14 dias. Criativo: depoimento de cliente</small></span><b>R$ 100</b></li>
-            <li><span>Fica de fora<small>Quem já pediu o contrato</small></span></li>
+            <li><span>Parou no meio do simulador<small>Últimos 14 dias. Criativo: “Sua proposta está quase pronta”</small></span><b>R$ 150</b></li>
+            <li><span>Pediu o contrato e desistiu no meio<small>Últimos 14 dias. Criativo: “Seu contrato está esperando por você”</small></span><b>R$ 75</b></li>
+            <li><span>Visitou a página e não simulou<small>Últimos 14 dias. Criativo: depoimento de cliente</small></span><b>R$ 75</b></li>
+            <li><span>Fica de fora<small>Quem já assinou o contrato</small></span></li>
           </ul>
         </details>
       </article>
@@ -1241,7 +1252,7 @@
     <p class="fonte">Por que nessa ordem: o Meta gera demanda (topo e meio do funil) e o Google pega a demanda que já existe (fundo). Esse é o critério do Pingu. Os valores são o ponto de partida e mudam com os dados da semana 2.</p>
 
     <h3 class="tit-bloco">O que fazer com os anúncios nos primeiros 90 dias</h3>
-    <p class="intro" style="font-size:16px">Nas duas primeiras semanas só rodam o vídeo e o Google. Depois entra o remarketing, depois a gente corta, aumenta e no fim decide.</p>
+    <p class="intro" style="font-size:16px">A semana 1 começa em 11 de janeiro. Nas duas primeiras semanas só rodam o vídeo e o Google. Depois entra o remarketing, depois a gente corta, aumenta e no fim decide. <b>Mexe uma vez por semana, no máximo:</b> cada mudança faz o Meta e o Google voltarem para a fase de aprendizado.</p>
     <div class="grafico" aria-label="Curva esperada de contratos por mês nas 12 semanas">
       <svg viewBox="0 0 1200 240" role="img">
         <defs><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2864B0" stop-opacity=".22"/><stop offset="1" stop-color="#2864B0" stop-opacity="0"/></linearGradient></defs>
@@ -1283,7 +1294,7 @@
     <h2 class="gig">Empresas com mais de 50 funcionários: um quiz de NR 01 no LinkedIn abre a conversa.</h2>
     <p class="intro">De 50 funcionários para cima, quem decide é um grupo: RH, SESMT, financeiro e diretoria. Em vez de pedir uma reunião logo de cara, a gente entrega primeiro uma coisa útil: um quiz que mostra se a empresa passaria numa fiscalização da NR 01.</p>
   </div>
-  <div class="wrap oferta7"><div>Sua empresa passaria numa fiscalização da NR 01? 8 perguntas, 2 minutos, resultado na hora.<small>O quiz fica numa página da eProtege e o anúncio do LinkedIn leva até ele. Quem tira nota baixa recebe o convite para 30 minutos com o engenheiro. O LinkedIn não tem formato de quiz no anúncio, e a enquete de lá só funciona no orgânico: por isso ela entra como chamariz no perfil, toda semana.</small></div></div>
+  <div class="wrap oferta7"><div>Sua empresa já aplicou o questionário da NR 01. Mas tem evidência para passar numa fiscalização? 8 perguntas, 2 minutos, resultado na hora.<small>Todo mundo passou a vender NR 01: aplica o questionário e entrega o relatório na mão do cliente. Quase ninguém gera evidência, ajuda a executar o plano de ação e mostra que a NR 01 é uma chance de fazer gestão. O quiz fala disso, para a eProtege não ficar igual a todo mundo.<br><br>O quiz fica numa página da eProtege e o anúncio do LinkedIn leva até ele. Quem tira nota baixa recebe o convite para 30 minutos com o engenheiro. O LinkedIn não tem formato de quiz no anúncio, e a enquete de lá só funciona no orgânico: por isso ela entra como chamariz no perfil, toda semana.</small></div></div>
   <div class="wrap">
     <ol class="jornada">
       <li><i>1</i><b>Escolher 50 empresas</b><p>Lista das 50 empresas alvo, de 50 a 1.000 funcionários, no Paraná. A lista sobe no LinkedIn como público de empresas.</p></li>
@@ -1293,9 +1304,10 @@
     </ol>
 
     <h3 class="tit-bloco">Sugestão de tema para o quiz: só entra o que casa com empresa grande</h3>
+    <p class="intro" style="font-size:16px">Começa com um teste A/B: NR 01 e NR 04 rodam juntas. A que trouxer o lead mais barato fica com a verba, e a outra é pausada.</p>
     <div class="temas">
-      <div class="tm ok"><b>NR 01: riscos psicossociais e PGR</b><span class="tm-v">Casa · tema sugerido</span><p>Vale para toda empresa e agora cobra saúde mental. Em empresa grande, o risco de autuação e de processo é maior.</p></div>
-      <div class="tm ok"><b>NR 04: SESMT</b><span class="tm-v">Casa</span><p>O SESMT próprio passa a ser obrigatório conforme o número de funcionários e o grau de risco. É assunto de empresa grande.</p></div>
+      <div class="tm ok"><b>NR 01: riscos psicossociais e PGR</b><span class="tm-v">Casa · teste A</span><p>Vale para toda empresa e agora cobra saúde mental. Em empresa grande, o risco de autuação e de processo é maior.</p></div>
+      <div class="tm ok ab"><b>NR 04: SESMT</b><span class="tm-v">Casa · teste B</span><p>O SESMT próprio passa a ser obrigatório conforme o número de funcionários e o grau de risco. É assunto de empresa grande.</p></div>
       <div class="tm ok"><b>NR 05: CIPA</b><span class="tm-v">Casa</span><p>Eleição, treinamento e atas. Empresa grande tem CIPA e costuma errar nos prazos.</p></div>
       <div class="tm ok"><b>NR 07: PCMSO e exames</b><span class="tm-v">Casa</span><p>Com muita gente, controlar ASO vencido, periódico e retorno ao trabalho vira problema de gestão.</p></div>
       <div class="tm ok"><b>NR 17: ergonomia</b><span class="tm-v">Casa</span><p>AEP e AET, posto de trabalho e afastamento por dor. Pesa em indústria e escritório grande.</p></div>
@@ -1411,7 +1423,7 @@
 
     <div class="fases">
       <div>
-        <h3>Fevereiro: falar dos problemas que o Hub resolve</h3>
+        <h3>Janeiro e fevereiro: falar dos problemas que o Hub resolve</h3>
         <ul>
           <li>Série "Isso acontece na sua empresa?": WhatsApp do RH sem controle, ASO vencido, terceiro sem documento</li>
           <li>Enquetes nos stories para medir qual dor pega mais</li>
@@ -1424,6 +1436,8 @@
           <li>Lista de acesso antecipado (página simples, nome, empresa, funcionários)</li>
           <li>Bastidores: a equipe testando, telas borradas, contagem regressiva</li>
           <li>Convite pessoal para 30 clientes atuais serem os primeiros</li>
+          <li>Alarme antes: “dia 28 a eProtege lança algo novo na medicina do trabalho”</li>
+          <li>Do fim de março até o lançamento, as campanhas pagas param e toda a verba vai para o Hub</li>
         </ul>
       </div>
       <div class="destaque">
@@ -1487,7 +1501,7 @@
       <div class="quadro novo">
         <div class="cab" style="--c:var(--amarelo)">
           <div class="nome">Passou por Aqui</div>
-          <p>Entrevista com o trabalhador que passou pela eProtege, logo antes ou logo depois do exame demissional: quanto tempo ficou, o que a saúde e a segurança fizeram por ele, o que leva da empresa. Quem diz que a eProtege cuida de gente é a própria pessoa cuidada. Ideia da Brenda.</p>
+          <p>Entrevista com o trabalhador que passou pela eProtege, no exame admissional (como foi conseguir a vaga) ou no demissional (quanto tempo ficou), de um jeito leve e realista: o que a saúde e a segurança fizeram por ele, o que leva da empresa. Quem diz que a eProtege cuida de gente é a própria pessoa cuidada. Ideia da Brenda.</p>
         </div>
         <div class="ficha">
           <div><b>Mensal</b>2ª quinta do mês, de março a dezembro</div>
@@ -1520,6 +1534,7 @@
       <li style="--c:var(--amarelo)"><span class="e-q">Mar, jun, set, nov</span><b>Café com RH eProtege</b><a href="https://www.instagram.com/eprotege/" target="_blank" rel="noopener">Instagram →</a></li>
       <li style="--c:var(--amarelo)"><span class="e-q">28/04</span><b>Lançamento eProtege Hub</b><a href="https://www.instagram.com/eprotege/" target="_blank" rel="noopener">Instagram →</a></li>
       <li style="--c:var(--turq)"><span class="e-q">Abril e outubro</span><b>SIPATs nos clientes</b><span class="e-sem">Nas empresas</span></li>
+      <li style="--c:var(--turq)"><span class="e-q">Maio</span><b>Evento StartSe em São Paulo</b><span class="e-sem">Data a confirmar</span></li>
       <li style="--c:var(--turq)"><span class="e-q">A partir de 09/07</span><b>Conecta PR 2027</b><a href="https://sebraepr.com.br/?p=511839" target="_blank" rel="noopener">Site →</a></li>
       <li style="--c:var(--turq)"><span class="e-q">10 a 12/08</span><b>CONARH 2027</b><a href="https://conarh.org.br/saude/" target="_blank" rel="noopener">Site →</a></li>
       <li style="--c:var(--turq)"><span class="e-q">24 a 26/08</span><b>Expo Proteção 2027</b><a href="https://expoprotecao.com.br/" target="_blank" rel="noopener">Site →</a></li>
@@ -1786,13 +1801,31 @@ function mostrar(i){
     </div>
 `;
   const tr = document.getElementById('trilho');
-  tr.querySelectorAll('.car-item').forEach(b=>b.onclick=()=>escolher(+b.dataset.k));
+  tr.querySelectorAll('.car-item').forEach(b=>b.onclick=()=>{escolher(+b.dataset.k);zoom(+b.dataset.k);});
   document.getElementById('mAnt').onclick=()=>mostrar(Math.max(0,i-1));
   document.getElementById('mProx').onclick=()=>mostrar(Math.min(MESES.length-1,i+1));
   document.getElementById('carAnt').onclick=()=>escolher(Math.max(0,sel-1),true);
   document.getElementById('carProx').onclick=()=>escolher(Math.min(feed.length-1,sel+1),true);
   escolher(0);
 }
+function zoom(k){
+  const it=document.querySelectorAll('#trilho .car-item')[k]; if(!it) return;
+  const a=it.querySelector('.arte'); if(!a) return;
+  const r=a.getBoundingClientRect();
+  const esc=Math.min(innerHeight*.86/r.height, innerWidth*.9/r.width);
+  let z=document.getElementById('zoom');
+  if(!z){z=document.createElement('div');z.id='zoom';z.setAttribute('role','dialog');z.setAttribute('aria-modal','true');document.body.appendChild(z);
+    z.onclick=e=>{if(e.target===z||e.target.closest('.z-fechar'))fecharZoom();};
+    document.addEventListener('keydown',e=>{if(!z.classList.contains('on'))return;
+      if(e.key==='Escape')fecharZoom();
+      if(e.key==='ArrowRight'&&sel<feed.length-1){escolher(sel+1,true);zoom(sel);}
+      if(e.key==='ArrowLeft'&&sel>0){escolher(sel-1,true);zoom(sel);}});}
+  const c=a.cloneNode(true);
+  c.style.width=r.width+'px';c.style.height=r.height+'px';c.style.transform=`scale(${esc})`;
+  z.innerHTML=`<div class="z-box" style="width:${r.width*esc}px;height:${r.height*esc}px"></div><button class="z-fechar" aria-label="Fechar">×</button>`;
+  z.firstChild.appendChild(c); z.classList.add('on'); document.body.style.overflow='hidden';
+}
+function fecharZoom(){const z=document.getElementById('zoom');if(z){z.classList.remove('on');document.body.style.overflow='';}}
 function escolher(k,rolar){
   sel = k; const p = feed[k]; if(!p) return;
   const tr = document.getElementById('trilho');
@@ -1848,7 +1881,7 @@ mostrar(new Date().getFullYear()===2027 ? new Date().getMonth() : 0);
     {t:'A NR 01 passou a cobrar saúde mental e a empresa não sabe por onde começar',d:'Burnout como doença do trabalho, gestor que adoece a equipe, o que a lei passou a exigir.',c:['YouTube e Reel','Anúncio no Google e no Meta','Palestra de SIPAT'],p:'psi',o:'Questionário e painel de riscos psicossociais'},
     {t:'O gestor cobra demais, vira assédio e o RH só descobre na denúncia',d:'Onde termina a cobrança e começa o assédio. O dia seguinte à denúncia.',c:['RH Perguntou de agosto','Palestra nas SIPATs','LinkedIn'],p:'psi',o:'Psicossocial, Canal de Denúncias e palestra'},
     {t:'O funcionário tem dor nas costas e a empresa não tem a AEP que a NR 17 pede',d:'Cadeira, tela, peso, ritmo. A NR-17 pede a AEP e a maioria das empresas nem sabe o que é.',c:['Reel no Instagram','LinkedIn','Anúncio no Google'],p:'aep',o:'Avaliação Ergonômica Preliminar'},
-    {t:'O dono de empresa pequena não sabe o que é obrigatório e não tem tempo para reunião',d:'O que é obrigatório de verdade para quem tem 2 a 20 funcionários, e quanto custa não ter.',c:['Reel no Instagram','Anúncio no Meta e no Google'],p:'auto',o:'Proposta pela LP, sem reunião'}
+    {t:'O dono de empresa pequena não sabe o que é obrigatório e não tem tempo para reunião',d:'O que é obrigatório de verdade para quem tem 1 a 20 funcionários, e quanto custa não ter.',c:['Reel no Instagram','Anúncio no Meta e no Google'],p:'auto',o:'Proposta pela LP, sem reunião'}
   ];
   return;
 })();
@@ -1880,7 +1913,7 @@ mostrar(new Date().getFullYear()===2027 ? new Date().getMonth() : 0);
 /* cadência: do problema até a página */
 (function(){
   const COR={auto:'#001B4A',app:'#2864B0',psi:'#12B0B6',aep:'#F4BB0E'};
-  const NOME={auto:'Autovenda',app:'eProtege Hub',psi:'Psicossocial',aep:'AEP'};
+  const NOME={auto:'eProtege Simplifica',app:'eProtege Hub',psi:'Psicossocial',aep:'AEP'};
   const R=[
     {t:'O RH recebe atestado, pedido e reclamação pelo WhatsApp e perde o controle',c:'Episódio do RH Perguntou no YouTube, Reel no Instagram e post no LinkedIn',p:'app',o:'Documentos e atestados num lugar só, no Hub'},
     {t:'O funcionário se afasta pelo INSS e o RH não sabe o que fazer na volta',c:'Episódios do RH Perguntou e LinkedIn do Amauri',p:'app',o:'Atestados e exame de retorno controlados no sistema'},
