@@ -19,7 +19,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalBusiness", "name": "Simplifica SST Saúde e Segurança do Trabalho", "url": "https://immfernanda.github.io/appeprotege/simplifica/", "telephone": "+55-41-3278-1663", "address": {"@type": "PostalAddress", "streetAddress": "Rua Professor Fernando Moreira, 357", "addressLocality": "Curitiba", "addressRegion": "PR", "postalCode": "80410-120", "addressCountry": "BR"}, "areaServed": ["Curitiba", "Região Metropolitana de Curitiba"], "description": "Medicina e Segurança do Trabalho para empresas: PGR, PCMSO, exames ocupacionais com ASO, envio ao eSocial e avaliação de riscos psicossociais da NR-01."}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Baloo+2:wght@700;800&family=Fredoka:wght@600;700&family=Rubik:wght@700;800&family=Nunito:wght@900&family=Montserrat:wght@900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap">
 <style>
 :root{--teal-btn:#0B8086;--teal-btn-h:#086A6F;--zap:#15803D;--zap-h:#116632;
   --navy:#001B4A; --blue:#2864B0; --teal:#12B0B6; --teal-l:#64C6CC; --yellow:#F4BB0E; --gray:#3E5A70;
@@ -412,11 +412,6 @@ footer{background:var(--navy);color:#9FB4CC;padding:36px 0;font-size:13px}
 footer .lg{font-size:30px}
 @media (max-width:640px){.topbar .lg{font-size:32px}}
 html[data-paleta]{--lg-d:var(--teal-btn);--lg-s:var(--hero-em)}
-html[data-logofonte="nunito"] .lg{--lf:'Nunito';--lw:900;--ls:-.01em}
-html[data-logofonte="baloo"] .lg{--lf:'Baloo 2';--lw:800;--ls:-.01em}
-html[data-logofonte="fredoka"] .lg{--lf:'Fredoka';--lw:700;--ls:0}
-html[data-logofonte="rubik"] .lg{--lf:'Rubik';--lw:800;--ls:-.02em}
-html[data-logofonte="montserrat"] .lg{--lf:'Montserrat';--lw:900;--ls:-.03em}
 /* Paleta "Branco e azul": fundo branco, azul claro da eProtege e amarelo do capacete */
 html[data-paleta="capacete"]:root{--navy:#0F3D6E;--blue:#2864B0;--teal:#0E9AA0;--teal-l:#12B0B6;--teal-btn:#FFC20E;--teal-btn-h:#F0B400;
   --yellow:#FFC20E;--yellow-d:#C99400;--bg2:#F4FAFB;--soft:#E6F6F7;--line:#D8E8EC;--fg:#0F2A44;--muted:#44596E;--grad:#0E9AA0;
@@ -490,7 +485,6 @@ html[data-fonte="nunito"]{--f:'Nunito',system-ui,sans-serif}
 html[data-fonte="jakarta"]{--f:'Plus Jakarta Sans',system-ui,sans-serif}
 html[data-fonte="outfit"]{--f:'Outfit',system-ui,sans-serif}
 .pal.fo{bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 52px)}
-.pal.lo{bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 104px)}
 .pal button b{font-weight:600}
 .pal span{padding:0 4px 0 6px;color:#444}
 .pal button{white-space:nowrap;flex:none;border:1px solid #D5DBE5;background:#fff;border-radius:999px;padding:7px 10px;font:inherit;cursor:pointer;color:#222;display:flex;gap:5px;align-items:center}
@@ -536,7 +530,7 @@ footer img{height:38px;display:block}
 <body>
 
 <header class="hero">
-  <div class="container topbar"><span class="lg" data-logo role="img" aria-label="Simplifica e protege, Saúde e Segurança do Trabalho"><span class="lg-w">simplifica</span><span class="lg-s">e protege</span></span></div>
+  <div class="container topbar"><span class="lg" data-logo role="img" aria-label="Simplifica eProtege, Saúde e Segurança do Trabalho"><span class="lg-w">simplifica</span><span class="lg-s">eProtege</span></span></div>
   <div class="container hero-grid">
     <div>
       <h1>Sua empresa em conformidade com a <em>Saúde e Segurança</em> <em class="t">do Trabalho</em> em Curitiba e região.</h1>
@@ -657,7 +651,7 @@ footer img{height:38px;display:block}
 
 <footer>
   <div class="container">
-    <span class="lg" data-logo role="img" aria-label="Simplifica e protege"><span class="lg-w">simplifica</span><span class="lg-s">e protege</span></span>
+    <span class="lg" data-logo role="img" aria-label="Simplifica eProtege"><span class="lg-w">simplifica</span><span class="lg-s">eProtege</span></span>
     <span>Rua Prof. Fernando Moreira, 357, Curitiba PR · CEASA Tatuquara, Box 986 · (41) 3278-1663</span>
     <span>© <span id="yr"></span> Simplifica SST. Todos os direitos reservados.</span>
   </div>
@@ -1238,17 +1232,6 @@ atualizaZap();
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{const f=$('zapFixo');if(f)f.classList.toggle('some',es[0].isIntersecting&&innerWidth<760)},{threshold:.15});io.observe($('plano'))}
 render();
 </script>
-<div class="pal lo" role="group" aria-label="Fonte da logo em teste"><span>Logo</span>
-<button type="button" data-l="poppins" style="font-family:Poppins;font-weight:700">simplifica</button>
-<button type="button" data-l="nunito" style="font-family:Nunito;font-weight:900">simplifica</button>
-<button type="button" data-l="baloo" style="font-family:'Baloo 2';font-weight:800">simplifica</button>
-<button type="button" data-l="fredoka" style="font-family:Fredoka;font-weight:700">simplifica</button>
-<button type="button" data-l="rubik" style="font-family:Rubik;font-weight:800">simplifica</button>
-<button type="button" data-l="montserrat" style="font-family:Montserrat;font-weight:900">simplifica</button></div>
-<script>(function(){var ok=["poppins","nunito","baloo","fredoka","rubik","montserrat"],b=document.querySelectorAll(".pal.lo button");
-function set(f){if(ok.indexOf(f)<0)f="poppins";document.documentElement.setAttribute("data-logofonte",f);
-b.forEach(function(x){x.classList.toggle("on",x.dataset.l===f)});var u=new URL(location.href);u.searchParams.set("logo",f);history.replaceState(null,"",u)}
-b.forEach(function(x){x.addEventListener("click",function(){set(x.dataset.l)})});set(new URLSearchParams(location.search).get("logo")||"poppins")})();</script>
 <div class="pal fo" role="group" aria-label="Fonte em teste"><span>Fonte</span>
 <button type="button" data-f="montserrat" style="font-family:Montserrat">Montserrat</button>
 <button type="button" data-f="poppins" style="font-family:Poppins">Poppins</button>
@@ -1268,7 +1251,7 @@ b.forEach(function(x){x.addEventListener("click",function(){set(x.dataset.f)})})
 <button type="button" data-p="vinho"><i style="background:linear-gradient(90deg,#321119 50%,#ED5338 50%)"></i>Vinho</button>
 <button type="button" data-p="verderosa"><i style="background:linear-gradient(90deg,#1DB954 50%,#F37778 50%)"></i>Verde e rosa</button>
 <button type="button" data-p="colorida"><i style="background:linear-gradient(90deg,#CB534F,#53A586,#6D78BF)"></i>Colorida</button></div>
-<script>(function(){var ok=["capacete","atual","verde","roxo","coral","vinho","verderosa","colorida"],b=document.querySelectorAll(".pal:not(.fo):not(.lo) button");
+<script>(function(){var ok=["capacete","atual","verde","roxo","coral","vinho","verderosa","colorida"],b=document.querySelectorAll(".pal:not(.fo) button");
 function set(p){if(ok.indexOf(p)<0)p="capacete";if(p!=="atual")document.documentElement.setAttribute("data-paleta",p);else document.documentElement.removeAttribute("data-paleta");
 b.forEach(function(x){x.classList.toggle("on",x.dataset.p===p)});var u=new URL(location.href);if(p)u.searchParams.set("paleta",p);history.replaceState(null,"",u)}
 b.forEach(function(x){x.addEventListener("click",function(){set(x.dataset.p)})});set(new URLSearchParams(location.search).get("paleta")||"capacete")})();</script>
