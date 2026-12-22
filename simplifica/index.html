@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-paleta="capacete">
+<html lang="pt-BR" data-paleta="claro-azul">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -412,27 +412,32 @@ footer{background:var(--navy);color:#9FB4CC;padding:36px 0;font-size:13px}
 footer .lg{font-size:30px}
 @media (max-width:640px){.topbar .lg{font-size:32px}}
 html[data-paleta]{--lg-d:var(--teal-btn);--lg-s:var(--hero-em)}
-/* Paleta "Branco e azul": fundo branco, azul claro da eProtege e amarelo do capacete */
-html[data-paleta="capacete"]:root{--navy:#0F3D6E;--blue:#2864B0;--teal:#0E9AA0;--teal-l:#12B0B6;--teal-btn:#FFC20E;--teal-btn-h:#F0B400;
-  --yellow:#FFC20E;--yellow-d:#C99400;--bg2:#F4FAFB;--soft:#E6F6F7;--line:#D8E8EC;--fg:#0F2A44;--muted:#44596E;--grad:#0E9AA0;
-  --hero-bg:#fff;--hero-sub:#C9D8E8;--hero-em:#12B0B6;--hero-li:#E3ECF5;--pc1:#EAF7F8;--pc2:#FFC20E;--pc4:#0E9AA0;--glow:rgba(18,176,182,.25);
-  --lg-d:#FFC20E;--lg-s:#12B0B6}
-html[data-paleta="capacete"]:root :is(.btn:not(.out):not(.navy),.sn button.on,.final .btn){color:#0F3D6E}
-html[data-paleta="capacete"]:root .pl .pc .btn:not(.out){color:#fff}
-html[data-paleta="capacete"]:root .pl .pc:nth-child(2) .btn:not(.out){background:#0F3D6E;color:#fff}
-html[data-paleta="capacete"]:root .pl .pc:nth-child(3) .btn:not(.out){color:#0F3D6E}
-html[data-paleta="capacete"]:root .pc:nth-child(2){--c:#0F3D6E;--sub:#3B4E63;--chk:#0F3D6E;--chk-fg:#FFC20E;--div:rgba(15,61,110,.2)}
-html[data-paleta="capacete"]:root .pc.star{outline-color:#0F3D6E}
-html[data-paleta="capacete"]:root .pc:nth-child(4){--chk-fg:#0E9AA0}
-html[data-paleta="capacete"]:root .hero{color:var(--fg)}
-html[data-paleta="capacete"]:root .hero .lg{--lg-w:#0F3D6E}
-html[data-paleta="capacete"]:root .hero h1{color:#0F3D6E}
-html[data-paleta="capacete"]:root .hero h1 em{background:linear-gradient(transparent 68%,rgba(255,194,14,.6) 68%)}
-html[data-paleta="capacete"]:root .hero p.sub{color:var(--muted)}
-html[data-paleta="capacete"]:root .hero-list li{color:var(--fg)}
-html[data-paleta="capacete"]:root .hero-list svg{color:#0E9AA0}
-html[data-paleta="capacete"]:root .hero .btn.out{color:#0F3D6E;border-color:#0F3D6E}
-html[data-paleta="capacete"]:root .cfg{box-shadow:0 24px 60px rgba(15,61,110,.18);border:1px solid var(--line)}
+/* Paletas claras (fundo branco, azul da eProtege): claro-azul, claro-laranja e claro-amarelo (amarelo do capacete) */
+html[data-paleta^="claro"]:root{--navy:#0F3D6E;--blue:#2864B0;--teal:#0E9AA0;--teal-l:#12B0B6;
+  --bg2:#F4FAFB;--soft:#E6F6F7;--line:#D8E8EC;--fg:#0F2A44;--muted:#44596E;--grad:#0E9AA0;
+  --hero-bg:#fff;--hero-sub:#C9D8E8;--hero-em:#12B0B6;--hero-li:#E3ECF5;--pc1:#EAF7F8;--pc4:#0E9AA0;--glow:rgba(18,176,182,.25);--lg-s:#12B0B6}
+html[data-paleta="claro-azul"]:root{--teal-btn:#0B8A90;--teal-btn-h:#08757A;--btn-fg:#fff;--yellow:#12B0B6;--yellow-d:#0B8A90;--mark:rgba(18,176,182,.16);
+  --pc2:#0B8A90;--pc2-fg:#fff;--pc2-sub:#E0F6F7;--pc2-chk:#fff;--pc2-chkfg:#0B8A90;--pc2-div:rgba(255,255,255,.3);--star:#12B0B6;--lg-d:#12B0B6}
+html[data-paleta="claro-laranja"]:root{--teal-btn:#E25A0E;--teal-btn-h:#C44C08;--btn-fg:#fff;--yellow:#F7893B;--yellow-d:#C44C08;--mark:rgba(247,137,59,.28);
+  --pc2:#E25A0E;--pc2-fg:#fff;--pc2-sub:#FFE7D8;--pc2-chk:#fff;--pc2-chkfg:#E25A0E;--pc2-div:rgba(255,255,255,.3);--star:#F7893B;--lg-d:#F26A1B}
+html[data-paleta="claro-amarelo"]:root{--teal-btn:#FFC20E;--teal-btn-h:#F0B400;--btn-fg:#0F3D6E;--yellow:#FFC20E;--yellow-d:#C99400;--mark:rgba(255,194,14,.6);
+  --pc2:#FFC20E;--pc2-fg:#0F3D6E;--pc2-sub:#3B4E63;--pc2-chk:#0F3D6E;--pc2-chkfg:#FFC20E;--pc2-div:rgba(15,61,110,.2);--star:#0F3D6E;--lg-d:#FFC20E}
+html[data-paleta^="claro"]:root :is(.btn:not(.out):not(.navy),.sn button.on,.final .btn){color:var(--btn-fg)}
+html[data-paleta^="claro"]:root .pl .pc .btn:not(.out){color:#fff}
+html[data-paleta^="claro"]:root .pl .pc:nth-child(2) .btn:not(.out){background:#0F3D6E;color:#fff}
+html[data-paleta^="claro"]:root .pl .pc:nth-child(3) .btn:not(.out){color:var(--btn-fg)}
+html[data-paleta^="claro"]:root .pc:nth-child(2){--c:var(--pc2-fg);--sub:var(--pc2-sub);--chk:var(--pc2-chk);--chk-fg:var(--pc2-chkfg);--div:var(--pc2-div)}
+html[data-paleta^="claro"]:root .pc.star{outline-color:var(--star)}
+html[data-paleta^="claro"]:root .pc:nth-child(4){--chk-fg:#0E9AA0}
+html[data-paleta^="claro"]:root .hero{color:var(--fg)}
+html[data-paleta^="claro"]:root .hero .lg{--lg-w:#0F3D6E}
+html[data-paleta^="claro"]:root .hero h1{color:#0F3D6E}
+html[data-paleta^="claro"]:root .hero h1 em{background:linear-gradient(transparent 68%,var(--mark) 68%)}
+html[data-paleta^="claro"]:root .hero p.sub{color:var(--muted)}
+html[data-paleta^="claro"]:root .hero-list li{color:var(--fg)}
+html[data-paleta^="claro"]:root .hero-list svg{color:#0E9AA0}
+html[data-paleta^="claro"]:root .hero .btn.out{color:#0F3D6E;border-color:#0F3D6E}
+html[data-paleta^="claro"]:root .cfg{box-shadow:0 24px 60px rgba(15,61,110,.18);border:1px solid var(--line)}
 /* Paletas em teste (só na prévia): ?paleta=verde | roxo | coral | vinho | verderosa | colorida */
 html[data-paleta]{--hero-sub:#D4DCE8;--hero-li:#E6ECF4;--pc1:#EEF0F6;--pc2:var(--blue);--pc3:var(--navy);--pc4:var(--teal)}
 html[data-paleta] .hero p.sub,html[data-paleta] .fx.on small,html[data-paleta] .nr p{color:var(--hero-sub)}
@@ -1243,7 +1248,9 @@ function set(f){if(ok.indexOf(f)<0)f="montserrat";if(f==="montserrat")document.d
 b.forEach(function(x){x.classList.toggle("on",x.dataset.f===f)});var u=new URL(location.href);u.searchParams.set("fonte",f);history.replaceState(null,"",u)}
 b.forEach(function(x){x.addEventListener("click",function(){set(x.dataset.f)})});set(new URLSearchParams(location.search).get("fonte")||"montserrat")})();</script>
 <div class="pal" role="group" aria-label="Paleta de cores em teste"><span>Paleta</span>
-<button type="button" data-p="capacete"><i style="background:linear-gradient(90deg,#12B0B6 50%,#FFC20E 50%)"></i>Branco e azul</button>
+<button type="button" data-p="claro-azul"><i style="background:linear-gradient(90deg,#0F3D6E 50%,#12B0B6 50%)"></i>Branco e azul</button>
+<button type="button" data-p="claro-laranja"><i style="background:linear-gradient(90deg,#12B0B6 50%,#E25A0E 50%)"></i>Azul e laranja</button>
+<button type="button" data-p="claro-amarelo"><i style="background:linear-gradient(90deg,#12B0B6 50%,#FFC20E 50%)"></i>Azul e amarelo</button>
 <button type="button" data-p="atual"><i style="background:#2864B0"></i>Atual</button>
 <button type="button" data-p="verde"><i style="background:linear-gradient(90deg,#006344 50%,#BD3B1B 50%)"></i>Verde</button>
 <button type="button" data-p="roxo"><i style="background:linear-gradient(90deg,#2E2850 50%,#D9503A 50%)"></i>Roxo e coral</button>
@@ -1251,9 +1258,9 @@ b.forEach(function(x){x.addEventListener("click",function(){set(x.dataset.f)})})
 <button type="button" data-p="vinho"><i style="background:linear-gradient(90deg,#321119 50%,#ED5338 50%)"></i>Vinho</button>
 <button type="button" data-p="verderosa"><i style="background:linear-gradient(90deg,#1DB954 50%,#F37778 50%)"></i>Verde e rosa</button>
 <button type="button" data-p="colorida"><i style="background:linear-gradient(90deg,#CB534F,#53A586,#6D78BF)"></i>Colorida</button></div>
-<script>(function(){var ok=["capacete","atual","verde","roxo","coral","vinho","verderosa","colorida"],b=document.querySelectorAll(".pal:not(.fo) button");
-function set(p){if(ok.indexOf(p)<0)p="capacete";if(p!=="atual")document.documentElement.setAttribute("data-paleta",p);else document.documentElement.removeAttribute("data-paleta");
+<script>(function(){var ok=["claro-azul","claro-laranja","claro-amarelo","atual","verde","roxo","coral","vinho","verderosa","colorida"],b=document.querySelectorAll(".pal:not(.fo) button");
+function set(p){if(ok.indexOf(p)<0)p="claro-azul";if(p!=="atual")document.documentElement.setAttribute("data-paleta",p);else document.documentElement.removeAttribute("data-paleta");
 b.forEach(function(x){x.classList.toggle("on",x.dataset.p===p)});var u=new URL(location.href);if(p)u.searchParams.set("paleta",p);history.replaceState(null,"",u)}
-b.forEach(function(x){x.addEventListener("click",function(){set(x.dataset.p)})});set(new URLSearchParams(location.search).get("paleta")||"capacete")})();</script>
+b.forEach(function(x){x.addEventListener("click",function(){set(x.dataset.p)})});set(new URLSearchParams(location.search).get("paleta")||"claro-azul")})();</script>
 </body>
 </html>
