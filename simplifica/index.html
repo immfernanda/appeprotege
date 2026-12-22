@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-paleta="roxo">
+<html lang="pt-BR" data-paleta="capacete">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -19,7 +19,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalBusiness", "name": "Simplifica SST Saúde e Segurança do Trabalho", "url": "https://immfernanda.github.io/appeprotege/simplifica/", "telephone": "+55-41-3278-1663", "address": {"@type": "PostalAddress", "streetAddress": "Rua Professor Fernando Moreira, 357", "addressLocality": "Curitiba", "addressRegion": "PR", "postalCode": "80410-120", "addressCountry": "BR"}, "areaServed": ["Curitiba", "Região Metropolitana de Curitiba"], "description": "Medicina e Segurança do Trabalho para empresas: PGR, PCMSO, exames ocupacionais com ASO, envio ao eSocial e avaliação de riscos psicossociais da NR-01."}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Baloo+2:wght@700;800&family=Fredoka:wght@600;700&family=Rubik:wght@700;800&family=Nunito:wght@900&family=Montserrat:wght@900&display=swap">
 <style>
 :root{--teal-btn:#0B8086;--teal-btn-h:#086A6F;--zap:#15803D;--zap-h:#116632;
   --navy:#001B4A; --blue:#2864B0; --teal:#12B0B6; --teal-l:#64C6CC; --yellow:#F4BB0E; --gray:#3E5A70;
@@ -404,6 +404,40 @@ a.btn svg{flex:none}
 .final .btn{background:var(--teal-btn);color:#fff}
 footer{background:var(--navy);color:#9FB4CC;padding:36px 0;font-size:13px}
 
+/* Logo em texto (prévia): a fonte da logo pode ser testada sem mexer no resto */
+.lg{--lf:'Poppins';--lw:700;--ls:-.02em;display:inline-block;text-align:right;line-height:1;font-size:40px;color:var(--lg-w,#fff)}
+.lg-w{display:block;font-family:var(--lf),sans-serif;font-weight:var(--lw);letter-spacing:var(--ls);white-space:nowrap}
+.lg-w::after{content:"";display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--lg-d,#12B0B6);margin-left:.05em}
+.lg-s{display:block;font-family:'Poppins',sans-serif;font-weight:500;font-size:.37em;letter-spacing:.02em;color:var(--lg-s,#64C6CC);margin-top:.12em}
+footer .lg{font-size:30px}
+@media (max-width:640px){.topbar .lg{font-size:32px}}
+html[data-paleta]{--lg-d:var(--teal-btn);--lg-s:var(--hero-em)}
+html[data-logofonte="nunito"] .lg{--lf:'Nunito';--lw:900;--ls:-.01em}
+html[data-logofonte="baloo"] .lg{--lf:'Baloo 2';--lw:800;--ls:-.01em}
+html[data-logofonte="fredoka"] .lg{--lf:'Fredoka';--lw:700;--ls:0}
+html[data-logofonte="rubik"] .lg{--lf:'Rubik';--lw:800;--ls:-.02em}
+html[data-logofonte="montserrat"] .lg{--lf:'Montserrat';--lw:900;--ls:-.03em}
+/* Paleta "Branco e azul": fundo branco, azul claro da eProtege e amarelo do capacete */
+html[data-paleta="capacete"]:root{--navy:#0F3D6E;--blue:#2864B0;--teal:#0E9AA0;--teal-l:#12B0B6;--teal-btn:#FFC20E;--teal-btn-h:#F0B400;
+  --yellow:#FFC20E;--yellow-d:#C99400;--bg2:#F4FAFB;--soft:#E6F6F7;--line:#D8E8EC;--fg:#0F2A44;--muted:#44596E;--grad:#0E9AA0;
+  --hero-bg:#fff;--hero-sub:#C9D8E8;--hero-em:#12B0B6;--hero-li:#E3ECF5;--pc1:#EAF7F8;--pc2:#FFC20E;--pc4:#0E9AA0;--glow:rgba(18,176,182,.25);
+  --lg-d:#FFC20E;--lg-s:#12B0B6}
+html[data-paleta="capacete"]:root :is(.btn:not(.out):not(.navy),.sn button.on,.final .btn){color:#0F3D6E}
+html[data-paleta="capacete"]:root .pl .pc .btn:not(.out){color:#fff}
+html[data-paleta="capacete"]:root .pl .pc:nth-child(2) .btn:not(.out){background:#0F3D6E;color:#fff}
+html[data-paleta="capacete"]:root .pl .pc:nth-child(3) .btn:not(.out){color:#0F3D6E}
+html[data-paleta="capacete"]:root .pc:nth-child(2){--c:#0F3D6E;--sub:#3B4E63;--chk:#0F3D6E;--chk-fg:#FFC20E;--div:rgba(15,61,110,.2)}
+html[data-paleta="capacete"]:root .pc.star{outline-color:#0F3D6E}
+html[data-paleta="capacete"]:root .pc:nth-child(4){--chk-fg:#0E9AA0}
+html[data-paleta="capacete"]:root .hero{color:var(--fg)}
+html[data-paleta="capacete"]:root .hero .lg{--lg-w:#0F3D6E}
+html[data-paleta="capacete"]:root .hero h1{color:#0F3D6E}
+html[data-paleta="capacete"]:root .hero h1 em{background:linear-gradient(transparent 68%,rgba(255,194,14,.6) 68%)}
+html[data-paleta="capacete"]:root .hero p.sub{color:var(--muted)}
+html[data-paleta="capacete"]:root .hero-list li{color:var(--fg)}
+html[data-paleta="capacete"]:root .hero-list svg{color:#0E9AA0}
+html[data-paleta="capacete"]:root .hero .btn.out{color:#0F3D6E;border-color:#0F3D6E}
+html[data-paleta="capacete"]:root .cfg{box-shadow:0 24px 60px rgba(15,61,110,.18);border:1px solid var(--line)}
 /* Paletas em teste (só na prévia): ?paleta=verde | roxo | coral | vinho | verderosa | colorida */
 html[data-paleta]{--hero-sub:#D4DCE8;--hero-li:#E6ECF4;--pc1:#EEF0F6;--pc2:var(--blue);--pc3:var(--navy);--pc4:var(--teal)}
 html[data-paleta] .hero p.sub,html[data-paleta] .fx.on small,html[data-paleta] .nr p{color:var(--hero-sub)}
@@ -456,6 +490,7 @@ html[data-fonte="nunito"]{--f:'Nunito',system-ui,sans-serif}
 html[data-fonte="jakarta"]{--f:'Plus Jakarta Sans',system-ui,sans-serif}
 html[data-fonte="outfit"]{--f:'Outfit',system-ui,sans-serif}
 .pal.fo{bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 52px)}
+.pal.lo{bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 104px)}
 .pal button b{font-weight:600}
 .pal span{padding:0 4px 0 6px;color:#444}
 .pal button{white-space:nowrap;flex:none;border:1px solid #D5DBE5;background:#fff;border-radius:999px;padding:7px 10px;font:inherit;cursor:pointer;color:#222;display:flex;gap:5px;align-items:center}
@@ -501,7 +536,7 @@ footer img{height:38px;display:block}
 <body>
 
 <header class="hero">
-  <div class="container topbar"><img data-logo src="assets/logo-roxo.svg" alt="Simplifica SST Saúde e Segurança do Trabalho"></div>
+  <div class="container topbar"><span class="lg" data-logo role="img" aria-label="Simplifica e protege, Saúde e Segurança do Trabalho"><span class="lg-w">simplifica</span><span class="lg-s">e protege</span></span></div>
   <div class="container hero-grid">
     <div>
       <h1>Sua empresa em conformidade com a <em>Saúde e Segurança</em> <em class="t">do Trabalho</em> em Curitiba e região.</h1>
@@ -622,7 +657,7 @@ footer img{height:38px;display:block}
 
 <footer>
   <div class="container">
-    <img data-logo src="assets/logo-roxo.svg" alt="Simplifica SST">
+    <span class="lg" data-logo role="img" aria-label="Simplifica e protege"><span class="lg-w">simplifica</span><span class="lg-s">e protege</span></span>
     <span>Rua Prof. Fernando Moreira, 357, Curitiba PR · CEASA Tatuquara, Box 986 · (41) 3278-1663</span>
     <span>© <span id="yr"></span> Simplifica SST. Todos os direitos reservados.</span>
   </div>
@@ -1203,6 +1238,17 @@ atualizaZap();
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{const f=$('zapFixo');if(f)f.classList.toggle('some',es[0].isIntersecting&&innerWidth<760)},{threshold:.15});io.observe($('plano'))}
 render();
 </script>
+<div class="pal lo" role="group" aria-label="Fonte da logo em teste"><span>Logo</span>
+<button type="button" data-l="poppins" style="font-family:Poppins;font-weight:700">simplifica</button>
+<button type="button" data-l="nunito" style="font-family:Nunito;font-weight:900">simplifica</button>
+<button type="button" data-l="baloo" style="font-family:'Baloo 2';font-weight:800">simplifica</button>
+<button type="button" data-l="fredoka" style="font-family:Fredoka;font-weight:700">simplifica</button>
+<button type="button" data-l="rubik" style="font-family:Rubik;font-weight:800">simplifica</button>
+<button type="button" data-l="montserrat" style="font-family:Montserrat;font-weight:900">simplifica</button></div>
+<script>(function(){var ok=["poppins","nunito","baloo","fredoka","rubik","montserrat"],b=document.querySelectorAll(".pal.lo button");
+function set(f){if(ok.indexOf(f)<0)f="poppins";document.documentElement.setAttribute("data-logofonte",f);
+b.forEach(function(x){x.classList.toggle("on",x.dataset.l===f)});var u=new URL(location.href);u.searchParams.set("logo",f);history.replaceState(null,"",u)}
+b.forEach(function(x){x.addEventListener("click",function(){set(x.dataset.l)})});set(new URLSearchParams(location.search).get("logo")||"poppins")})();</script>
 <div class="pal fo" role="group" aria-label="Fonte em teste"><span>Fonte</span>
 <button type="button" data-f="montserrat" style="font-family:Montserrat">Montserrat</button>
 <button type="button" data-f="poppins" style="font-family:Poppins">Poppins</button>
@@ -1214,6 +1260,7 @@ function set(f){if(ok.indexOf(f)<0)f="montserrat";if(f==="montserrat")document.d
 b.forEach(function(x){x.classList.toggle("on",x.dataset.f===f)});var u=new URL(location.href);u.searchParams.set("fonte",f);history.replaceState(null,"",u)}
 b.forEach(function(x){x.addEventListener("click",function(){set(x.dataset.f)})});set(new URLSearchParams(location.search).get("fonte")||"montserrat")})();</script>
 <div class="pal" role="group" aria-label="Paleta de cores em teste"><span>Paleta</span>
+<button type="button" data-p="capacete"><i style="background:linear-gradient(90deg,#12B0B6 50%,#FFC20E 50%)"></i>Branco e azul</button>
 <button type="button" data-p="atual"><i style="background:#2864B0"></i>Atual</button>
 <button type="button" data-p="verde"><i style="background:linear-gradient(90deg,#006344 50%,#BD3B1B 50%)"></i>Verde</button>
 <button type="button" data-p="roxo"><i style="background:linear-gradient(90deg,#2E2850 50%,#D9503A 50%)"></i>Roxo e coral</button>
@@ -1221,9 +1268,9 @@ b.forEach(function(x){x.addEventListener("click",function(){set(x.dataset.f)})})
 <button type="button" data-p="vinho"><i style="background:linear-gradient(90deg,#321119 50%,#ED5338 50%)"></i>Vinho</button>
 <button type="button" data-p="verderosa"><i style="background:linear-gradient(90deg,#1DB954 50%,#F37778 50%)"></i>Verde e rosa</button>
 <button type="button" data-p="colorida"><i style="background:linear-gradient(90deg,#CB534F,#53A586,#6D78BF)"></i>Colorida</button></div>
-<script>(function(){var ok=["atual","verde","roxo","coral","vinho","verderosa","colorida"],b=document.querySelectorAll(".pal:not(.fo) button");
-function set(p){if(ok.indexOf(p)<0)p="roxo";if(p!=="atual")document.documentElement.setAttribute("data-paleta",p);else document.documentElement.removeAttribute("data-paleta");
-b.forEach(function(x){x.classList.toggle("on",x.dataset.p===p)});document.querySelectorAll("img[data-logo]").forEach(function(i){i.src="assets/logo-"+(p==="atual"?"branco":p)+".svg"});var u=new URL(location.href);if(p)u.searchParams.set("paleta",p);history.replaceState(null,"",u)}
-b.forEach(function(x){x.addEventListener("click",function(){set(x.dataset.p)})});set(new URLSearchParams(location.search).get("paleta")||"roxo")})();</script>
+<script>(function(){var ok=["capacete","atual","verde","roxo","coral","vinho","verderosa","colorida"],b=document.querySelectorAll(".pal:not(.fo):not(.lo) button");
+function set(p){if(ok.indexOf(p)<0)p="capacete";if(p!=="atual")document.documentElement.setAttribute("data-paleta",p);else document.documentElement.removeAttribute("data-paleta");
+b.forEach(function(x){x.classList.toggle("on",x.dataset.p===p)});var u=new URL(location.href);if(p)u.searchParams.set("paleta",p);history.replaceState(null,"",u)}
+b.forEach(function(x){x.addEventListener("click",function(){set(x.dataset.p)})});set(new URLSearchParams(location.search).get("paleta")||"capacete")})();</script>
 </body>
 </html>
