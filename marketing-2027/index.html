@@ -1732,7 +1732,7 @@ const ESQ = { // cores das artes por categoria do calendário
 };
 // artes já prontas no Canva (baixadas em artes/): entram no começo do feed
 const PRONTAS = [
-  {date:"2026-12-25", k:"pronta", title:"Feliz Natal", idea:"Que neste Natal você sinta o calor do amor e a alegria da esperança renovada.", img:"artes/natal-1.jpg"},
+  {date:"2026-12-25", k:"pronta", title:"Feliz Natal", idea:"Que neste Natal você sinta o calor do amor e a alegria da esperança renovada. * Vão entrar fotos orgânicas da eProtege, da equipe.", img:"artes/natal-1.jpg"},
   {date:"2026-12-31", k:"pronta", title:"Feliz Ano Novo (versão improvisada)", idea:"\"ps: nosso marketing tá de férias e tivemos que improvisar\". Post leve de fim de ano.", img:"artes/ano-novo-1.jpg"}
 ];
 const ARTE_DO_DIA = {"2027-01-01":"artes/ano-novo-2.jpg"}; // arte pronta para uma data do calendário
@@ -1767,7 +1767,7 @@ function tercas(m){ const r=[]; for(let d=1;d<=31;d++){ const x=new Date(2027,m,
 function quintas(m){ const r=[]; for(let d=1;d<=31;d++){ const x=new Date(2027,m,d); if(x.getMonth()!==m)break; if(x.getDay()===4) r.push(`2027-${pad(m+1)}-${pad(d)}`);} return r; }
 function feedDoMes(i){
   const m = MESES[i].m, ter = tercas(i);
-  const cal = (i===0?PRONTAS:[]).concat(POSTS.filter(p=>p.date.startsWith("2027")&&dt(p.date).getMonth()===i).map(p=>Object.assign({k:p.cat in ESQ?p.cat:"data",img:ARTE_DO_DIA[p.date]},p)));
+  const cal = (i===0?PRONTAS:[]).concat(POSTS.filter(p=>p.date.startsWith("2027")&&dt(p.date).getMonth()===i).map(p=>Object.assign({k:p.cat in ESQ?p.cat:"data"},p,{img:[].concat(p.img||ARTE_DO_DIA[p.date]||[])[0]})));
   let rh = RH.filter(x=>x.mes===m && !x.piloto).slice(0,1); // 1 RH Perguntou por mês, de fevereiro a novembro
   if (m==="Fev") rh = RH.filter(x=>x.piloto).slice(0,1); // estreia com o piloto gravado em janeiro
   if (m==="Dez") rh = [];

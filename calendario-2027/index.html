@@ -152,6 +152,16 @@
   .section-title h2 { font-size: 22px; font-weight: 800; color: var(--navy); letter-spacing: -.3px; }
   .section-title .bar { width: 26px; height: 4px; background: var(--degrade); border-radius: 4px; }
   .posts { display: grid; gap: 12px; }
+  .artes-prontas { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin: 14px 0 4px; }
+  .arte-pronta { padding: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: none; cursor: zoom-in; width: 120px; aspect-ratio: 4/5; }
+  .arte-pronta img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .2s; }
+  .arte-pronta:hover img { transform: scale(1.04); }
+  .ap-leg { font-size: 12px; color: #5B6B82; }
+  .obs { margin: 10px 0 0; font-size: 13.5px; color: #A65A00; font-weight: 600; }
+  #zoomArte { position: fixed; inset: 0; z-index: 999; display: none; align-items: center; justify-content: center; background: rgba(0,27,74,.6); backdrop-filter: blur(6px); cursor: zoom-out; }
+  #zoomArte.on { display: flex; }
+  #zoomArte img { max-height: 88vh; max-width: 90vw; border-radius: 16px; box-shadow: 0 30px 80px rgba(0,0,0,.4); }
+  #zoomArte button { position: absolute; top: 18px; right: 22px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: #001B4A; font-size: 26px; cursor: pointer; }
   .post-card { background: var(--surface); border: 1px solid var(--border);
     border-radius: 14px; padding: 16px 18px; transition: .15s; scroll-margin-top: 20px; }
   .post-card:hover { border-color: var(--turquesa-claro); }
@@ -360,8 +370,11 @@
   // ---- Datas 2027 ----
   // Para anexar o criativo de um post, adicione drive: "link da pasta" na data.
   const posts = [
+    // Dezembro de 2026: artes prontas e aprovadas
+    { date: "2026-12-25", cat: "data", title: "Feliz Natal", idea: "Que neste Natal você sinta o calor do amor e a alegria da esperança renovada. Dois modelos prontos no Canva.", img: ["../marketing-2027/artes/natal-1.jpg", "../marketing-2027/artes/natal-2.jpg"], obs: "Vão entrar fotos orgânicas da eProtege (equipe e bastidores de fim de ano), para humanizar o post." },
+    { date: "2026-12-31", cat: "data", title: "Feliz Ano Novo (versão improvisada)", idea: "\"ps: nosso marketing tá de férias e tivemos que improvisar\". Post leve e descontraído de fim de ano.", img: ["../marketing-2027/artes/ano-novo-1.jpg"] },
     // Janeiro
-    { date: "2027-01-01", cat: "feriado", title: "Ano Novo", idea: "Mensagem de Ano Novo: 2027 com mais saúde e segurança para cada colaborador. Agradecer a confiança das empresas clientes." },
+    { date: "2027-01-01", cat: "feriado", title: "Ano Novo", idea: "Amigos e clientes, desejamos a vocês prosperidade e muita saúde. Arte pronta no Canva.", img: ["../marketing-2027/artes/ano-novo-2.jpg"] },
     { date: "2027-01-12", cat: "saude", title: "Janeiro Branco: saúde mental no trabalho", idea: "Carrossel com sinais de esgotamento no trabalho e como o PGR passa a olhar para os riscos psicossociais." },
     { date: "2027-01-20", cat: "sst", title: "SST no começo do ano", idea: "Checklist de início de ano: exames periódicos vencendo, ASOs em dia e treinamentos para renovar no primeiro trimestre." },
 
@@ -462,7 +475,11 @@
 
   const _now = new Date();
   const TODAY = keyOf(_now.getFullYear(), _now.getMonth(), _now.getDate());
-  let viewMonth = _now.getFullYear() === YEAR ? _now.getMonth() : 0;
+  let viewMonth = _now.getFullYear() === YEAR ? _now.getMonth() : (_now.getFullYear() === YEAR - 1 && _now.getMonth() === 11 ? -1 : 0);
+  const anoV = () => viewMonth < 0 ? YEAR - 1 : YEAR;   // viewMonth -1 = dezembro do ano anterior
+  const mesV = () => viewMonth < 0 ? 11 : viewMonth;
+  const doMes = p => { const d = dateOf(p.date); return d.getFullYear() === anoV() && d.getMonth() === mesV(); };
+  const doAno = p => p.date.startsWith(String(YEAR));
 
   // ---- Armazenamento no navegador (com proteção para modo privado) ----
   function load(k, def) { try { return JSON.parse(localStorage.getItem(k)) || def; } catch (e) { return def; } }
@@ -485,12 +502,13 @@
 
   // ---- Topo ----
   function renderStats() {
-    const feriados = posts.filter(p => p.cat === "feriado").length;
-    const sst = posts.filter(p => p.cat === "sst").length;
-    const postable = posts.filter(isPostable);
+    const ano = posts.filter(doAno);
+    const feriados = ano.filter(p => p.cat === "feriado").length;
+    const sst = ano.filter(p => p.cat === "sst").length;
+    const postable = ano.filter(isPostable);
     const done = postable.filter(isDone).length;
     document.getElementById("stats").innerHTML = `
-      <div class="stat"><b>${posts.length}</b><span>datas no ano</span></div>
+      <div class="stat"><b>${ano.length}</b><span>datas no ano</span></div>
       <div class="stat"><b>${feriados}</b><span>feriados nacionais</span></div>
       <div class="stat"><b>${sst}</b><span>datas de SST</span></div>
       <div class="stat"><b>${done}/${postable.length}</b><span>pautas publicadas</span></div>`;
@@ -510,7 +528,7 @@
 
   // ---- Mês ----
   function renderCampaign() {
-    const c = CAMPAIGNS[viewMonth];
+    const c = CAMPAIGNS[mesV()];
     document.getElementById("campaign").innerHTML = `
       <div class="ribbon" style="background:${c.color}">${c.icon}</div>
       <div><h3>Campanha do mês: ${c.name}</h3><p>${esc(c.desc)}</p></div>`;
@@ -518,21 +536,21 @@
 
   function renderCalendar() {
     document.getElementById("calGrid").classList.toggle("editando", EDICAO.ativo);
-    document.getElementById("calTitle").textContent = `${MESES[viewMonth]} ${YEAR}`;
-    document.getElementById("prevBtn").disabled = viewMonth === 0;
+    document.getElementById("calTitle").textContent = `${MESES[mesV()]} ${anoV()}`;
+    document.getElementById("prevBtn").disabled = viewMonth === -1;
     document.getElementById("nextBtn").disabled = viewMonth === 11;
     const grid = document.getElementById("calGrid");
     grid.innerHTML = "";
-    const firstDay = new Date(YEAR, viewMonth, 1).getDay();
-    const daysInMonth = new Date(YEAR, viewMonth + 1, 0).getDate();
+    const firstDay = new Date(anoV(), mesV(), 1).getDay();
+    const daysInMonth = new Date(anoV(), mesV() + 1, 0).getDate();
     for (let i = 0; i < firstDay; i++) {
       const e = document.createElement("div"); e.className = "cell empty"; grid.appendChild(e);
     }
     for (let d = 1; d <= daysInMonth; d++) {
-      const key = keyOf(YEAR, viewMonth, d);
+      const key = keyOf(anoV(), mesV(), d);
       const dayPosts = posts.filter(p => p.date === key);
       const cell = document.createElement("div"); cell.className = "cell";
-      const dow = new Date(YEAR, viewMonth, d).getDay();
+      const dow = new Date(anoV(), mesV(), d).getDay();
       if (dow === 0 || dow === 6) cell.classList.add("weekend");
       if (dayPosts.some(p => p.cat === "feriado")) cell.classList.add("holiday");
       if (key === TODAY) cell.classList.add("today");
@@ -552,7 +570,7 @@
         b.style.background = c.color; b.style.color = c.text;
         b.title = `${c.name}: ${p.title}`;
         b.innerHTML = (isPostable(p) ? `<span class="ev-check" title="Marcar como publicado">${done ? "✓" : ""}</span>` : "") +
-          `<span class="ev-title">${esc(p.title)}</span>`;
+          `<span class="ev-title">${p.img ? "🖼 " : ""}${esc(p.title)}${p.obs ? " *" : ""}</span>`;
         b.addEventListener("click", (e) => {
           if (e.target.closest(".ev-check")) { e.stopPropagation(); toggleDone(p); return; }
           if (EDICAO.ativo) {
@@ -570,17 +588,29 @@
       });
       grid.appendChild(cell);
     }
-    const monthPosts = posts.filter(p => dateOf(p.date).getMonth() === viewMonth && isPostable(p));
+    const monthPosts = posts.filter(p => doMes(p) && isPostable(p));
     document.getElementById("doneCounter").textContent =
       `${monthPosts.filter(isDone).length} de ${monthPosts.length} pautas publicadas`;
+  }
+
+  function zoomArte(u) {
+    let z = document.getElementById("zoomArte");
+    if (!z) {
+      z = document.createElement("div"); z.id = "zoomArte";
+      z.addEventListener("click", () => z.classList.remove("on"));
+      document.addEventListener("keydown", e => { if (e.key === "Escape") z.classList.remove("on"); });
+      document.body.appendChild(z);
+    }
+    z.innerHTML = `<img src="${esc(u)}" alt=""><button aria-label="Fechar">×</button>`;
+    z.classList.add("on");
   }
 
   const slug = s => s.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "");
 
   function renderList() {
-    document.getElementById("listTitle").textContent = `Datas e pautas de ${MESES[viewMonth].toLowerCase()}`;
+    document.getElementById("listTitle").textContent = `Datas e pautas de ${MESES[mesV()].toLowerCase()}${viewMonth < 0 ? " de " + anoV() : ""}`;
     const list = document.getElementById("postsList");
-    const items = posts.filter(p => dateOf(p.date).getMonth() === viewMonth && visible(p)).sort(byDate);
+    const items = posts.filter(p => doMes(p) && visible(p)).sort(byDate);
     if (!items.length) { list.innerHTML = `<div class="empty-msg">Nenhuma data visível neste mês. Confira os filtros de categoria acima.</div>`; return; }
     list.innerHTML = items.map((p, i) => {
       const c = CATS[p.cat];
@@ -605,12 +635,15 @@
               <div class="post-meta"><span class="pill dow">${DIAS[dt.getDay()]}</span>${status}</div>
             </div>
           </div>
+          ${p.img ? `<div class="artes-prontas">${p.img.map(u => `<button class="arte-pronta" data-zoom="${esc(u)}" aria-label="Ver a arte maior"><img src="${esc(u)}" alt="${esc(p.title)}" loading="lazy"></button>`).join("")}<span class="ap-leg">Arte pronta · clique para ver maior</span></div>` : ""}
           ${p.idea ? `<div class="idea"><b>Ideia de pauta</b><p id="idea-${i}">${esc(p.idea)}</p></div>` : ""}
+          ${p.obs ? `<p class="obs">* ${esc(p.obs)}</p>` : ""}
           ${EDICAO.selo(p)}
           ${actions ? `<div class="post-actions">${actions}</div>` : ""}
         </div>`;
     }).join("");
 
+    list.querySelectorAll(".arte-pronta").forEach(b => b.addEventListener("click", () => zoomArte(b.dataset.zoom)));
     list.querySelectorAll(".btn-done").forEach(btn =>
       btn.addEventListener("click", () => toggleDone(items[+btn.dataset.done])));
     list.querySelectorAll(".btn-copy").forEach(btn =>
@@ -646,7 +679,7 @@
           cells += `<span class="has" style="background:${c.color};color:${c.text}" title="${esc(ps.map(p => p.title).join(" / "))}">${d}</span>`;
         } else cells += `<span>${d}</span>`;
       }
-      const count = posts.filter(p => dateOf(p.date).getMonth() === m && visible(p)).length;
+      const count = posts.filter(p => doAno(p) && dateOf(p.date).getMonth() === m && visible(p)).length;
       card.innerHTML = `
         <div class="mini-head"><h3>${MESES[m]}</h3><span class="camp">${CAMPAIGNS[m].icon} ${CAMPAIGNS[m].name}</span></div>
         <div class="mini-days">${cells}</div>
@@ -656,7 +689,7 @@
     }
 
     // Feriados e facultativos, com aviso de feriado prolongado
-    const rows = posts.filter(p => p.cat === "feriado" || p.cat === "facultativo").sort(byDate).map(p => {
+    const rows = posts.filter(p => doAno(p) && (p.cat === "feriado" || p.cat === "facultativo")).sort(byDate).map(p => {
       const dt = dateOf(p.date); const dow = dt.getDay();
       let note = "";
       if (dow === 1 || dow === 5) note = "Fim de semana prolongado";
@@ -706,7 +739,7 @@
     window.scrollTo({ top: document.querySelector(".tabs").offsetTop - 10, behavior: "smooth" });
   }
   document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => showView(btn.dataset.view)));
-  document.getElementById("prevBtn").onclick = () => { if (viewMonth > 0) { viewMonth--; renderMonth(); } };
+  document.getElementById("prevBtn").onclick = () => { if (viewMonth > -1) { viewMonth--; renderMonth(); } };
   document.getElementById("nextBtn").onclick = () => { if (viewMonth < 11) { viewMonth++; renderMonth(); } };
 
   function renderMonth() { renderCampaign(); renderCalendar(); renderList(); }
