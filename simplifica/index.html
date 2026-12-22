@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Medicina e Segurança do Trabalho em Curitiba e região | Simplifica SST</title>
 <meta name="description" content="Saúde e Segurança do Trabalho para empresas de Curitiba e região: monte o plano da sua empresa em poucos minutos. PCMSO, PGR, exames, eSocial e riscos psicossociais com a Simplifica SST, mais de 25 anos de experiência.">
-<link rel="icon" href="assets/simbolo.svg">
+<link rel="icon" href="assets/simbolo.svg?v=3">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://immfernanda.github.io/appeprotege/simplifica/">
 <meta name="theme-color" content="#001B4A">
@@ -656,9 +656,9 @@ const CONFIG = {
       desc: 'A empresa toda em conformidade, inclusive com a nova NR-01.',
       itens: ['Tudo do Básico', 'Riscos psicossociais (NR-01)', 'PPP'],
       anual: { 1: { a: 2217.17, b: 3274.53, c: 4636.8, d: 6049.06 }, 2: { a: 2335.75, b: 3443.92, c: 4890.89, d: 6387.85 }, 3: { a: 3436.8, b: 4417.93, c: 5399.06, d: 6811.33 }, 4: { a: 3690.89, b: 4714.37, c: 5737.85, d: 7234.81 } } },
-    { id: 'consultoria', nome: 'Simplifica SST Consultoria', area: 'Recomendado para mais de 50 colaboradores', sobMedida: true,
-      desc: 'Tudo do Essencial com um técnico de segurança dentro da sua empresa todo mês.',
-      itens: ['Tudo do Essencial', 'Técnico de segurança presencial', 'Conferência de documentos e treinamentos', 'Acompanhamento do uso de EPI'],
+    { id: 'consultoria', nome: 'Simplifica SST Consultoria', area: 'Para mais de 50 funcionários', sobMedida: true,
+      desc: 'Um técnico cuidando de tudo de perto.',
+      itens: ['Tudo do Essencial', 'Técnico na sua empresa', 'Controle de EPI e treinamentos'],
       anual: null }
   ],
   // Notas dos asteriscos (aparecem embaixo dos planos)
@@ -680,9 +680,8 @@ const CONFIG = {
     'LTCAT ou ausência de risco': 'Laudo Técnico das Condições Ambientais do Trabalho. Mostra se há exposição a agentes nocivos, base para a aposentadoria especial. Sem exposição, emitimos a declaração de ausência de risco.',
     'PPP': 'Perfil Profissiográfico Previdenciário. O histórico de cada trabalhador exigido pelo INSS, em formato digital.',
     'Tudo do Essencial': 'Tudo do Básico mais riscos psicossociais (NR-01) e PPP.',
-    'Técnico de segurança presencial': 'A partir de 4 horas por mês: um dia no mês, 4 horas a cada 15 dias ou dois períodos na semana. Quanto mais horas no pacote, menor o valor da hora.',
-    'Conferência de documentos e treinamentos': 'O técnico confere documentos, fichas de EPI e treinamentos vencidos, e organiza tudo no sistema.',
-    'Acompanhamento do uso de EPI': 'Quem está usando luva, protetor e calçado certo, com a ficha assinada. É o que protege a empresa num processo.'
+    'Técnico na sua empresa': 'Um técnico de segurança dentro da sua empresa todo mês, a partir de 4 horas por mês: um dia no mês, 4 horas a cada 15 dias ou dois períodos na semana. Quanto mais horas no pacote, menor o valor da hora.',
+    'Controle de EPI e treinamentos': 'O técnico confere se todos usam o EPI certo, com a ficha assinada, e avisa dos treinamentos vencidos. É o que protege a empresa num processo.'
   },
   // "Programe o seu ano": treinamentos e palestras com desconto, só fechando junto com o plano.
   // de = preço normal (Tabela de valores padrão Simplifica SST 2022: presencial individual, turma fechada ou palestra;
@@ -1153,7 +1152,7 @@ function enviar(){
 $('planCards').innerHTML=CONFIG.planos.map(p=>{const v=aPartir(p.id);return `<div class="pc${p.destaque?' star':''}">${p.destaque?`<span class="tag">${svg('star',14,2.4)}${esc(p.destaque)}</span>`:''}
   <h3>${esc(p.nome)}${p.ast?`<span class="ast">${p.ast}</span>`:''}</h3>
   <h4 class="pc-a">${esc(p.area)}</h4>
-  <div class="val">${p.sobMedida?'<small>valor sob consulta</small><b class="ask">Fale com a nossa equipe</b>':v==null?'<b class="ask">Valor na proposta</b>':`<small>a partir de</small><b>R$ ${brl(v)}<span>/mês</span></b>`}</div>
+  <div class="val">${p.sobMedida?'<b class="ask">Sob consulta</b>':v==null?'<b class="ask">Valor na proposta</b>':`<small>a partir de</small><b>R$ ${brl(v)}<span>/mês</span></b>`}</div>
   <p class="for">${esc(p.desc)}</p>
   <ul>${p.itens.map(i=>`<li${/^Tudo do/.test(i)?' class="plus"':''}>${CONFIG.explica[i]?`<button type="button" class="it" aria-expanded="false"><span class="chk">${svg('ok',11,3.6)}</span><span class="it-n">${esc(i)}</span><span class="mais" aria-hidden="true">+</span></button><p class="it-x" hidden>${esc(CONFIG.explica[i])}</p>`:`<span class="chk">${svg('ok',11,3.6)}</span>${esc(i)}`}</li>`).join('')}</ul>
   <a href="#plano" class="btn" data-go="plano:${p.id}">${p.sobMedida?'Falar com a equipe':'Contratar'}</a>${p.nota?`<p class="pc-nota">${esc(p.nota)}</p>`:''}</div>`}).join('');
