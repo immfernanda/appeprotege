@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-paleta="claro-roxo">
+<html lang="pt-BR" data-paleta="claro-verde">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1249,9 +1249,9 @@ function set(f){if(ok.indexOf(f)<0)f="montserrat";if(f==="montserrat")document.d
 b.forEach(function(x){x.classList.toggle("on",x.dataset.f===f)});var u=new URL(location.href);u.searchParams.set("fonte",f);history.replaceState(null,"",u)}
 b.forEach(function(x){x.addEventListener("click",function(){set(x.dataset.f)})});set(new URLSearchParams(location.search).get("fonte")||"montserrat")})();</script>
 <div class="pal" role="group" aria-label="Paleta de cores em teste"><span>Paleta</span>
+<button type="button" data-p="claro-verde"><i style="background:linear-gradient(90deg,#123D2E 50%,#22B35E 50%)"></i>Branco e verde</button>
 <button type="button" data-p="claro-roxo"><i style="background:linear-gradient(90deg,#2E2850 50%,#D9503A 50%)"></i>Branco, roxo e coral</button>
 <button type="button" data-p="claro-coral"><i style="background:linear-gradient(90deg,#414A6B 50%,#FF5851 50%)"></i>Branco e coral</button>
-<button type="button" data-p="claro-verde"><i style="background:linear-gradient(90deg,#123D2E 50%,#22B35E 50%)"></i>Branco e verde</button>
 <button type="button" data-p="atual"><i style="background:#2864B0"></i>Atual</button>
 <button type="button" data-p="verde"><i style="background:linear-gradient(90deg,#006344 50%,#BD3B1B 50%)"></i>Verde</button>
 <button type="button" data-p="roxo"><i style="background:linear-gradient(90deg,#2E2850 50%,#D9503A 50%)"></i>Roxo e coral</button>
@@ -1260,8 +1260,8 @@ b.forEach(function(x){x.addEventListener("click",function(){set(x.dataset.f)})})
 <button type="button" data-p="verderosa"><i style="background:linear-gradient(90deg,#1DB954 50%,#F37778 50%)"></i>Verde e rosa</button>
 <button type="button" data-p="colorida"><i style="background:linear-gradient(90deg,#CB534F,#53A586,#6D78BF)"></i>Colorida</button></div>
 <script>(function(){var ok=["claro-roxo","claro-coral","claro-verde","atual","verde","roxo","coral","vinho","verderosa","colorida"],b=document.querySelectorAll(".pal:not(.fo) button");
-function set(p){if(ok.indexOf(p)<0)p="claro-roxo";if(p!=="atual")document.documentElement.setAttribute("data-paleta",p);else document.documentElement.removeAttribute("data-paleta");
+function set(p){if(ok.indexOf(p)<0)p="claro-verde";if(p!=="atual")document.documentElement.setAttribute("data-paleta",p);else document.documentElement.removeAttribute("data-paleta");
 b.forEach(function(x){x.classList.toggle("on",x.dataset.p===p)});var u=new URL(location.href);if(p)u.searchParams.set("paleta",p);history.replaceState(null,"",u)}
-b.forEach(function(x){x.addEventListener("click",function(){set(x.dataset.p)})});set(new URLSearchParams(location.search).get("paleta")||"claro-roxo")})();</script>
+b.forEach(function(x){x.addEventListener("click",function(){set(x.dataset.p)})});set(new URLSearchParams(location.search).get("paleta")||"claro-verde")})();</script>
 </body>
 </html>
