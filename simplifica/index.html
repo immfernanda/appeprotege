@@ -403,6 +403,45 @@ a.btn svg{flex:none}
 .final p{color:#EAF6F8;margin:12px auto 28px;max-width:52ch}
 .final .btn{background:var(--teal-btn);color:#fff}
 footer{background:var(--navy);color:#9FB4CC;padding:36px 0;font-size:13px}
+
+/* Paletas em teste (só na prévia): ?paleta=verde | gradiente | colorida */
+html[data-paleta]{--hero-sub:#D4DCE8;--hero-li:#E6ECF4;--pc1:#EEF0F6;--pc2:var(--blue);--pc3:var(--navy);--pc4:var(--teal)}
+html[data-paleta] .hero p.sub,html[data-paleta] .fx.on small,html[data-paleta] .nr p{color:var(--hero-sub)}
+html[data-paleta] .hero-list li{color:var(--hero-li)}
+html[data-paleta] .final p{color:var(--hero-li)}
+html[data-paleta] footer{color:var(--hero-sub)}
+html[data-paleta] .hero{background:var(--hero-bg,var(--navy))}
+html[data-paleta] .final{background:var(--final-bg,var(--navy))}
+html[data-paleta] .pc{background:var(--pc1)}
+html[data-paleta] .pc:nth-child(2){background:var(--pc2);--chk-fg:var(--blue)}
+html[data-paleta] .pc:nth-child(3){background:var(--pc3);--sub:var(--hero-sub)}
+html[data-paleta] .pc:nth-child(4){background:var(--pc4);--chk-fg:var(--teal)}
+html[data-paleta] .pc:nth-child(3)::after{background:var(--glow)}
+html[data-paleta] .pc.star{outline-color:var(--yellow)}
+html[data-paleta] .hero h1 em{color:var(--hero-em)}
+html[data-paleta] .hero h1 em.t{color:var(--hero-t)}
+html[data-paleta] .sc:nth-child(3) .i{color:var(--yellow-d)}
+html[data-paleta="verde"]{--navy:#00412D;--blue:#006344;--teal:#5F7A0E;--teal-l:#B6C61A;--teal-btn:#BD3B1B;--teal-btn-h:#9C3015;
+  --yellow:#D8A800;--yellow-d:#A88300;--bg2:#F5F8EC;--soft:#EEF5D8;--line:#DDE6CC;--fg:#10261C;--muted:#3F5448;
+  --hero-sub:#C9DFD2;--hero-em:#B9D870;--hero-t:#D8A800;--hero-li:#E2EFE6;--pc1:#EEF5D8;--pc2:#006344;--pc4:#BD3B1B;--glow:rgba(182,198,26,.22)}
+html[data-paleta="verde"] .pc:nth-child(4){--chk-fg:#BD3B1B}
+html[data-paleta="verde"] .pc:nth-child(3){--chk:#B6C61A;--chk-fg:#00412D}
+html[data-paleta="gradiente"]{--navy:#2E2850;--blue:#5550B0;--teal:#C8492F;--teal-l:#F6A96B;--teal-btn:linear-gradient(90deg,#C8402E,#C9661C);--teal-btn-h:#A8361F;
+  --yellow:#F2B33D;--yellow-d:#C48A1A;--bg2:#F8F5FC;--soft:#FCEDE6;--line:#E8E2F0;--fg:#1E1B33;--muted:#4A4660;
+  --grad:linear-gradient(90deg,#6B5FC7,#3E9DC9);
+  --hero-bg:linear-gradient(135deg,#2E2850 0%,#45408A 55%,#2C7287 100%);--final-bg:linear-gradient(135deg,#C8402E 0%,#D9762A 50%,#6B5FC7 100%);
+  --hero-sub:#DAD6EE;--hero-em:#F6A96B;--hero-t:#FF8A70;--hero-li:#ECE9F7;--pc1:#F3EEFB;--pc2:linear-gradient(160deg,#D9503A,#E3922F);--pc4:linear-gradient(160deg,#23887F,#3E8FC2);--glow:rgba(246,169,107,.25)}
+html[data-paleta="gradiente"] .pc:nth-child(2){--chk-fg:#D9503A}
+html[data-paleta="gradiente"] .pc:nth-child(4){--chk-fg:#23887F}
+html[data-paleta="gradiente"] .btn.navy{background:var(--navy)}
+html[data-paleta="colorida"]{--navy:#2A2E5C;--blue:#5560B0;--teal:#3B8A6C;--teal-l:#4FAED9;--teal-btn:#B8443F;--teal-btn-h:#9A3834;
+  --yellow:#E0A834;--yellow-d:#A87A18;--bg2:#F5F6FB;--soft:#EAF5F0;--line:#E1E4EF;--fg:#1B1E3A;--muted:#474B66;
+  --hero-sub:#D2D5EC;--hero-em:#4FAED9;--hero-t:#6FCBA5;--hero-li:#E6E8F6;--pc1:#EEF0FA;--pc2:#5560B0;--pc4:#3B8A6C;--glow:rgba(79,174,217,.25)}
+.pal{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:60;display:flex;gap:6px;align-items:center;background:#fff;border:1px solid #D5DBE5;border-radius:999px;padding:6px 8px;box-shadow:0 8px 24px rgba(0,0,0,.18);font:600 12px/1 var(--f)}
+.pal span{padding:0 4px 0 6px;color:#444}
+.pal button{border:1px solid #D5DBE5;background:#fff;border-radius:999px;padding:7px 10px;font:inherit;cursor:pointer;color:#222;display:flex;gap:5px;align-items:center}
+.pal button i{width:10px;height:10px;border-radius:50%;display:block}
+.pal button.on{background:#222;color:#fff;border-color:#222}
 footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
 footer img{height:38px;display:block}
 
@@ -443,7 +482,7 @@ footer img{height:38px;display:block}
 <body>
 
 <header class="hero">
-  <div class="container topbar"><img src="assets/logo-branco.svg" alt="Simplifica SST Saúde e Segurança do Trabalho"></div>
+  <div class="container topbar"><img data-logo src="assets/logo-branco.svg" alt="Simplifica SST Saúde e Segurança do Trabalho"></div>
   <div class="container hero-grid">
     <div>
       <h1>Sua empresa em conformidade com a <em>Saúde e Segurança</em> <em class="t">do Trabalho</em> em Curitiba e região.</h1>
@@ -564,7 +603,7 @@ footer img{height:38px;display:block}
 
 <footer>
   <div class="container">
-    <img src="assets/logo-branco.svg" alt="Simplifica SST">
+    <img data-logo src="assets/logo-branco.svg" alt="Simplifica SST">
     <span>Rua Prof. Fernando Moreira, 357, Curitiba PR · CEASA Tatuquara, Box 986 · (41) 3278-1663</span>
     <span>© <span id="yr"></span> Simplifica SST. Todos os direitos reservados.</span>
   </div>
@@ -1146,5 +1185,14 @@ atualizaZap();
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{const f=$('zapFixo');if(f)f.classList.toggle('some',es[0].isIntersecting&&innerWidth<760)},{threshold:.15});io.observe($('plano'))}
 render();
 </script>
+<div class="pal" role="group" aria-label="Paleta de cores em teste"><span>Paleta</span>
+<button type="button" data-p=""><i style="background:#2864B0"></i>Atual</button>
+<button type="button" data-p="verde"><i style="background:linear-gradient(90deg,#006344 50%,#BD3B1B 50%)"></i>Verde</button>
+<button type="button" data-p="gradiente"><i style="background:linear-gradient(90deg,#D9503A,#E3922F,#6B5FC7)"></i>Gradiente</button>
+<button type="button" data-p="colorida"><i style="background:linear-gradient(90deg,#CB534F,#53A586,#6D78BF)"></i>Colorida</button></div>
+<script>(function(){var ok=["verde","gradiente","colorida"],b=document.querySelectorAll(".pal button");
+function set(p){if(ok.indexOf(p)<0)p="";if(p)document.documentElement.setAttribute("data-paleta",p);else document.documentElement.removeAttribute("data-paleta");
+b.forEach(function(x){x.classList.toggle("on",x.dataset.p===p)});document.querySelectorAll("img[data-logo]").forEach(function(i){i.src="assets/logo-"+(p||"branco")+".svg"});var u=new URL(location.href);if(p)u.searchParams.set("paleta",p);else u.searchParams.delete("paleta");history.replaceState(null,"",u)}
+b.forEach(function(x){x.addEventListener("click",function(){set(x.dataset.p)})});set(new URLSearchParams(location.search).get("paleta")||"")})();</script>
 </body>
 </html>

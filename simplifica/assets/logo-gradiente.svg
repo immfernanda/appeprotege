@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="160" viewBox="0 0 640 160">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E0604A"/><stop offset="1" stop-color="#EB9A45"/></linearGradient></defs>
+  <rect x="8" y="24" width="112" height="112" rx="30" fill="url(#g)"/>
+  <path d="M38 82l20 20 38-42" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="144" y="104" font-family="Montserrat,Arial,sans-serif" font-size="66" font-weight="800" fill="#fff">Simplifica <tspan fill="#F6A96B">SST</tspan></text>
+</svg>
